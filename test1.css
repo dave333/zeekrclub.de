@@ -106,14 +106,13 @@
   transform: scale(1);
 }
 
-/* Varierad beskärning/zoom per folie, så samma foto inte känns identiskt */
-.insider-slide[data-slide="1"] .insider-slide-media {
-  background-position: 70% center;
-}
-
-.insider-slide[data-slide="2"] .insider-slide-media {
-  background-position: 30% center;
-}
+/* Varierad beskärning/zoom per folie, så samma foto inte känns helt identiskt */
+.insider-slide[data-slide="1"] .insider-slide-media { background-position: 70% center; }
+.insider-slide[data-slide="2"] .insider-slide-media { background-position: 30% center; }
+.insider-slide[data-slide="3"] .insider-slide-media { background-position: 60% 40%; }
+.insider-slide[data-slide="4"] .insider-slide-media { background-position: 80% center; }
+.insider-slide[data-slide="5"] .insider-slide-media { background-position: 20% center; }
+.insider-slide[data-slide="6"] .insider-slide-media { background-position: 50% 30%; }
 
 .insider-slide-scrim {
   position: absolute;
@@ -151,14 +150,6 @@
   transform: translateY(0);
 }
 
-.insider-eyebrow {
-  color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  font-size: 0.85rem;
-  margin: 0 0 1rem;
-}
-
 .insider-slide-content h1 {
   font-size: clamp(2.1rem, 5vw, 3.4rem);
   line-height: 1.12;
@@ -176,6 +167,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+/* ---------- Redigerbar text (bara på denna testsida) ---------- */
+.is-editable {
+  cursor: text;
+  border-radius: 6px;
+  outline: 2px dashed transparent;
+  outline-offset: 4px;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+}
+
+.is-editable:hover {
+  outline-color: rgba(212, 175, 55, 0.5);
+}
+
+.is-editable:focus {
+  outline-color: var(--gold);
+  background-color: rgba(212, 175, 55, 0.08);
+}
+
+a.is-editable {
+  cursor: text;
 }
 
 /* ---------- Pilar ---------- */
