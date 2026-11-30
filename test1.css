@@ -1,0 +1,301 @@
+/* ======================================================================
+   test1.css – Layout-Experiment: Startseite mit Bild-Slider
+   Inspiriert von theinsidersnet.com (volle Bildschirmhöhe, rotierende
+   Folien, transparente Kopfzeile). Nur für test1.html, betrifft keine
+   andere Seite.
+   ====================================================================== */
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--text);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ---------- Test-Banner ---------- */
+.test-banner {
+  position: relative;
+  z-index: 200;
+  background-color: var(--gold);
+  color: #0d0d0f;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 1rem;
+}
+
+/* ---------- Transparente Kopfzeile über dem Slider ---------- */
+.insider-header {
+  position: absolute;
+  top: 2.5rem;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 5%;
+}
+
+.insider-nav {
+  display: flex;
+  gap: 1.75rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.insider-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.insider-nav a:hover {
+  opacity: 1;
+  color: var(--gold);
+}
+
+.insider-login-btn {
+  padding: 0.55rem 1.3rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- Slider-Hero ---------- */
+.insider-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.insider-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease;
+}
+
+.insider-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.insider-slide-media {
+  position: absolute;
+  inset: 0;
+  background-image: url("images/slide-1-single-car.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+  transition: transform 7s ease-out;
+}
+
+.insider-slide.is-active .insider-slide-media {
+  transform: scale(1);
+}
+
+/* Varierad beskärning/zoom per folie, så samma foto inte känns identiskt */
+.insider-slide[data-slide="1"] .insider-slide-media {
+  background-position: 70% center;
+}
+
+.insider-slide[data-slide="2"] .insider-slide-media {
+  background-position: 30% center;
+}
+
+.insider-slide-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.insider-scrim-gold {
+  background: linear-gradient(100deg, rgba(13, 13, 15, 0.92) 0%, rgba(13, 13, 15, 0.72) 32%, rgba(13, 13, 15, 0.25) 62%, rgba(13, 13, 15, 0.1) 100%);
+}
+
+.insider-scrim-blue {
+  background: linear-gradient(100deg, rgba(10, 16, 28, 0.92) 0%, rgba(10, 16, 28, 0.72) 32%, rgba(13, 13, 15, 0.2) 62%, rgba(13, 13, 15, 0.08) 100%);
+}
+
+.insider-scrim-dark {
+  background: linear-gradient(100deg, rgba(13, 13, 15, 0.95) 0%, rgba(13, 13, 15, 0.78) 32%, rgba(13, 13, 15, 0.3) 62%, rgba(13, 13, 15, 0.1) 100%);
+}
+
+.insider-slide-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 640px;
+  padding: 0 5%;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s;
+}
+
+.insider-slide.is-active .insider-slide-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.insider-eyebrow {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.insider-slide-content h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.12;
+  margin: 0 0 1.25rem;
+}
+
+.insider-sub {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 520px;
+  margin: 0 0 2rem;
+}
+
+.insider-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ---------- Pilar ---------- */
+.insider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(13, 13, 15, 0.35);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.insider-arrow:hover {
+  background-color: rgba(212, 175, 55, 0.25);
+  border-color: var(--gold);
+}
+
+.insider-arrow-prev {
+  left: 1.5rem;
+}
+
+.insider-arrow-next {
+  right: 1.5rem;
+}
+
+/* ---------- Punkter (slide-indikator) ---------- */
+.insider-dots {
+  position: absolute;
+  bottom: 2.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.insider-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.insider-dot.is-active {
+  width: 1.6rem;
+  background-color: var(--gold);
+}
+
+/* ---------- Scroll-hint ---------- */
+.insider-scroll-hint {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 2rem;
+  z-index: 10;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  text-decoration: none;
+  animation: insider-bounce 2.2s ease-in-out infinite;
+}
+
+@keyframes insider-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ---------- Sektion under slidern ---------- */
+.insider-below {
+  padding: 4rem 5%;
+  text-align: center;
+}
+
+/* ---------- Mobilanpassning ---------- */
+@media (max-width: 760px) {
+  .insider-header {
+    top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .insider-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-top: 0.75rem;
+  }
+
+  .insider-nav a {
+    font-size: 0.8rem;
+  }
+
+  .insider-login-btn {
+    display: none;
+  }
+
+  .insider-hero {
+    height: 100svh;
+  }
+
+  .insider-slide-content {
+    max-width: 100%;
+    padding-top: 6rem;
+  }
+
+  /* Sidopilar kolliderar med texten i den smala layouten - punkterna räcker på mobil */
+  .insider-arrow {
+    display: none;
+  }
+}

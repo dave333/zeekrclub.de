@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeekr Club Deutschland – Test: Neue Startseite mit Slider</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="test1.css">
+</head>
+<body>
+
+  <!-- Test-Banner: markiert die Seite klar als Entwurf, nicht die echte Startseite -->
+  <div class="test-banner" data-i18n="banner.text">🧪 Testseite – nicht live. Layout-Entwurf für eine neue Startseite mit Bild-Slider (inspiriert von theinsidersnet.com).</div>
+
+  <!-- Slider-Hero: volle Bildschirmhöhe, mehrere Folien, löst die bisherige Hero-Sektion ab -->
+  <section class="insider-hero" id="insider-hero">
+
+    <!-- Transparente Kopfzeile, liegt über dem Slider (muss innerhalb der Hero-Sektion stehen, sonst bezieht sich ihre absolute Position auf die ganze Seite statt auf den Slider) -->
+    <header class="insider-header">
+      <a href="test1.html" class="logo">ZEEKR <span class="accent">CLUB</span></a>
+      <nav class="insider-nav">
+        <a href="mitgliedschaft.html" data-i18n="nav.membership">Mitgliedschaft</a>
+        <a href="founding-members.html" data-i18n="nav.founding">Gründungsmitglieder</a>
+        <a href="kontakt.html" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="login.html" class="btn btn-nav insider-login-btn" data-i18n="nav.login">Anmelden</a>
+      </div>
+    </header>
+
+    <div class="insider-slide is-active" data-slide="0">
+      <div class="insider-slide-media"></div>
+      <div class="insider-slide-scrim insider-scrim-gold"></div>
+      <div class="insider-slide-content">
+        <p class="insider-eyebrow" data-i18n="slide1.eyebrow">ZEEKR CLUB DEUTSCHLAND</p>
+        <h1 data-i18n="slide1.heading">Zeekr-Besitz – einfacher und mit mehr Freude.</h1>
+        <p class="insider-sub" data-i18n="slide1.sub">Schließe dich der unabhängigen Community für Zeekr-Besitzer in Deutschland an – für bessere Deals, ehrliche Erfahrungen und Menschen, die dein Auto genauso gut finden wie du.</p>
+        <div class="insider-cta-row">
+          <a href="mitgliedschaft.html" class="btn btn-primary t-btn-lg" data-i18n="slide1.cta1">Jetzt kostenlos beitreten</a>
+          <a href="mitgliedschaft.html" class="btn btn-outline t-btn-lg" data-i18n="slide1.cta2">Mehr erfahren</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="insider-slide" data-slide="1">
+      <div class="insider-slide-media"></div>
+      <div class="insider-slide-scrim insider-scrim-blue"></div>
+      <div class="insider-slide-content">
+        <p class="insider-eyebrow" data-i18n="slide2.eyebrow">DISCORD &amp; FORUM</p>
+        <h1 data-i18n="slide2.heading">Tausche dich mit echten Besitzern aus.</h1>
+        <p class="insider-sub" data-i18n="slide2.sub">Ehrliche Antworten, aktive Diskussionen und Menschen, die genauso begeistert von ihrem Zeekr sind wie du – jederzeit erreichbar.</p>
+        <div class="insider-cta-row">
+          <a href="mitgliedschaft.html" class="btn btn-primary t-btn-lg" data-i18n="slide2.cta1">Discord beitreten</a>
+          <a href="mitgliedschaft.html" class="btn btn-outline t-btn-lg" data-i18n="slide2.cta2">Mehr erfahren</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="insider-slide" data-slide="2">
+      <div class="insider-slide-media"></div>
+      <div class="insider-slide-scrim insider-scrim-dark"></div>
+      <div class="insider-slide-content">
+        <p class="insider-eyebrow" data-i18n="slide3.eyebrow">MITGLIEDER-VORTEILE</p>
+        <h1 data-i18n="slide3.heading">Spare bei Versicherung, Laden &amp; mehr.</h1>
+        <p class="insider-sub" data-i18n="slide3.sub">Wir verhandeln mit Partnern, damit du als Mitglied von besseren Konditionen profitierst – von Anfang an, ganz ohne versteckte Kosten.</p>
+        <div class="insider-cta-row">
+          <a href="mitgliedschaft.html" class="btn btn-primary t-btn-lg" data-i18n="slide3.cta1">Vorteile entdecken</a>
+          <a href="mitgliedschaft.html" class="btn btn-outline t-btn-lg" data-i18n="slide3.cta2">Mehr erfahren</a>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="insider-arrow insider-arrow-prev" data-i18n-aria="arrow.prev" aria-label="Vorherige Folie">‹</button>
+    <button type="button" class="insider-arrow insider-arrow-next" data-i18n-aria="arrow.next" aria-label="Nächste Folie">›</button>
+
+    <div class="insider-dots" id="insider-dots">
+      <button type="button" class="insider-dot is-active" data-goto="0" data-i18n-aria="dot1" aria-label="Folie 1"></button>
+      <button type="button" class="insider-dot" data-goto="1" data-i18n-aria="dot2" aria-label="Folie 2"></button>
+      <button type="button" class="insider-dot" data-goto="2" data-i18n-aria="dot3" aria-label="Folie 3"></button>
+    </div>
+
+    <a class="insider-scroll-hint" href="#weiter" data-i18n-aria="scrollhint" aria-label="Nach unten scrollen">⌄</a>
+  </section>
+
+  <section id="weiter" class="insider-below">
+    <p class="t-microcopy" data-i18n="below.text">Ab hier geht die Seite wie gewohnt weiter (Vorteile, Schritte, FAQ …) – dieser Test betrifft nur den Slider-Bereich oben.</p>
+  </section>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.text">&copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.</p>
+    <div class="footer-legal">
+      <a href="impressum.html" data-i18n="footer.impressum">Impressum</a>
+      <a href="datenschutz.html" data-i18n="footer.datenschutz">Datenschutz</a>
+      <a href="kontakt.html" data-i18n="footer.kontakt">Kontakt</a>
+    </div>
+  </footer>
+
+  <script src="test1.js"></script>
+</body>
+</html>
