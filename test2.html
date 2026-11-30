@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeekr Club Deutschland – Test: Neuer Hero-Entwurf</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="test2.css">
+</head>
+<body>
+
+  <!-- Test-Banner: markiert die Seite klar als Entwurf, nicht die echte Startseite -->
+  <div class="test-banner-2" data-i18n="banner.text">🧪 Testseite – nicht live. Freier neuer Entwurf für den Hero-Bereich, im Stil von theinsidersnet.com.</div>
+
+  <section class="hero2" id="hero2">
+
+    <!-- Schwebende, pillenförmige Kopfzeile über dem Slider -->
+    <header class="hero2-header">
+      <div class="hero2-header-inner">
+        <a href="test2.html" class="logo">ZEEKR <span class="accent">CLUB</span></a>
+        <nav class="hero2-nav">
+          <a href="mitgliedschaft.html" data-i18n="nav.membership">Mitgliedschaft</a>
+          <a href="founding-members.html" data-i18n="nav.founding">Gründungsmitglieder</a>
+          <a href="kontakt.html" data-i18n="nav.contact">Kontakt</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" data-lang="de">DE</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a href="login.html" class="btn btn-nav hero2-login-btn" data-i18n="nav.login">Anmelden</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero2-slide is-active" data-slide="0">
+      <div class="hero2-media"></div>
+      <div class="hero2-scrim"></div>
+    </div>
+    <div class="hero2-slide" data-slide="1">
+      <div class="hero2-media"></div>
+      <div class="hero2-scrim"></div>
+    </div>
+    <div class="hero2-slide" data-slide="2">
+      <div class="hero2-media"></div>
+      <div class="hero2-scrim"></div>
+    </div>
+
+    <!-- Glas-Karte mit Text, schwebt zentriert über dem Bild -->
+    <div class="hero2-card">
+      <div class="hero2-content" data-slide-content="0">
+        <p class="hero2-eyebrow" data-i18n="slide1.eyebrow">★ Unabhängige Community</p>
+        <h1 data-i18n="slide1.heading">Dein Zeekr. Deine Community.</h1>
+        <p class="hero2-sub" data-i18n="slide1.sub">Der Treffpunkt für Zeekr-Fahrer in Deutschland – ehrlich, unabhängig und von Besitzern für Besitzer.</p>
+        <div class="hero2-cta-row">
+          <a href="mitgliedschaft.html" class="btn btn-primary t-btn-lg" data-i18n="slide1.cta1">Mitglied werden</a>
+          <a href="ueber-uns.html" class="btn btn-ghost t-btn-lg" data-i18n="slide1.cta2">Mehr erfahren</a>
+        </div>
+      </div>
+      <div class="hero2-content" data-slide-content="1">
+        <p class="hero2-eyebrow" data-i18n="slide2.eyebrow">★ Erfahrungen aus erster Hand</p>
+        <h1 data-i18n="slide2.heading">Echte Antworten von echten Besitzern.</h1>
+        <p class="hero2-sub" data-i18n="slide2.sub">Reichweite, Service, Kosten, Software-Updates – frag die Community, bevor du dich entscheidest.</p>
+        <div class="hero2-cta-row">
+          <a href="mitgliedschaft.html" class="btn btn-primary t-btn-lg" data-i18n="slide2.cta1">Jetzt beitreten</a>
+          <a href="ueber-uns.html" class="btn btn-ghost t-btn-lg" data-i18n="slide2.cta2">Mehr erfahren</a>
+        </div>
+      </div>
+      <div class="hero2-content" data-slide-content="2">
+        <p class="hero2-eyebrow" data-i18n="slide3.eyebrow">★ Gemeinsam unterwegs</p>
+        <h1 data-i18n="slide3.heading">Mehr erleben mit deinem Zeekr.</h1>
+        <p class="hero2-sub" data-i18n="slide3.sub">Treffen, Ausfahrten und Events in ganz Deutschland – kostenlos als Mitglied.</p>
+        <div class="hero2-cta-row">
+          <a href="mitgliedschaft.html" class="btn btn-primary t-btn-lg" data-i18n="slide3.cta1">Jetzt beitreten</a>
+          <a href="ueber-uns.html" class="btn btn-ghost t-btn-lg" data-i18n="slide3.cta2">Mehr erfahren</a>
+        </div>
+      </div>
+
+      <div class="hero2-progress">
+        <button type="button" class="hero2-pdot is-active" data-goto="0" data-i18n-aria="dot1" aria-label="Folie 1"></button>
+        <button type="button" class="hero2-pdot" data-goto="1" data-i18n-aria="dot2" aria-label="Folie 2"></button>
+        <button type="button" class="hero2-pdot" data-goto="2" data-i18n-aria="dot3" aria-label="Folie 3"></button>
+      </div>
+    </div>
+
+    <button type="button" class="hero2-arrow hero2-arrow-prev" data-i18n-aria="arrow.prev" aria-label="Vorherige Folie">‹</button>
+    <button type="button" class="hero2-arrow hero2-arrow-next" data-i18n-aria="arrow.next" aria-label="Nächste Folie">›</button>
+  </section>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.text">&copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.</p>
+    <div class="footer-legal">
+      <a href="impressum.html" data-i18n="footer.impressum">Impressum</a>
+      <a href="datenschutz.html" data-i18n="footer.datenschutz">Datenschutz</a>
+      <a href="kontakt.html" data-i18n="footer.kontakt">Kontakt</a>
+    </div>
+  </footer>
+
+  <script src="test2.js"></script>
+</body>
+</html>
