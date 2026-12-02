@@ -33,6 +33,8 @@
   <section class="section login-placeholder">
     <h1 data-i18n="login.title">Mitgliederbereich</h1>
 
+    <p class="login-note" id="login-status-note" hidden></p>
+
     <!-- Eingeloggt: wird von script.js gefüllt, wenn eine Sitzung erkannt wird -->
     <div id="login-logged-in" class="login-logged-in" hidden>
       <p>
@@ -41,6 +43,10 @@
       </p>
       <p class="login-note" data-i18n="login.text">
         Hier entsteht bald ein Mitgliederbereich mit exklusiven Dokumenten und Guides.
+      </p>
+      <p class="login-error" id="login-unverified-note" hidden>
+        <span data-i18n="login.unverifiedNote">Du hast deine E-Mail-Adresse noch nicht bestätigt.</span>
+        <button type="button" class="login-switch-link" id="login-resend-btn" data-i18n="login.resendVerification">Bestätigungsmejl erneut senden</button>
       </p>
       <a href="/auth/logout" class="btn btn-nav" data-i18n="login.logout">Abmelden</a>
     </div>

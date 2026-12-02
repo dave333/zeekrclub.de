@@ -24,6 +24,13 @@ const translations = {
     "login.error.email_taken": "Diese E-Mail-Adresse ist bereits registriert.",
     "login.error.too_many_attempts": "Zu viele Versuche. Bitte warte ein paar Minuten.",
     "login.error.generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "login.ssoPending": "Melde dich an oder registriere dich, um zum Forum weitergeleitet zu werden.",
+    "login.needsVerify": "Bitte bestätige zuerst deine E-Mail-Adresse (wir haben dir einen Link geschickt), dann geht es automatisch weiter zum Forum.",
+    "login.verifySuccess": "E-Mail bestätigt! Du bist jetzt angemeldet.",
+    "login.verifyError": "Der Bestätigungslink ist ungültig oder abgelaufen.",
+    "login.unverifiedNote": "Du hast deine E-Mail-Adresse noch nicht bestätigt.",
+    "login.resendVerification": "Bestätigungsmejl erneut senden",
+    "login.resendVerificationSent": "Mejl verschickt! Schau in dein Postfach.",
     "hero.eyebrow": "ZEEKR CLUB DEUTSCHLAND",
     "hero.audience.owners": "Für Besitzer",
     "hero.audience.interested": "Für Interessierte",
@@ -168,6 +175,13 @@ const translations = {
     "login.error.email_taken": "This email address is already registered.",
     "login.error.too_many_attempts": "Too many attempts. Please wait a few minutes.",
     "login.error.generic": "Something went wrong. Please try again.",
+    "login.ssoPending": "Log in or create an account to continue to the forum.",
+    "login.needsVerify": "Please confirm your email address first (we sent you a link) — you'll then continue to the forum automatically.",
+    "login.verifySuccess": "Email confirmed! You're now logged in.",
+    "login.verifyError": "The confirmation link is invalid or has expired.",
+    "login.unverifiedNote": "You haven't confirmed your email address yet.",
+    "login.resendVerification": "Resend confirmation email",
+    "login.resendVerificationSent": "Email sent! Check your inbox.",
     "hero.eyebrow": "ZEEKR CLUB GERMANY",
     "hero.audience.owners": "For owners",
     "hero.audience.interested": "For those interested",
@@ -472,6 +486,19 @@ const loginLoggedIn = document.getElementById("login-logged-in");
 const loginLoggedOut = document.getElementById("login-logged-out");
 
 if (loginLoggedIn && loginLoggedOut) {
+  const params = new URLSearchParams(window.location.search);
+  const ssoPending = params.get("sso") === "pending";
+  const needsVerify = params.get("needsVerify") === "1";
+  const verifyResult = params.get("verify");
+
+  function showStatusNote(key) {
+    const note = document.getElementById("login-status-note");
+    if (!note) return;
+    const d = translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
+    note.textContent = d[key];
+    note.hidden = false;
+  }
+
   fetch("/api/me", { credentials: "same-origin" })
     .then((res) => res.json())
     .then((data) => {
@@ -479,6 +506,38 @@ if (loginLoggedIn && loginLoggedOut) {
         document.getElementById("login-username").textContent = data.name;
         loginLoggedIn.hidden = false;
         loginLoggedOut.hidden = true;
+
+        if (ssoPending && data.verified) {
+          // Redan inloggad och verifierad, sidan nåddes via en väntande SSO-förfrågan från forumet
+          window.location.href = "/auth/sso/continue";
+          return;
+        }
+
+        if (verifyResult === "success") showStatusNote("login.verifySuccess");
+
+        const unverifiedNote = document.getElementById("login-unverified-note");
+        if (unverifiedNote && data.verified === false) {
+          unverifiedNote.hidden = false;
+          if (ssoPending) showStatusNote("login.needsVerify");
+          const resendBtn = document.getElementById("login-resend-btn");
+          resendBtn.addEventListener("click", () => {
+            resendBtn.disabled = true;
+            fetch("/auth/resend-verification", { method: "POST", credentials: "same-origin" })
+              .then(() => {
+                const d = translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
+                resendBtn.textContent = d["login.resendVerificationSent"];
+              })
+              .catch(() => {
+                resendBtn.disabled = false;
+              });
+          });
+        }
+      } else if (needsVerify) {
+        showStatusNote("login.needsVerify");
+      } else if (ssoPending) {
+        showStatusNote("login.ssoPending");
+      } else if (verifyResult === "error") {
+        showStatusNote("login.verifyError");
       }
     })
     .catch(() => {
@@ -547,7 +606,12 @@ if (loginLoggedIn && loginLoggedOut) {
       .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (ok && data.ok) {
-          window.location.reload();
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("sso") === "pending") {
+            window.location.href = "/auth/sso/continue";
+          } else {
+            window.location.reload();
+          }
           return;
         }
         const d = dict();
