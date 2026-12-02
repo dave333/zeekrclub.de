@@ -45,8 +45,8 @@ const translations = {
     "profile.intro": "Die Beispiele reichen von Wünschen nach Software-Updates bis zu 5 % Rabatt auf Winterreifen. Wie wichtig sind dir diese Mitgliedervorteile, und wo sollten wir unsere Kraft investieren? Das hilft uns, besser zu werden. (Du kannst diesen Schritt auch überspringen.)",
     "profile.modelLabel": "Welches Zeekr-Modell fährst oder interessiert dich? (optional)",
     "profile.modelPlaceholder": "z. B. Zeekr 7X",
-    "profile.locationLabel": "Wo wohnst du? (optional)",
-    "profile.locationPlaceholder": "z. B. München",
+    "profile.zipLabel": "Postleitzahl (optional)",
+    "profile.zipPlaceholder": "12345",
     "profile.ratingsHeading": "Was ist dir wichtig?",
     "profile.ratingsIntro": "Zieh die Regler – 1 = unwichtig, 10 = sehr wichtig. (optional)",
     "profile.interestInsurance": "Kfz-Versicherung",
@@ -221,8 +221,8 @@ const translations = {
     "profile.intro": "Examples range from requests for software updates to a 5% discount on winter tires. How important are these member benefits to you, and where should we focus our efforts? This helps us improve. (You can also skip this step.)",
     "profile.modelLabel": "Which Zeekr model do you drive or are you interested in? (optional)",
     "profile.modelPlaceholder": "e.g. Zeekr 7X",
-    "profile.locationLabel": "Where do you live? (optional)",
-    "profile.locationPlaceholder": "e.g. Munich",
+    "profile.zipLabel": "Postal code (optional)",
+    "profile.zipPlaceholder": "12345",
     "profile.ratingsHeading": "What is important to you?",
     "profile.ratingsIntro": "Adjust the sliders – 1 = not important, 10 = very important. (optional)",
     "profile.interestInsurance": "Car insurance",
@@ -703,6 +703,13 @@ const PROFILE_FB_GROUPS = [
   const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "/login.html?verify=success";
   skipLink.href = nextUrl;
 
+  try {
+    const savedZip = localStorage.getItem("zc_zip");
+    if (savedZip && !form.zip.value) form.zip.value = savedZip;
+  } catch (e) {
+    // localStorage otillgängligt – fältet förblir tomt, inget krasch
+  }
+
   function currentLang() {
     return getSavedLang() || DEFAULT_LANG;
   }
@@ -769,7 +776,7 @@ const PROFILE_FB_GROUPS = [
 
     const payload = {
       zeekrModel: form.zeekrModel.value.trim(),
-      location: form.location.value.trim(),
+      zip: form.zip.value.trim(),
       ratings,
     };
 
@@ -892,6 +899,11 @@ const PROFILE_FB_GROUPS = [
     })
       .then((res) => {
         if (!res.ok) throw new Error("Registrierung fehlgeschlagen");
+        try {
+          if (zip) localStorage.setItem("zc_zip", zip);
+        } catch (e) {
+          // localStorage otillgängligt (privat läge e.d.) – ingen förifyllnad senare, inget krasch
+        }
         wizard.hidden = true;
         if (intro) intro.hidden = true;
         success.hidden = false;
