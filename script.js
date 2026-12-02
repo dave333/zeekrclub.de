@@ -31,13 +31,23 @@ const translations = {
     "login.unverifiedNote": "Du hast deine E-Mail-Adresse noch nicht bestätigt.",
     "login.resendVerification": "Bestätigungsmejl erneut senden",
     "login.resendVerificationSent": "Mejl verschickt! Schau in dein Postfach.",
+    "profile.welcomeHeading": "Willkommen im Zeekr Club!",
+    "profile.welcomeIntro": "Deine E-Mail-Adresse ist bestätigt. Hier findest du alles, um direkt loszulegen.",
+    "profile.forumHeading": "🙋 Stell dich im Forum vor",
+    "profile.forumText": "Mit deinem Zeekr-Club-Konto bist du automatisch auch im Forum angemeldet (gleiche Anmeldung, gleiche E-Mail) – sag Hallo und erzähl der Community kurz etwas über dich und deinen Zeekr.",
+    "profile.forumBtn": "Jetzt vorstellen",
+    "profile.fbHeading": "📘 Unsere deutschen Facebook-Gruppen",
+    "profile.fbText": "Hier teilen wir Neuigkeiten, stellen Fragen und tauschen Tipps und Erfahrungen aus. In der allgemeinen Gruppe geht es um alles rund um Zeekr. Für den 7X, 7GT, 8X und 9X gibt es eigene Modellgruppen.",
+    "profile.discordHeading": "💬 Discord",
+    "profile.discordText": "Wir treffen uns jeden Abend um 20 Uhr auf Discord, um miteinander zu plaudern und Erfahrungen auszutauschen. Die App lässt sich auch auf dem Smartphone einfach bedienen.",
+    "profile.discordBtn": "Jetzt beitreten",
     "profile.title": "Erzähl uns kurz von dir",
     "profile.intro": "Das ist komplett freiwillig und hilft uns, die Community und unsere Verhandlungen mit Partnern besser auf euch abzustimmen. Du kannst diesen Schritt auch überspringen.",
     "profile.modelLabel": "Welches Zeekr-Modell fährst oder interessiert dich? (optional)",
     "profile.modelPlaceholder": "z. B. Zeekr 7X",
     "profile.locationLabel": "Wo wohnst du? (optional)",
     "profile.locationPlaceholder": "z. B. München",
-    "profile.interestsLabel": "Welche Mitgliedervorteile sollen wir als Gruppenrabatt verhandeln? (optional)",
+    "profile.ratingsIntro": "Wie wichtig sind dir folgende Mitgliedervorteile? Zieh die Regler – 1 = unwichtig, 10 = sehr wichtig. (optional)",
     "profile.interestInsurance": "Kfz-Versicherung",
     "profile.interestCharging": "Laden von Elektroautos",
     "profile.interestWallbox": "Wallbox (inkl. Installation)",
@@ -196,13 +206,23 @@ const translations = {
     "login.unverifiedNote": "You haven't confirmed your email address yet.",
     "login.resendVerification": "Resend confirmation email",
     "login.resendVerificationSent": "Email sent! Check your inbox.",
+    "profile.welcomeHeading": "Welcome to Zeekr Club!",
+    "profile.welcomeIntro": "Your email address is confirmed. Here's everything you need to get started.",
+    "profile.forumHeading": "🙋 Introduce yourself in the forum",
+    "profile.forumText": "Your Zeekr Club account also logs you into our forum (same login, same email) — say hi and tell the community a bit about yourself and your Zeekr.",
+    "profile.forumBtn": "Introduce yourself",
+    "profile.fbHeading": "📘 Our German Facebook groups",
+    "profile.fbText": "Here we share news, ask questions, and exchange tips and experiences. The general group covers everything about Zeekr, and there are dedicated model groups for the 7X, 7GT, 8X and 9X.",
+    "profile.discordHeading": "💬 Discord",
+    "profile.discordText": "We meet every evening at 8 PM (German time) on Discord to chat and share experiences. The app works great on your phone too.",
+    "profile.discordBtn": "Join now",
     "profile.title": "Tell us a bit about yourself",
     "profile.intro": "This is completely optional and helps us tailor the community and our partner negotiations to you. You can skip this step too.",
     "profile.modelLabel": "Which Zeekr model do you drive or are you interested in? (optional)",
     "profile.modelPlaceholder": "e.g. Zeekr 7X",
     "profile.locationLabel": "Where do you live? (optional)",
     "profile.locationPlaceholder": "e.g. Munich",
-    "profile.interestsLabel": "Which member benefits should we negotiate a group discount on? (optional)",
+    "profile.ratingsIntro": "How important are these member benefits to you? Drag the sliders – 1 = not important, 10 = very important. (optional)",
     "profile.interestInsurance": "Car insurance",
     "profile.interestCharging": "EV charging",
     "profile.interestWallbox": "Wallbox (incl. installation)",
@@ -658,6 +678,14 @@ if (loginLoggedIn && loginLoggedOut) {
 })();
 
 // ---------- Profilformulär efter verifiering (profil.html) ----------
+const PROFILE_FB_GROUPS = [
+  { de: "Allgemeines rund um Zeekr", en: "General Zeekr discussion", url: "https://www.facebook.com/groups/778950734434652" },
+  { de: "7X", en: "7X", url: "https://www.facebook.com/groups/1615547162369140" },
+  { de: "7GT", en: "7GT", url: "https://www.facebook.com/groups/957828922391801" },
+  { de: "8X", en: "8X", url: "https://www.facebook.com/groups/2590379004747284/" },
+  { de: "9X", en: "9X", url: "https://www.facebook.com/groups/1588143916173102" },
+];
+
 (function setupProfileForm() {
   const form = document.getElementById("profile-form");
   if (!form) return;
@@ -665,26 +693,82 @@ if (loginLoggedIn && loginLoggedOut) {
   const errorEl = document.getElementById("profile-error");
   const submitBtn = document.getElementById("profile-submit");
   const skipLink = document.getElementById("profile-skip");
+  const forumLink = document.getElementById("profile-forum-link");
+  const fbGroupsEl = document.getElementById("profile-fb-groups");
+  const sliders = Array.from(form.querySelectorAll(".rating-slider"));
 
   const params = new URLSearchParams(window.location.search);
   const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "/login.html?verify=success";
   skipLink.href = nextUrl;
 
-  function dict() {
-    return translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
+  function currentLang() {
+    return getSavedLang() || DEFAULT_LANG;
   }
+
+  function dict() {
+    return translations[currentLang()] || translations[DEFAULT_LANG];
+  }
+
+  function renderFbGroups() {
+    const lang = currentLang();
+    fbGroupsEl.innerHTML = "";
+    PROFILE_FB_GROUPS.forEach((g) => {
+      const a = document.createElement("a");
+      a.href = g.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `${lang === "en" ? g.en : g.de}<span>&rarr;</span>`;
+      fbGroupsEl.appendChild(a);
+    });
+  }
+
+  function refreshForumLink() {
+    fetch(`/api/intro-url?lang=${currentLang()}`, { credentials: "same-origin" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.ok) forumLink.href = data.url;
+      })
+      .catch(() => {
+        // Länken behåller sitt fallback-href (#) om backend inte svarar
+      });
+  }
+
+  renderFbGroups();
+  refreshForumLink();
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      renderFbGroups();
+      refreshForumLink();
+    });
+  });
+
+  // Reglagen visar "–" tills användaren faktiskt rör dem, så att ett
+  // osparat betyg inte ser ut som en avsiktlig 5:a.
+  const touched = new Set();
+  sliders.forEach((slider) => {
+    const category = slider.dataset.category;
+    const valueEl = form.querySelector(`.rating-value[data-value-for="${category}"]`);
+    slider.addEventListener("input", () => {
+      touched.add(category);
+      valueEl.textContent = slider.value;
+      valueEl.classList.remove("is-unset");
+    });
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     errorEl.hidden = true;
 
-    const discountInterests = Array.from(form.querySelectorAll('input[name="discountInterests"]:checked')).map(
-      (el) => el.value
-    );
+    const ratings = {};
+    sliders.forEach((slider) => {
+      const category = slider.dataset.category;
+      if (touched.has(category)) ratings[category] = Number(slider.value);
+    });
+
     const payload = {
       zeekrModel: form.zeekrModel.value.trim(),
       location: form.location.value.trim(),
-      discountInterests,
+      ratings,
     };
 
     submitBtn.disabled = true;

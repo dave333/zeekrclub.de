@@ -31,7 +31,36 @@
   </header>
 
   <section class="section login-placeholder">
-    <h1 data-i18n="profile.title">Erzähl uns kurz von dir</h1>
+    <h1 data-i18n="profile.welcomeHeading">Willkommen im Zeekr Club!</h1>
+    <p class="login-note" data-i18n="profile.welcomeIntro">
+      Deine E-Mail-Adresse ist bestätigt. Hier findest du alles, um direkt loszulegen.
+    </p>
+
+    <div class="welcome-block">
+      <h2 data-i18n="profile.forumHeading">🙋 Stell dich im Forum vor</h2>
+      <p data-i18n="profile.forumText">
+        Mit deinem Zeekr-Club-Konto bist du automatisch auch im Forum angemeldet (gleiche Anmeldung, gleiche E-Mail) – sag Hallo und erzähl der Community kurz etwas über dich und deinen Zeekr.
+      </p>
+      <a href="#" id="profile-forum-link" class="btn btn-primary" data-i18n="profile.forumBtn">Jetzt vorstellen</a>
+    </div>
+
+    <div class="welcome-block">
+      <h2 data-i18n="profile.fbHeading">📘 Unsere deutschen Facebook-Gruppen</h2>
+      <p data-i18n="profile.fbText">
+        Hier teilen wir Neuigkeiten, stellen Fragen und tauschen Tipps und Erfahrungen aus. In der allgemeinen Gruppe geht es um alles rund um Zeekr. Für den 7X, 7GT, 8X und 9X gibt es eigene Modellgruppen.
+      </p>
+      <div class="fb-group-list" id="profile-fb-groups"></div>
+    </div>
+
+    <div class="welcome-block">
+      <h2 data-i18n="profile.discordHeading">💬 Discord</h2>
+      <p data-i18n="profile.discordText">
+        Wir treffen uns jeden Abend um 20 Uhr auf Discord, um miteinander zu plaudern und Erfahrungen auszutauschen. Die App lässt sich auch auf dem Smartphone einfach bedienen.
+      </p>
+      <a href="https://discord.gg/8UYRfZAgHB" class="btn btn-primary" data-i18n="profile.discordBtn">Jetzt beitreten</a>
+    </div>
+
+    <h2 class="profile-form-heading" data-i18n="profile.title">Erzähl uns kurz von dir</h2>
     <p class="login-note" data-i18n="profile.intro">
       Das ist komplett freiwillig und hilft uns, die Community und unsere Verhandlungen mit Partnern besser auf euch abzustimmen. Du kannst diesen Schritt auch überspringen.
     </p>
@@ -43,24 +72,36 @@
       <label for="profile-location" data-i18n="profile.locationLabel">Wo wohnst du? (optional)</label>
       <input type="text" id="profile-location" name="location" placeholder="z. B. München" data-i18n-placeholder="profile.locationPlaceholder">
 
-      <label data-i18n="profile.interestsLabel">Welche Mitgliedervorteile sollen wir als Gruppenrabatt verhandeln? (optional)</label>
-      <div class="checkbox-group">
-        <label class="checkbox-row">
-          <input type="checkbox" name="discountInterests" value="insurance">
-          <span data-i18n="profile.interestInsurance">Kfz-Versicherung</span>
-        </label>
-        <label class="checkbox-row">
-          <input type="checkbox" name="discountInterests" value="charging">
-          <span data-i18n="profile.interestCharging">Laden von Elektroautos</span>
-        </label>
-        <label class="checkbox-row">
-          <input type="checkbox" name="discountInterests" value="wallbox">
-          <span data-i18n="profile.interestWallbox">Wallbox (inkl. Installation)</span>
-        </label>
-        <label class="checkbox-row">
-          <input type="checkbox" name="discountInterests" value="accessories">
-          <span data-i18n="profile.interestAccessories">Zubehör</span>
-        </label>
+      <label data-i18n="profile.ratingsIntro">Wie wichtig sind dir folgende Mitgliedervorteile? Zieh die Regler – 1 = unwichtig, 10 = sehr wichtig. (optional)</label>
+      <div class="rating-group">
+        <div class="rating-row">
+          <div class="rating-row-header">
+            <span class="rating-label" data-i18n="profile.interestInsurance">Kfz-Versicherung</span>
+            <span class="rating-value is-unset" data-value-for="insurance">–</span>
+          </div>
+          <input type="range" class="rating-slider" name="rating-insurance" data-category="insurance" min="1" max="10" step="1" value="5">
+        </div>
+        <div class="rating-row">
+          <div class="rating-row-header">
+            <span class="rating-label" data-i18n="profile.interestCharging">Laden von Elektroautos</span>
+            <span class="rating-value is-unset" data-value-for="charging">–</span>
+          </div>
+          <input type="range" class="rating-slider" name="rating-charging" data-category="charging" min="1" max="10" step="1" value="5">
+        </div>
+        <div class="rating-row">
+          <div class="rating-row-header">
+            <span class="rating-label" data-i18n="profile.interestWallbox">Wallbox (inkl. Installation)</span>
+            <span class="rating-value is-unset" data-value-for="wallbox">–</span>
+          </div>
+          <input type="range" class="rating-slider" name="rating-wallbox" data-category="wallbox" min="1" max="10" step="1" value="5">
+        </div>
+        <div class="rating-row">
+          <div class="rating-row-header">
+            <span class="rating-label" data-i18n="profile.interestAccessories">Zubehör</span>
+            <span class="rating-value is-unset" data-value-for="accessories">–</span>
+          </div>
+          <input type="range" class="rating-slider" name="rating-accessories" data-category="accessories" min="1" max="10" step="1" value="5">
+        </div>
       </div>
 
       <p class="login-error" id="profile-error" hidden></p>
