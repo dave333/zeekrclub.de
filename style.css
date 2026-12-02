@@ -793,6 +793,14 @@ html {
   margin-bottom: 0;
 }
 
+.hero-wizard-error {
+  color: #e26b6b;
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  text-align: center;
+}
+
 .login-switch {
   margin-top: 1.25rem;
   font-size: 0.9rem;

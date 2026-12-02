@@ -87,6 +87,7 @@ const translations = {
     "wizard.stepPrefix": "Schritt",
     "wizard.stepOf": "von",
     "wizard.success": "Danke! Wir haben deine Anmeldung erhalten und melden uns bald per E-Mail.",
+    "wizard.error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "membership.title": "Mitgliedschaft",
     "membership.sub": "Alles, was du über die Mitgliedschaft wissen musst.",
     "founding.eyebrow": "🚀 Werde eines unserer ersten 100 Gründungsmitglieder!",
@@ -230,6 +231,7 @@ const translations = {
     "wizard.stepPrefix": "Step",
     "wizard.stepOf": "of",
     "wizard.success": "Thanks! We've received your registration and will be in touch by email soon.",
+    "wizard.error": "Something went wrong. Please try again.",
     "membership.title": "Membership",
     "membership.sub": "Everything you need to know about membership.",
     "founding.eyebrow": "🚀 Become one of our first 100 Founding Members!",
@@ -634,6 +636,8 @@ if (loginLoggedIn && loginLoggedOut) {
     }
   });
 
+  const errorEl = document.getElementById("hero-wizard-error");
+
   wizard.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -645,16 +649,29 @@ if (loginLoggedIn && loginLoggedOut) {
     const zip = wizard.zip.value.trim();
     const model = wizard.model.value.trim();
 
-    const subject = encodeURIComponent("Neues Mitglied – Zeekr Club");
-    const bodyLines = ["Name: " + name, "E-Mail: " + email, "PLZ: " + zip];
-    if (model) bodyLines.push("Zeekr-Modell: " + model);
-    const body = encodeURIComponent(bodyLines.join("\n"));
+    if (errorEl) errorEl.hidden = true;
+    submitBtn.disabled = true;
 
-    window.location.href = "mailto:nygdavid@gmail.com?subject=" + subject + "&body=" + body;
-
-    wizard.hidden = true;
-    if (intro) intro.hidden = true;
-    success.hidden = false;
+    fetch("/register-api/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, zip, model }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Registrierung fehlgeschlagen");
+        wizard.hidden = true;
+        if (intro) intro.hidden = true;
+        success.hidden = false;
+      })
+      .catch((err) => {
+        console.error("Registrering misslyckades:", err);
+        submitBtn.disabled = false;
+        if (errorEl) {
+          const dict = translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
+          errorEl.textContent = dict["wizard.error"];
+          errorEl.hidden = false;
+        }
+      });
   });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
