@@ -31,6 +31,20 @@ const translations = {
     "login.unverifiedNote": "Du hast deine E-Mail-Adresse noch nicht bestätigt.",
     "login.resendVerification": "Bestätigungsmejl erneut senden",
     "login.resendVerificationSent": "Mejl verschickt! Schau in dein Postfach.",
+    "profile.title": "Erzähl uns kurz von dir",
+    "profile.intro": "Das ist komplett freiwillig und hilft uns, die Community und unsere Verhandlungen mit Partnern besser auf euch abzustimmen. Du kannst diesen Schritt auch überspringen.",
+    "profile.modelLabel": "Welches Zeekr-Modell fährst oder interessiert dich? (optional)",
+    "profile.modelPlaceholder": "z. B. Zeekr 7X",
+    "profile.locationLabel": "Wo wohnst du? (optional)",
+    "profile.locationPlaceholder": "z. B. München",
+    "profile.interestsLabel": "Welche Mitgliedervorteile sollen wir als Gruppenrabatt verhandeln? (optional)",
+    "profile.interestInsurance": "Kfz-Versicherung",
+    "profile.interestCharging": "Laden von Elektroautos",
+    "profile.interestWallbox": "Wallbox (inkl. Installation)",
+    "profile.interestAccessories": "Zubehör",
+    "profile.save": "Speichern",
+    "profile.skip": "Überspringen",
+    "profile.error.generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut oder überspringe diesen Schritt.",
     "hero.eyebrow": "ZEEKR CLUB DEUTSCHLAND",
     "hero.audience.owners": "Für Besitzer",
     "hero.audience.interested": "Für Interessierte",
@@ -182,6 +196,20 @@ const translations = {
     "login.unverifiedNote": "You haven't confirmed your email address yet.",
     "login.resendVerification": "Resend confirmation email",
     "login.resendVerificationSent": "Email sent! Check your inbox.",
+    "profile.title": "Tell us a bit about yourself",
+    "profile.intro": "This is completely optional and helps us tailor the community and our partner negotiations to you. You can skip this step too.",
+    "profile.modelLabel": "Which Zeekr model do you drive or are you interested in? (optional)",
+    "profile.modelPlaceholder": "e.g. Zeekr 7X",
+    "profile.locationLabel": "Where do you live? (optional)",
+    "profile.locationPlaceholder": "e.g. Munich",
+    "profile.interestsLabel": "Which member benefits should we negotiate a group discount on? (optional)",
+    "profile.interestInsurance": "Car insurance",
+    "profile.interestCharging": "EV charging",
+    "profile.interestWallbox": "Wallbox (incl. installation)",
+    "profile.interestAccessories": "Accessories",
+    "profile.save": "Save",
+    "profile.skip": "Skip",
+    "profile.error.generic": "Something went wrong. Please try again or skip this step.",
     "hero.eyebrow": "ZEEKR CLUB GERMANY",
     "hero.audience.owners": "For owners",
     "hero.audience.interested": "For those interested",
@@ -627,6 +655,61 @@ if (loginLoggedIn && loginLoggedOut) {
   });
 
   updateMode();
+})();
+
+// ---------- Profilformulär efter verifiering (profil.html) ----------
+(function setupProfileForm() {
+  const form = document.getElementById("profile-form");
+  if (!form) return;
+
+  const errorEl = document.getElementById("profile-error");
+  const submitBtn = document.getElementById("profile-submit");
+  const skipLink = document.getElementById("profile-skip");
+
+  const params = new URLSearchParams(window.location.search);
+  const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "/login.html?verify=success";
+  skipLink.href = nextUrl;
+
+  function dict() {
+    return translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    errorEl.hidden = true;
+
+    const discountInterests = Array.from(form.querySelectorAll('input[name="discountInterests"]:checked')).map(
+      (el) => el.value
+    );
+    const payload = {
+      zeekrModel: form.zeekrModel.value.trim(),
+      location: form.location.value.trim(),
+      discountInterests,
+    };
+
+    submitBtn.disabled = true;
+    fetch("/api/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(payload),
+    })
+      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+      .then(({ ok, data }) => {
+        if (ok && data.ok) {
+          window.location.href = nextUrl;
+          return;
+        }
+        errorEl.textContent = dict()["profile.error.generic"];
+        errorEl.hidden = false;
+        submitBtn.disabled = false;
+      })
+      .catch(() => {
+        errorEl.textContent = dict()["profile.error.generic"];
+        errorEl.hidden = false;
+        submitBtn.disabled = false;
+      });
+  });
 })();
 
 // ---------- Hero-stegformulär på startsidan ----------
