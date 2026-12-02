@@ -753,14 +753,23 @@ const PROFILE_FB_GROUPS = [
 
   // Reglagen visar "–" tills användaren faktiskt rör dem, så att ett
   // osparat betyg inte ser ut som en avsiktlig 5:a.
+  function updateFill(slider) {
+    const min = Number(slider.min) || 0;
+    const max = Number(slider.max) || 100;
+    const pct = ((Number(slider.value) - min) / (max - min)) * 100;
+    slider.style.setProperty("--fill", `${pct}%`);
+  }
+
   const touched = new Set();
   sliders.forEach((slider) => {
     const category = slider.dataset.category;
     const valueEl = form.querySelector(`.rating-value[data-value-for="${category}"]`);
+    updateFill(slider);
     slider.addEventListener("input", () => {
       touched.add(category);
       valueEl.textContent = slider.value;
       valueEl.classList.remove("is-unset");
+      updateFill(slider);
     });
   });
 
