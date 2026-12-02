@@ -86,7 +86,7 @@ const translations = {
     "wizard.next": "Weiter",
     "wizard.stepPrefix": "Schritt",
     "wizard.stepOf": "von",
-    "wizard.success": "Danke! Wir leiten dich gerade zu unserem Discord weiter.",
+    "wizard.success": "Danke! Wir haben deine Anmeldung erhalten und melden uns bald per E-Mail.",
     "membership.title": "Mitgliedschaft",
     "membership.sub": "Alles, was du über die Mitgliedschaft wissen musst.",
     "founding.eyebrow": "🚀 Werde eines unserer ersten 100 Gründungsmitglieder!",
@@ -229,7 +229,7 @@ const translations = {
     "wizard.next": "Next",
     "wizard.stepPrefix": "Step",
     "wizard.stepOf": "of",
-    "wizard.success": "Thanks! We're forwarding you to our Discord now.",
+    "wizard.success": "Thanks! We've received your registration and will be in touch by email soon.",
     "membership.title": "Membership",
     "membership.sub": "Everything you need to know about membership.",
     "founding.eyebrow": "🚀 Become one of our first 100 Founding Members!",
@@ -650,9 +650,6 @@ if (loginLoggedIn && loginLoggedOut) {
     if (model) bodyLines.push("Zeekr-Modell: " + model);
     const body = encodeURIComponent(bodyLines.join("\n"));
 
-    // Öppnar Discord-inbjudan i en ny flik och mejlutkastet i samma flik,
-    // så besökaren faktiskt kommer in i communityn efter att ha lämnat sina uppgifter.
-    window.open("https://discord.gg/8UYRfZAgHB", "_blank", "noopener,noreferrer");
     window.location.href = "mailto:nygdavid@gmail.com?subject=" + subject + "&body=" + body;
 
     wizard.hidden = true;
