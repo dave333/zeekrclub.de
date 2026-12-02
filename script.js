@@ -710,6 +710,30 @@ const PROFILE_FB_GROUPS = [
     // localStorage otillgängligt – fältet förblir tomt, inget krasch
   }
 
+  function prefillFromServer() {
+    fetch("/api/profile", { credentials: "same-origin" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.ok) return;
+        if (data.zeekrModel && !form.zeekrModel.value) form.zeekrModel.value = data.zeekrModel;
+        if (data.zip) form.zip.value = data.zip;
+        sliders.forEach((slider) => {
+          const category = slider.dataset.category;
+          const saved = data.ratings && data.ratings[category];
+          if (saved === undefined) return;
+          slider.value = saved;
+          touched.add(category);
+          const valueEl = form.querySelector(`.rating-value[data-value-for="${category}"]`);
+          valueEl.textContent = saved;
+          valueEl.classList.remove("is-unset");
+          updateFill(slider);
+        });
+      })
+      .catch(() => {
+        // Ingen tidigare profil att förifylla från – inget krasch
+      });
+  }
+
   function currentLang() {
     return getSavedLang() || DEFAULT_LANG;
   }
@@ -770,31 +794,57 @@ const PROFILE_FB_GROUPS = [
       valueEl.textContent = slider.value;
       valueEl.classList.remove("is-unset");
       updateFill(slider);
+      scheduleAutosave();
     });
   });
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    errorEl.hidden = true;
+  prefillFromServer();
 
+  function collectPayload() {
     const ratings = {};
     sliders.forEach((slider) => {
       const category = slider.dataset.category;
       if (touched.has(category)) ratings[category] = Number(slider.value);
     });
 
-    const payload = {
+    return {
       zeekrModel: form.zeekrModel.value.trim(),
       zip: form.zip.value.trim(),
       ratings,
     };
+  }
+
+  // Sparar automatiskt i bakgrunden medan användaren skriver/drar i reglagen,
+  // så att svaren inte går förlorade om sidan stängs innan "Speichern" klickas.
+  let autosaveTimer = null;
+  function scheduleAutosave() {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => {
+      fetch("/api/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(collectPayload()),
+      }).catch(() => {
+        // Tyst bakgrundssparning – fel visas inte, "Speichern" ger ett sista försök
+      });
+    }, 800);
+  }
+
+  form.zeekrModel.addEventListener("input", scheduleAutosave);
+  form.zip.addEventListener("input", scheduleAutosave);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    errorEl.hidden = true;
+    clearTimeout(autosaveTimer);
 
     submitBtn.disabled = true;
     fetch("/api/profile", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
-      body: JSON.stringify(payload),
+      body: JSON.stringify(collectPayload()),
     })
       .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
