@@ -855,6 +855,20 @@ html {
 }
 
 /* ---------- Betygsreglage 1-10 (profil.html) ---------- */
+.rating-group-heading {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 1.75rem !important;
+  margin-bottom: 0.3rem;
+}
+
+.rating-group-note {
+  margin-bottom: 0.5rem !important;
+}
+
+
 .rating-group {
   display: flex;
   flex-direction: column;
