@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club-Umfrage – Zeekr Club</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">ZEEKR <span class="accent">CLUB</span></a>
+    <div class="header-actions">
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="index.html" class="btn btn-nav" data-i18n="legal.back">Zurück zur Startseite</a>
+      <div class="info-menu">
+        <button type="button" class="info-menu-toggle" aria-haspopup="true" aria-expanded="false" data-i18n-aria="menu.toggle" aria-label="Menü öffnen">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <div class="info-menu-dropdown" hidden>
+          <a href="login.html" data-i18n="login.title">Mitgliederbereich</a>
+          <a href="mitgliedschaft.html" data-i18n="footer.membership">Mitgliedschaft</a>
+          <a href="umfrage.html" data-i18n="survey.menuParticipate">An der Umfrage teilnehmen</a>
+          <a href="umfrage.html#ergebnisse" data-i18n="survey.menuResults">Ergebnisse ansehen</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section login-placeholder">
+    <h1 data-i18n="survey.pageTitle">Club-Umfrage</h1>
+
+    <div class="survey-tabs">
+      <button type="button" class="survey-tab" id="survey-tab-participate" data-i18n="survey.tabParticipate">Teilnehmen</button>
+      <button type="button" class="survey-tab" id="survey-tab-results" data-i18n="survey.tabResults">Ergebnisse</button>
+    </div>
+
+    <!-- Teilnehmen -->
+    <div id="survey-participate-view">
+      <p class="login-note" data-i18n="survey.intro">
+        Hilf uns, den Zeekr Club weiterzuentwickeln. Die Umfrage dauert etwa 5–10 Minuten, ist in vier kurze Abschnitte unterteilt und du kannst jederzeit pausieren und später weitermachen – deine Antworten werden automatisch gespeichert. Deine Antworten sind mit deinem Konto verknüpft, fließen aber nur in anonymisierte, zusammengefasste Ergebnisse ein.
+      </p>
+
+      <!-- Inte inloggad -->
+      <div id="survey-login-required" hidden>
+        <p class="login-error" data-i18n="survey.loginRequired">Du musst angemeldet sein, um an der Umfrage teilzunehmen.</p>
+        <p><a href="login.html" class="btn btn-primary" data-i18n="survey.loginCta">Jetzt anmelden oder registrieren</a></p>
+      </div>
+
+      <!-- Inloggad: enkäten -->
+      <div id="survey-wizard" hidden>
+        <p class="login-note" id="survey-resumed-note" data-i18n="survey.resumedNote" hidden>Wir haben deine vorherigen Antworten wiederhergestellt.</p>
+        <p class="login-note" id="survey-completed-note" data-i18n="survey.completedNote" hidden>Vielen Dank! Deine Antworten wurden gespeichert.</p>
+
+        <div class="survey-progress">
+          <div class="survey-progress-track"><div class="survey-progress-fill" id="survey-progress-fill"></div></div>
+          <p class="survey-progress-label" id="survey-progress-label"></p>
+        </div>
+
+        <h2 id="survey-section-title" class="profile-form-heading"></h2>
+        <div id="survey-questions"></div>
+
+        <p class="login-error" id="survey-error" hidden></p>
+        <p class="login-note" data-i18n="survey.saveNote">Deine Antworten werden automatisch gespeichert.</p>
+
+        <div class="survey-nav">
+          <button type="button" class="btn btn-nav" id="survey-back-btn" data-i18n="survey.back">Zurück</button>
+          <button type="button" class="btn btn-primary" id="survey-next-btn" data-i18n="survey.next">Weiter</button>
+          <button type="button" class="btn btn-primary" id="survey-submit-btn" data-i18n="survey.submit" hidden>Umfrage abschicken</button>
+        </div>
+      </div>
+
+      <div id="survey-thanks" hidden>
+        <p class="login-note" data-i18n="survey.thanksFinal">Vielen Dank für deine Teilnahme an der Club-Umfrage!</p>
+        <p><button type="button" class="login-switch-link" id="survey-edit-again-btn" data-i18n="survey.editAfterSubmit">Du kannst deine Antworten hier jederzeit ändern.</button></p>
+      </div>
+    </div>
+
+    <!-- Ergebnisse -->
+    <div id="survey-results-view" hidden>
+      <h2 class="profile-form-heading" data-i18n="survey.resultsTitle">Ergebnisse der Mitgliederumfrage</h2>
+      <p class="login-note" data-i18n="survey.resultsIntro">Eine Zusammenfassung der bisherigen Antworten. Die Ergebnisse werden laufend aus echten Umfrageantworten berechnet.</p>
+      <p class="login-error" id="survey-results-preliminary" data-i18n="survey.resultsPreliminary" hidden>Vorläufiges Ergebnis – noch nicht genug Antworten für ein vollständiges Bild.</p>
+
+      <p class="survey-results-total" id="survey-results-total"></p>
+
+      <label for="survey-model-filter" data-i18n="survey.resultsModelFilter">Nach Modell filtern</label>
+      <select id="survey-model-filter"></select>
+
+      <div id="survey-results-content"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.text">&copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.</p>
+    <div class="footer-legal">
+      <a href="impressum.html" data-i18n="footer.impressum">Impressum</a>
+      <a href="datenschutz.html" data-i18n="footer.datenschutz">Datenschutz</a>
+      <a href="kontakt.html" data-i18n="footer.kontakt">Kontakt</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>

@@ -1079,3 +1079,228 @@ html {
     gap: 1rem 1.5rem;
   }
 }
+
+/* ---------- Club-Umfrage (umfrage.html) ---------- */
+.survey-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.survey-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.survey-tab.is-active {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.survey-progress {
+  margin: 1.5rem 0 1rem;
+}
+
+.survey-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.survey-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+  width: 0%;
+}
+
+.survey-progress-label {
+  margin-top: 0.5rem !important;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.survey-question {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.survey-question-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.survey-max-note {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.survey-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.survey-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.survey-option:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.survey-option.is-checked {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold);
+}
+
+.survey-option input {
+  accent-color: var(--gold);
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.survey-option span {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.survey-option.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.survey-text-input {
+  width: 100%;
+  font: inherit;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: var(--text);
+  resize: vertical;
+}
+
+.survey-text-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.survey-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.survey-nav .btn {
+  flex: 1;
+}
+
+#survey-model-filter {
+  display: block;
+  font: inherit;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  color: var(--text);
+  margin: 0.4rem 0 1.5rem;
+}
+
+.survey-results-total {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.survey-chart-block {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.survey-chart-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.survey-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.survey-bar-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.survey-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.survey-bar-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+.survey-bar-pct {
+  font-size: 0.85rem;
+  color: var(--gold);
+  text-align: right;
+  font-weight: 600;
+}
+
+.survey-teaser {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.survey-teaser a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .survey-nav {
+    flex-wrap: wrap;
+  }
+}
