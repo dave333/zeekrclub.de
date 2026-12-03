@@ -31,6 +31,22 @@ const translations = {
     "login.unverifiedNote": "Du hast deine E-Mail-Adresse noch nicht bestätigt.",
     "login.resendVerification": "Bestätigungsmejl erneut senden",
     "login.resendVerificationSent": "Mejl verschickt! Schau in dein Postfach.",
+    "login.error.invalid_token": "Dieser Link ist ungültig oder abgelaufen.",
+    "login.forgotPasswordLink": "Passwort vergessen?",
+    "login.forgotTitle": "Passwort zurücksetzen",
+    "login.forgotText": "Gib deine E-Mail-Adresse ein. Falls ein Konto existiert, schicken wir dir einen Link zum Zurücksetzen.",
+    "login.forgotSubmit": "Link senden",
+    "login.forgotSent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir dir einen Link zum Zurücksetzen gesendet. Schau in dein Postfach.",
+    "login.backToLogin": "Zurück zur Anmeldung",
+    "reset.title": "Neues Passwort festlegen",
+    "reset.intro": "Wähle ein neues Passwort für dein Konto.",
+    "reset.newPasswordLabel": "Neues Passwort",
+    "reset.newPasswordPlaceholder": "Mind. 8 Zeichen",
+    "reset.submit": "Passwort speichern",
+    "reset.success": "Passwort gespeichert! Du bist jetzt angemeldet.",
+    "reset.invalidToken": "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
+    "reset.requestNewLink": "Neuen Link anfordern",
+    "reset.goToProfile": "Zum Profil",
     "profile.welcomeHeading": "Willkommen im Zeekr Club!",
     "profile.welcomeIntro": "Deine E-Mail-Adresse ist bestätigt. Hier findest du alles, um direkt loszulegen.",
     "profile.forumHeading": "🙋 Stell dich im Forum vor",
@@ -209,6 +225,22 @@ const translations = {
     "login.unverifiedNote": "You haven't confirmed your email address yet.",
     "login.resendVerification": "Resend confirmation email",
     "login.resendVerificationSent": "Email sent! Check your inbox.",
+    "login.error.invalid_token": "This link is invalid or has expired.",
+    "login.forgotPasswordLink": "Forgot your password?",
+    "login.forgotTitle": "Reset your password",
+    "login.forgotText": "Enter your email address. If an account exists, we'll send you a reset link.",
+    "login.forgotSubmit": "Send link",
+    "login.forgotSent": "If an account with that email exists, we've sent a password reset link. Check your inbox.",
+    "login.backToLogin": "Back to login",
+    "reset.title": "Set a new password",
+    "reset.intro": "Choose a new password for your account.",
+    "reset.newPasswordLabel": "New password",
+    "reset.newPasswordPlaceholder": "At least 8 characters",
+    "reset.submit": "Save password",
+    "reset.success": "Password saved! You're now logged in.",
+    "reset.invalidToken": "This link is invalid or has expired. Request a new one.",
+    "reset.requestNewLink": "Request a new link",
+    "reset.goToProfile": "Go to profile",
     "profile.welcomeHeading": "Welcome to Zeekr Club!",
     "profile.welcomeIntro": "Your email address is confirmed. Here's everything you need to get started.",
     "profile.forumHeading": "🙋 Introduce yourself in the forum",
@@ -614,6 +646,15 @@ if (loginLoggedIn && loginLoggedOut) {
   const submitBtn = document.getElementById("login-submit");
   const switchBtn = document.getElementById("login-switch-btn");
   const switchText = document.getElementById("login-switch-text");
+  const forgotRow = document.getElementById("login-forgot-row");
+  const forgotBtn = document.getElementById("login-forgot-btn");
+  const loggedOutBlock = document.getElementById("login-logged-out");
+  const forgotBlock = document.getElementById("login-forgot");
+  const backToLoginBtn = document.getElementById("login-back-to-login-btn");
+  const forgotForm = document.getElementById("forgot-form");
+  const forgotErrorEl = document.getElementById("forgot-error");
+  const forgotSentEl = document.getElementById("forgot-sent");
+  const forgotSubmitBtn = document.getElementById("forgot-submit");
 
   let mode = "login"; // "login" eller "register"
 
@@ -628,6 +669,7 @@ if (loginLoggedIn && loginLoggedOut) {
     submitBtn.textContent = mode === "login" ? d["login.loginSubmit"] : d["login.registerSubmit"];
     switchText.textContent = mode === "login" ? d["login.switchToRegisterPrompt"] : d["login.switchToLoginPrompt"];
     switchBtn.textContent = mode === "login" ? d["login.switchToRegisterLink"] : d["login.switchToLoginLink"];
+    forgotRow.hidden = mode !== "login";
     errorEl.hidden = true;
   }
 
@@ -635,6 +677,53 @@ if (loginLoggedIn && loginLoggedOut) {
     mode = mode === "login" ? "register" : "login";
     updateMode();
   });
+
+  if (forgotBtn && forgotBlock && loggedOutBlock) {
+    forgotBtn.addEventListener("click", () => {
+      loggedOutBlock.hidden = true;
+      forgotBlock.hidden = false;
+      forgotErrorEl.hidden = true;
+      forgotSentEl.hidden = true;
+      forgotForm.hidden = false;
+      forgotForm.reset();
+    });
+
+    backToLoginBtn.addEventListener("click", () => {
+      forgotBlock.hidden = true;
+      loggedOutBlock.hidden = false;
+    });
+
+    forgotForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      forgotErrorEl.hidden = true;
+      const email = forgotForm.email.value.trim();
+
+      forgotSubmitBtn.disabled = true;
+      fetch("/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ email }),
+      })
+        .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+        .then(({ ok, data }) => {
+          forgotSubmitBtn.disabled = false;
+          if (ok && data.ok) {
+            forgotSentEl.hidden = false;
+            forgotForm.hidden = true;
+            return;
+          }
+          const d = dict();
+          forgotErrorEl.textContent = d["login.error." + data.error] || d["login.error.generic"];
+          forgotErrorEl.hidden = false;
+        })
+        .catch(() => {
+          forgotSubmitBtn.disabled = false;
+          forgotErrorEl.textContent = dict()["login.error.generic"];
+          forgotErrorEl.hidden = false;
+        });
+    });
+  }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", updateMode);
@@ -685,6 +774,66 @@ if (loginLoggedIn && loginLoggedOut) {
   });
 
   updateMode();
+})();
+
+// ---------- Nytt lösenord efter "glömt lösenord" (reset-password.html) ----------
+(function setupResetPasswordForm() {
+  const form = document.getElementById("reset-form");
+  if (!form) return;
+
+  const formBlock = document.getElementById("reset-form-block");
+  const invalidBlock = document.getElementById("reset-invalid");
+  const successBlock = document.getElementById("reset-success");
+  const errorEl = document.getElementById("reset-error");
+  const submitBtn = document.getElementById("reset-submit");
+
+  function dict() {
+    return translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
+  }
+
+  const token = new URLSearchParams(window.location.search).get("token") || "";
+  if (!token) {
+    formBlock.hidden = true;
+    invalidBlock.hidden = false;
+    return;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    errorEl.hidden = true;
+
+    const password = form.password.value;
+    submitBtn.disabled = true;
+
+    fetch("/auth/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ token, password }),
+    })
+      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+      .then(({ ok, data }) => {
+        if (ok && data.ok) {
+          formBlock.hidden = true;
+          successBlock.hidden = false;
+          return;
+        }
+        if (data.error === "invalid_token") {
+          formBlock.hidden = true;
+          invalidBlock.hidden = false;
+          return;
+        }
+        const d = dict();
+        errorEl.textContent = d["login.error." + data.error] || d["login.error.generic"];
+        errorEl.hidden = false;
+        submitBtn.disabled = false;
+      })
+      .catch(() => {
+        errorEl.textContent = dict()["login.error.generic"];
+        errorEl.hidden = false;
+        submitBtn.disabled = false;
+      });
+  });
 })();
 
 // ---------- Profilformulär efter verifiering (profil.html) ----------

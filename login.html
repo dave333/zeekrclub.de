@@ -74,9 +74,36 @@
         <button type="submit" class="btn btn-primary" id="login-submit" data-i18n="login.loginSubmit">Anmelden</button>
       </form>
 
+      <p class="login-switch" id="login-forgot-row">
+        <button type="button" id="login-forgot-btn" class="login-switch-link" data-i18n="login.forgotPasswordLink">Passwort vergessen?</button>
+      </p>
+
       <p class="login-switch">
         <span id="login-switch-text" data-i18n="login.switchToRegisterPrompt">Noch kein Konto?</span>
         <button type="button" id="login-switch-btn" class="login-switch-link" data-i18n="login.switchToRegisterLink">Jetzt registrieren</button>
+      </p>
+    </div>
+
+    <!-- Passwort vergessen: E-Mail-Formular -->
+    <div id="login-forgot" hidden>
+      <h2 class="profile-form-heading" data-i18n="login.forgotTitle">Passwort zurücksetzen</h2>
+      <p class="login-note" data-i18n="login.forgotText">
+        Gib deine E-Mail-Adresse ein. Falls ein Konto existiert, schicken wir dir einen Link zum Zurücksetzen.
+      </p>
+
+      <form class="t-form" id="forgot-form">
+        <label for="forgot-email" data-i18n="login.emailLabel">E-Mail</label>
+        <input type="email" id="forgot-email" name="email" placeholder="max@beispiel.de" data-i18n-placeholder="login.emailPlaceholder" required>
+
+        <p class="login-error" id="forgot-error" hidden></p>
+
+        <button type="submit" class="btn btn-primary" id="forgot-submit" data-i18n="login.forgotSubmit">Link senden</button>
+      </form>
+
+      <p class="login-note" id="forgot-sent" data-i18n="login.forgotSent" hidden>Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir dir einen Link zum Zurücksetzen gesendet. Schau in dein Postfach.</p>
+
+      <p class="login-switch">
+        <button type="button" id="login-back-to-login-btn" class="login-switch-link" data-i18n="login.backToLogin">Zurück zur Anmeldung</button>
       </p>
     </div>
 
