@@ -557,20 +557,24 @@ if (loginLoggedIn && loginLoggedOut) {
     .then((res) => res.json())
     .then((data) => {
       if (data.loggedIn) {
-        document.getElementById("login-username").textContent = data.name;
-        loginLoggedIn.hidden = false;
-        loginLoggedOut.hidden = true;
-
         if (ssoPending && data.verified) {
           // Redan inloggad och verifierad, sidan nåddes via en väntande SSO-förfrågan från forumet
           window.location.href = "/auth/sso/continue";
           return;
         }
 
-        if (verifyResult === "success") showStatusNote("login.verifySuccess");
+        if (data.verified) {
+          // Verifierade medlemmar har sin profilsida som mitgliederbereich
+          window.location.href = "/profil.html";
+          return;
+        }
+
+        document.getElementById("login-username").textContent = data.name;
+        loginLoggedIn.hidden = false;
+        loginLoggedOut.hidden = true;
 
         const unverifiedNote = document.getElementById("login-unverified-note");
-        if (unverifiedNote && data.verified === false) {
+        if (unverifiedNote) {
           unverifiedNote.hidden = false;
           if (ssoPending) showStatusNote("login.needsVerify");
           const resendBtn = document.getElementById("login-resend-btn");
@@ -704,7 +708,7 @@ const PROFILE_FB_GROUPS = [
   const sliders = Array.from(form.querySelectorAll(".rating-slider"));
 
   const params = new URLSearchParams(window.location.search);
-  const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "/login.html?verify=success";
+  const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "index.html";
   skipLink.href = nextUrl;
 
   try {
