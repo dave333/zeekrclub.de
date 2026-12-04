@@ -199,15 +199,11 @@ const translations = {
     "survey.menuParticipate": "An der Umfrage teilnehmen",
     "survey.menuResults": "Ergebnisse ansehen",
     "survey.pageTitle": "Club-Umfrage",
-    "survey.intro": "Hilf uns, den Zeekr Club weiterzuentwickeln. Die Umfrage dauert etwa 5–10 Minuten, ist in vier kurze Abschnitte unterteilt und du kannst jederzeit pausieren und später weitermachen – deine Antworten werden automatisch gespeichert. Deine Antworten sind mit deinem Konto verknüpft, fließen aber nur in anonymisierte, zusammengefasste Ergebnisse ein.",
+    "survey.intro": "Hilf uns, den Zeekr Club weiterzuentwickeln. Die Umfrage dauert etwa 5–10 Minuten und du kannst jederzeit pausieren und später weitermachen – deine Antworten werden automatisch gespeichert. Deine Antworten sind mit deinem Konto verknüpft, fließen aber nur in anonymisierte, zusammengefasste Ergebnisse ein.",
     "survey.loginRequired": "Du musst angemeldet sein, um an der Umfrage teilzunehmen.",
     "survey.loginCta": "Jetzt anmelden oder registrieren",
     "survey.tabParticipate": "Teilnehmen",
     "survey.tabResults": "Ergebnisse",
-    "survey.step": "Abschnitt",
-    "survey.ofWord": "von",
-    "survey.next": "Weiter",
-    "survey.back": "Zurück",
     "survey.submit": "Umfrage abschicken",
     "survey.saveNote": "Deine Antworten werden automatisch gespeichert.",
     "survey.resumedNote": "Wir haben deine vorherigen Antworten wiederhergestellt.",
@@ -589,15 +585,11 @@ const translations = {
     "survey.menuParticipate": "Take the survey",
     "survey.menuResults": "View results",
     "survey.pageTitle": "Club survey",
-    "survey.intro": "Help us shape the future of the Zeekr Club. The survey takes about 5–10 minutes, is split into four short sections, and you can pause and continue anytime – your answers are saved automatically. Your answers are linked to your account, but only feed into anonymized, aggregated results.",
+    "survey.intro": "Help us shape the future of the Zeekr Club. The survey takes about 5–10 minutes and you can pause and continue anytime – your answers are saved automatically. Your answers are linked to your account, but only feed into anonymized, aggregated results.",
     "survey.loginRequired": "You need to be logged in to take the survey.",
     "survey.loginCta": "Log in or create an account",
     "survey.tabParticipate": "Take part",
     "survey.tabResults": "Results",
-    "survey.step": "Section",
-    "survey.ofWord": "of",
-    "survey.next": "Next",
-    "survey.back": "Back",
     "survey.submit": "Submit survey",
     "survey.saveNote": "Your answers are saved automatically.",
     "survey.resumedNote": "We've restored your previous answers.",
@@ -1605,13 +1597,8 @@ const SURVEY_SECTIONS = [
   const resultsView = document.getElementById("survey-results-view");
   const loginRequiredEl = document.getElementById("survey-login-required");
   const resumedNoteEl = document.getElementById("survey-resumed-note");
-  const progressFillEl = document.getElementById("survey-progress-fill");
-  const progressLabelEl = document.getElementById("survey-progress-label");
-  const sectionTitleEl = document.getElementById("survey-section-title");
   const questionsEl = document.getElementById("survey-questions");
   const errorEl = document.getElementById("survey-error");
-  const backBtn = document.getElementById("survey-back-btn");
-  const nextBtn = document.getElementById("survey-next-btn");
   const submitBtn = document.getElementById("survey-submit-btn");
   const thanksEl = document.getElementById("survey-thanks");
   const editAgainBtn = document.getElementById("survey-edit-again-btn");
@@ -1621,9 +1608,9 @@ const SURVEY_SECTIONS = [
   const resultsContentEl = document.getElementById("survey-results-content");
 
   let answers = {};
-  let sectionIndex = 0;
   let saveTimer = null;
   let resultsLoaded = false;
+  const conditionalNodes = [];
 
   function dict() {
     return translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
@@ -1716,7 +1703,7 @@ const SURVEY_SECTIONS = [
           label.classList.toggle("is-checked", input.checked);
           scheduleSave();
           if (question.type === "multi" && question.max) updateMultiDisabled(question, optionsWrap);
-          if (question.id === "e1") renderSection();
+          if (question.id === "e1") updateConditionalVisibility();
         });
         optionsWrap.appendChild(label);
       });
@@ -1810,32 +1797,37 @@ const SURVEY_SECTIONS = [
     return wrap;
   }
 
-  function currentSection() {
-    return SURVEY_SECTIONS[sectionIndex];
+  function updateConditionalVisibility() {
+    conditionalNodes.forEach(({ node, showIf }) => {
+      node.hidden = !showIf(answers);
+    });
   }
 
-  function renderSection() {
-    const section = currentSection();
-    sectionTitleEl.textContent = t(section.titleKey);
+  function renderAll() {
     questionsEl.innerHTML = "";
-    if (section.id === "E") {
-      const intro = document.createElement("p");
-      intro.className = "login-note";
-      intro.textContent = t("survey.moderatorIntro");
-      questionsEl.appendChild(intro);
-    }
-    section.questions
-      .filter((q) => !q.showIf || q.showIf(answers))
-      .forEach((q) => questionsEl.appendChild(renderQuestion(q)));
+    conditionalNodes.length = 0;
+    SURVEY_SECTIONS.forEach((section) => {
+      const heading = document.createElement("h2");
+      heading.className = "profile-form-heading survey-section-heading";
+      heading.textContent = t(section.titleKey);
+      questionsEl.appendChild(heading);
 
-    const pct = ((sectionIndex + 1) / SURVEY_SECTIONS.length) * 100;
-    progressFillEl.style.width = pct + "%";
-    progressLabelEl.textContent = t("survey.step") + " " + (sectionIndex + 1) + " " + t("survey.ofWord") + " " + SURVEY_SECTIONS.length;
+      if (section.id === "E") {
+        const intro = document.createElement("p");
+        intro.className = "login-note";
+        intro.textContent = t("survey.moderatorIntro");
+        questionsEl.appendChild(intro);
+      }
 
-    backBtn.hidden = sectionIndex === 0;
-    const isLast = sectionIndex === SURVEY_SECTIONS.length - 1;
-    nextBtn.hidden = isLast;
-    submitBtn.hidden = !isLast;
+      section.questions.forEach((q) => {
+        const node = renderQuestion(q);
+        if (q.showIf) {
+          node.hidden = !q.showIf(answers);
+          conditionalNodes.push({ node, showIf: q.showIf });
+        }
+        questionsEl.appendChild(node);
+      });
+    });
     errorEl.hidden = true;
   }
 
@@ -1858,19 +1850,6 @@ const SURVEY_SECTIONS = [
       body: JSON.stringify(payload),
     }).then((res) => res.json().then((data) => ({ ok: res.ok, data })));
   }
-
-  backBtn.addEventListener("click", () => {
-    if (sectionIndex > 0) {
-      sectionIndex--;
-      renderSection();
-    }
-  });
-
-  nextBtn.addEventListener("click", () => {
-    saveAnswers(false);
-    sectionIndex++;
-    renderSection();
-  });
 
   submitBtn.addEventListener("click", () => {
     submitBtn.disabled = true;
@@ -1895,8 +1874,7 @@ const SURVEY_SECTIONS = [
   editAgainBtn.addEventListener("click", () => {
     thanksEl.hidden = true;
     wizardRoot.hidden = false;
-    sectionIndex = 0;
-    renderSection();
+    renderAll();
   });
 
   fetch("/api/me", { credentials: "same-origin" })
@@ -1916,7 +1894,7 @@ const SURVEY_SECTIONS = [
           } else {
             wizardRoot.hidden = false;
             if (Object.keys(answers).length > 0) resumedNoteEl.hidden = false;
-            renderSection();
+            renderAll();
           }
         });
     })
@@ -2065,7 +2043,7 @@ const SURVEY_SECTIONS = [
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!wizardRoot.hidden) renderSection();
+      if (!wizardRoot.hidden) renderAll();
       if (!resultsView.hidden) {
         modelFilterEl.innerHTML = "";
         loadResults();

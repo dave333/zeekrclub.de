@@ -1129,29 +1129,8 @@ html {
   color: var(--gold);
 }
 
-.survey-progress {
-  margin: 1.5rem 0 1rem;
-}
-
-.survey-progress-track {
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-.survey-progress-fill {
-  height: 100%;
-  background: var(--gold);
-  border-radius: 999px;
-  transition: width 0.2s ease;
-  width: 0%;
-}
-
-.survey-progress-label {
-  margin-top: 0.5rem !important;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+#survey-questions > .survey-section-heading:first-child {
+  margin-top: 0;
 }
 
 .survey-question {
@@ -1236,13 +1215,8 @@ html {
 
 .survey-nav {
   display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
+  justify-content: center;
   margin-top: 1.5rem;
-}
-
-.survey-nav .btn {
-  flex: 1;
 }
 
 #survey-model-filter {
@@ -1308,8 +1282,3 @@ html {
   font-weight: 600;
 }
 
-@media (max-width: 700px) {
-  .survey-nav {
-    flex-wrap: wrap;
-  }
-}
