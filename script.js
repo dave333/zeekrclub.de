@@ -74,6 +74,7 @@ const translations = {
     "profile.save": "Speichern",
     "profile.skip": "Überspringen",
     "profile.error.generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut oder überspringe diesen Schritt.",
+    "hero.launchFlag": "Start Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB DEUTSCHLAND",
     "hero.audience.owners": "Für Besitzer",
     "hero.audience.interested": "Für Interessierte",
@@ -232,8 +233,6 @@ const translations = {
     "survey.resultsNoData": "Noch keine Ergebnisse – sei die oder der Erste!",
     "survey.resultsAvgSuffix": "von 5",
 
-    "survey.teaserSuffix": "Mitglieder haben an der Club-Umfrage teilgenommen",
-    "survey.teaserCta": "Jetzt mitmachen",
 
     "survey.sectionA": "Hintergrund",
     "survey.sectionB": "Forum & Wissensdatenbank",
@@ -465,6 +464,7 @@ const translations = {
     "profile.save": "Save",
     "profile.skip": "Skip",
     "profile.error.generic": "Something went wrong. Please try again or skip this step.",
+    "hero.launchFlag": "Launching Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB GERMANY",
     "hero.audience.owners": "For owners",
     "hero.audience.interested": "For those interested",
@@ -623,8 +623,6 @@ const translations = {
     "survey.resultsNoData": "No results yet – be the first!",
     "survey.resultsAvgSuffix": "of 5",
 
-    "survey.teaserSuffix": "members have taken the club survey",
-    "survey.teaserCta": "Join in now",
 
     "survey.sectionA": "Background",
     "survey.sectionB": "Forum & knowledge base",
@@ -2076,51 +2074,6 @@ const SURVEY_SECTIONS = [
   });
 
   showTab(window.location.hash === "#ergebnisse" ? "results" : "participate");
-})();
-
-// ---------- Startsidans "X medlemmar har deltagit"-länk (index.html) ----------
-(function setupSurveyTeaser() {
-  const el = document.getElementById("survey-teaser");
-  if (!el) return;
-
-  function dict() {
-    return translations[getSavedLang() || DEFAULT_LANG] || translations[DEFAULT_LANG];
-  }
-
-  function render(count) {
-    el.innerHTML = "";
-    const text = document.createElement("span");
-    text.textContent = count + " " + dict()["survey.teaserSuffix"];
-    const link = document.createElement("a");
-    link.href = "umfrage.html";
-    link.textContent = dict()["survey.teaserCta"];
-    el.appendChild(text);
-    el.appendChild(document.createTextNode(" – "));
-    el.appendChild(link);
-    el.hidden = false;
-  }
-
-  fetch("/api/survey/results")
-    .then((res) => res.json())
-    .then((data) => {
-      if (data.ok && data.total > 0) render(data.total);
-    })
-    .catch(() => {
-      // Tyst fel – teasern är bara en trevlig tillägg, inte kritisk
-    });
-
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (!el.hidden) {
-        fetch("/api/survey/results")
-          .then((res) => res.json())
-          .then((data) => {
-            if (data.ok && data.total > 0) render(data.total);
-          })
-          .catch(() => {});
-      }
-    });
-  });
 })();
 
 // Gör så att klick på nav-länkar scrollar mjukt till rätt sektion
