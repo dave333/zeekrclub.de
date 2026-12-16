@@ -3,6 +3,7 @@
 const translations = {
   de: {
     "menu.toggle": "Menü öffnen",
+    "nav.help": "Zeekr-Hilfe",
     "login.title": "Mitgliederbereich",
     "login.text": "Hier entsteht bald ein Mitgliederbereich mit exklusiven Dokumenten und Guides. Melde dich an oder erstelle kostenlos ein Konto.",
     "login.welcomePrefix": "Angemeldet als",
@@ -129,6 +130,18 @@ const translations = {
     "final.form.modelPlaceholder": "z. B. Zeekr 7X",
     "final.form.submit": "Jetzt Mitglied werden",
     "hero.learnMore": "Mehr über die Mitgliedschaft erfahren →",
+    "guide.eyebrow": "BESITZER-GUIDE",
+    "guide.heading": "160 Antworten rund um deinen Zeekr",
+    "guide.sub": "Service, Laden, Garantie, die App und mehr – sortiert nach Modell. Durchsuchbar, zweisprachig und wächst ständig weiter.",
+    "guide.searchPlaceholder": "z. B. Reifendruck, V2L, Garantie …",
+    "guide.searchBtn": "Suchen",
+    "guide.factLabel": "💡 Wusstest du schon?",
+    "guide.lockedLabel": "🔒 Nur für Mitglieder",
+    "guide.lockedQuestion": "Kann ich externe Geräte über den 9X mit Strom versorgen (V2L)?",
+    "guide.lockedAnswer": "Ja, der 9X unterstützt Vehicle-to-Load. Über den optionalen Adapter an der Ladebuchse oder eine 230-V-Steckdose im Innenraum kannst du externe Geräte, Campingausrüstung oder Werkzeug direkt aus der Fahrzeugbatterie versorgen, solange die Mindest-Akkureserve nicht unterschritten wird.",
+    "guide.lockedOverlay": "Antwort nur für Mitglieder sichtbar.",
+    "guide.lockedCta": "Jetzt kostenlos Mitglied werden →",
+    "guide.cardsLinkText": "Alle Themen ansehen →",
     "wizard.back": "Zurück",
     "wizard.goToStep1": "Zu Schritt 1 springen",
     "wizard.goToStep2": "Zu Schritt 2 springen",
@@ -389,6 +402,7 @@ const translations = {
   },
   en: {
     "menu.toggle": "Open menu",
+    "nav.help": "Zeekr Help",
     "login.title": "Members area",
     "login.text": "A members area with exclusive documents and guides is coming soon. Log in or create a free account.",
     "login.welcomePrefix": "Signed in as",
@@ -515,6 +529,18 @@ const translations = {
     "final.form.modelPlaceholder": "e.g. Zeekr 7X",
     "final.form.submit": "Become a member",
     "hero.learnMore": "Learn more about membership →",
+    "guide.eyebrow": "OWNER'S GUIDE",
+    "guide.heading": "160 answers about your Zeekr",
+    "guide.sub": "Service, charging, warranty, the app and more – organised by model. Searchable, bilingual and growing all the time.",
+    "guide.searchPlaceholder": "e.g. tyre pressure, V2L, warranty …",
+    "guide.searchBtn": "Search",
+    "guide.factLabel": "💡 Did you know?",
+    "guide.lockedLabel": "🔒 Members only",
+    "guide.lockedQuestion": "Can I power external devices from the 9X (V2L)?",
+    "guide.lockedAnswer": "Yes, the 9X supports Vehicle-to-Load. Using the optional adapter at the charging port or a 230V socket inside the cabin, you can power external devices, camping gear or tools directly from the car's battery, as long as the minimum battery reserve isn't exceeded.",
+    "guide.lockedOverlay": "Answer visible to members only.",
+    "guide.lockedCta": "Become a free member →",
+    "guide.cardsLinkText": "See all topics →",
     "wizard.back": "Back",
     "wizard.goToStep1": "Jump to step 1",
     "wizard.goToStep2": "Jump to step 2",
@@ -2079,10 +2105,6 @@ const HELP_STATIC = {
     de: "Antworten auf die häufigsten Fragen rund um Service, Laden, Garantie und Bedienung – sortiert nach Modell. Wähle unten dein Modell aus.",
     en: "Answers to the most common questions about service, charging, warranty and features – organised by model. Choose your model below."
   },
-  testNotice: {
-    de: "⚠️ Interne Testversion – noch nicht öffentlich, nicht verlinkt und nicht vollständig.",
-    en: "⚠️ Internal test version – not public yet, not linked anywhere and not complete."
-  },
   backBtn: { de: "← Andere Modelle anzeigen", en: "← Show other models" },
   lockedOverlay: {
     de: '🔒 Für Mitglieder &ndash; <a href="login.html">jetzt anmelden oder kostenlos registrieren</a>, um die volle Antwort zu sehen.',
@@ -2810,7 +2832,6 @@ const HELP_MODELS = [
   const backBtn = document.getElementById("help-back-btn");
   const heroTitleEl = document.getElementById("help-hero-title");
   const heroIntroEl = document.getElementById("help-hero-intro");
-  const testNoticeEl = document.getElementById("help-test-notice");
   const searchEl = document.getElementById("help-search");
   const searchNoResultsEl = document.getElementById("help-search-no-results");
 
@@ -2820,7 +2841,6 @@ const HELP_MODELS = [
   function applyHelpStaticText() {
     heroTitleEl.textContent = helpPick(HELP_STATIC.heroTitle);
     heroIntroEl.textContent = helpPick(HELP_STATIC.heroIntro);
-    testNoticeEl.textContent = helpPick(HELP_STATIC.testNotice);
     backBtn.textContent = helpPick(HELP_STATIC.backBtn);
     searchEl.placeholder = helpPick(HELP_STATIC.searchPlaceholder);
     searchNoResultsEl.textContent = helpPick(HELP_STATIC.searchNoResults);
@@ -3006,15 +3026,95 @@ const HELP_MODELS = [
     renderModel(model, itemNum ? "help-item-" + modelId + "-" + itemNum : null);
   }
 
+  // Sök från startsidans "Ägarguiden"-sökfält (?q=...): öppnar första modellen som har en matchande fråga/svar
+  function openFromQuery() {
+    const q = new URLSearchParams(window.location.search).get("q");
+    const query = (q || "").trim();
+    if (!query) return false;
+    const lower = query.toLowerCase();
+    const match = HELP_MODELS.find((model) =>
+      model.categories.some((cat) =>
+        cat.items.some(
+          (item) => helpPick(item.q).toLowerCase().includes(lower) || helpPick(item.a).toLowerCase().includes(lower)
+        )
+      )
+    );
+    if (!match) return false;
+    renderModel(match);
+    searchEl.value = query;
+    applySearchFilter();
+    return true;
+  }
+
   fetch("/api/me", { credentials: "same-origin" })
     .then((res) => res.json())
     .then((me) => {
       loggedIn = !!me.loggedIn;
       if (!contentEl.hidden && currentModel) renderModel(currentModel);
-      else openFromHash();
+      else if (!openFromQuery()) openFromHash();
     })
     .catch(() => {
       loggedIn = false;
-      openFromHash();
+      if (!openFromQuery()) openFromHash();
     });
+})();
+
+// ---------- Ägarguiden: marknadsföringssektion på startsidan ----------
+// Visar 8 miniatyrkort som länkar in i Zeekr-hjälpen samt ett roterande "visste du att"-faktum.
+const OWNER_GUIDE_FACTS = [
+  {
+    de: "Der empfohlene Reifendruck steht nicht nur im Handbuch, sondern auch auf einem Aufkleber an der B-Säule der Fahrertür.",
+    en: "The recommended tyre pressure isn't only in the manual – it's also on a sticker on the driver's door B-pillar."
+  },
+  {
+    de: "Der Zeekr 9X unterstützt Vehicle-to-Load (V2L) – damit lassen sich externe Geräte direkt aus der Fahrzeugbatterie versorgen.",
+    en: "The Zeekr 9X supports Vehicle-to-Load (V2L), letting you power external devices straight from the car's battery."
+  },
+  {
+    de: "Über 160 Fragen und Antworten warten in der Zeekr-Hilfe – sortiert nach Modell und durchsuchbar.",
+    en: "Over 160 questions and answers are waiting in the Zeekr Help Centre – organised by model and searchable."
+  },
+  {
+    de: "Du kannst direkt aus einer Antwort heraus eine Frage im Forum stellen oder die Community auf Discord fragen.",
+    en: "You can ask a question in the forum or the Discord community directly from any answer."
+  }
+];
+
+(function setupOwnerGuide() {
+  const gridEl = document.getElementById("owner-guide-grid");
+  if (!gridEl) return; // bara kör på startsidan
+
+  const factTextEl = document.getElementById("owner-guide-fact-text");
+  const searchForm = document.getElementById("owner-guide-search-form");
+  const searchInput = document.getElementById("owner-guide-search");
+
+  function renderGrid() {
+    gridEl.innerHTML = "";
+    HELP_MODELS.forEach((model) => {
+      const card = document.createElement("a");
+      card.className = "owner-guide-card";
+      card.href = "hjalp.html#" + model.id;
+      const label = helpModelName(model);
+      card.innerHTML = `<img src="${model.img}" alt="${label}" loading="lazy"><span>${label}</span>`;
+      gridEl.appendChild(card);
+    });
+  }
+
+  function renderFact() {
+    const fact = OWNER_GUIDE_FACTS[Math.floor(Math.random() * OWNER_GUIDE_FACTS.length)];
+    factTextEl.textContent = helpPick(fact);
+  }
+
+  renderGrid();
+  renderFact();
+
+  searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = searchInput.value.trim();
+    window.location.href = q ? "hjalp.html?q=" + encodeURIComponent(q) : "hjalp.html";
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", renderGrid);
+  });
 })();

@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Zeekr-Hilfe (intern/Test) – Zeekr Club</title>
+  <title>Zeekr-Hilfe – Zeekr Club</title>
   <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
@@ -16,6 +15,19 @@
         <button type="button" class="lang-btn" data-lang="de">DE</button>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
+      <div class="info-menu">
+        <button type="button" class="info-menu-toggle" aria-haspopup="true" aria-expanded="false" data-i18n-aria="menu.toggle" aria-label="Menü öffnen">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <div class="info-menu-dropdown" hidden>
+          <a href="login.html" data-i18n="login.title">Mitgliederbereich</a>
+          <a href="mitgliedschaft.html" data-i18n="footer.membership">Mitgliedschaft</a>
+          <a href="umfrage.html" data-i18n="survey.menuParticipate">An der Umfrage teilnehmen</a>
+          <a href="umfrage.html#ergebnisse" data-i18n="survey.menuResults">Ergebnisse ansehen</a>
+        </div>
+      </div>
       <a href="index.html" class="btn btn-nav" data-i18n="legal.back">Zurück zur Startseite</a>
     </div>
   </header>
@@ -23,7 +35,6 @@
   <section class="section help-hero">
     <h1 id="help-hero-title"></h1>
     <p id="help-hero-intro"></p>
-    <p class="login-error" id="help-test-notice"></p>
   </section>
 
   <section class="help-model-picker" id="help-model-picker"></section>

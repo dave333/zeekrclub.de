@@ -24,6 +24,7 @@
         </button>
         <div class="info-menu-dropdown" hidden>
           <a href="login.html" data-i18n="login.title">Mitgliederbereich</a>
+          <a href="hjalp.html" data-i18n="nav.help">Zeekr-Hilfe</a>
           <a href="mitgliedschaft.html" data-i18n="footer.membership">Mitgliedschaft</a>
           <a href="umfrage.html" data-i18n="survey.menuParticipate">An der Umfrage teilnehmen</a>
           <a href="umfrage.html#ergebnisse" data-i18n="survey.menuResults">Ergebnisse ansehen</a>
@@ -98,6 +99,41 @@
         <p data-i18n="wizard.success">Danke! Wir leiten dich gerade zu unserem Discord weiter.</p>
       </div>
 
+    </div>
+  </section>
+
+  <!-- Ägarguiden: marknadsför Zeekr-hjälpen med sökfält, modellkort, "visste du att" och en låst smakprovsruta -->
+  <section class="t-section owner-guide" id="owner-guide">
+    <p class="t-eyebrow" data-i18n="guide.eyebrow">BESITZER-GUIDE</p>
+    <h2 data-i18n="guide.heading">160 Antworten rund um deinen Zeekr</h2>
+    <p class="t-hero-sub" data-i18n="guide.sub">
+      Service, Laden, Garantie, die App und mehr – sortiert nach Modell. Durchsuchbar, zweisprachig und wächst ständig weiter.
+    </p>
+
+    <form class="owner-guide-search" id="owner-guide-search-form">
+      <input type="search" id="owner-guide-search" data-i18n-placeholder="guide.searchPlaceholder" placeholder="z. B. Reifendruck, V2L, Garantie …">
+      <button type="submit" class="btn btn-primary" data-i18n="guide.searchBtn">Suchen</button>
+    </form>
+
+    <div class="owner-guide-grid" id="owner-guide-grid"></div>
+
+    <div class="owner-guide-fact">
+      <p class="owner-guide-fact-label" data-i18n="guide.factLabel">💡 Wusstest du schon?</p>
+      <p class="owner-guide-fact-text" id="owner-guide-fact-text"></p>
+    </div>
+
+    <div class="owner-guide-locked help-locked">
+      <p class="owner-guide-locked-label" data-i18n="guide.lockedLabel">🔒 Nur für Mitglieder</p>
+      <p class="help-question" data-i18n="guide.lockedQuestion">Kann ich externe Geräte über den 9X mit Strom versorgen (V2L)?</p>
+      <p class="help-answer" data-i18n="guide.lockedAnswer">
+        Ja, der 9X unterstützt Vehicle-to-Load. Über den optionalen Adapter an der Ladebuchse oder eine 230-V-Steckdose
+        im Innenraum kannst du externe Geräte, Campingausrüstung oder Werkzeug direkt aus der Fahrzeugbatterie versorgen,
+        solange die Mindest-Akkureserve nicht unterschritten wird.
+      </p>
+      <div class="help-locked-overlay">
+        <span data-i18n="guide.lockedOverlay">Antwort nur für Mitglieder sichtbar.</span>
+        <a href="#anmelden" data-i18n="guide.lockedCta">Jetzt kostenlos Mitglied werden →</a>
+      </div>
     </div>
   </section>
 

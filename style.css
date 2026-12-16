@@ -1476,3 +1476,110 @@ html {
   }
 }
 
+/* ---------- Ägarguiden (startsidans marknadsföring av Zeekr-hjälpen) ---------- */
+.owner-guide {
+  max-width: 1000px;
+}
+
+.owner-guide-search {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+}
+
+.owner-guide-search input {
+  flex: 1;
+  font: inherit;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: var(--text);
+}
+
+.owner-guide-search input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.owner-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.owner-guide-card {
+  display: block;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.owner-guide-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.owner-guide-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.owner-guide-card span {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.owner-guide-fact {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  text-align: left;
+}
+
+.owner-guide-fact-label {
+  color: var(--gold);
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.owner-guide-fact-text {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.owner-guide-locked {
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.owner-guide-locked-label {
+  color: var(--gold);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .owner-guide-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
