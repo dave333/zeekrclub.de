@@ -2089,8 +2089,8 @@ const HELP_STATIC = {
     en: '🔒 Members only &ndash; <a href="login.html">log in or register for free</a> to see the full answer.'
   },
   feedbackLink: {
-    de: "Hat dir das nicht geholfen? Kontaktiere uns →",
-    en: "Didn't this help? Contact us →"
+    de: "Hat dir das nicht geholfen? Frag die Community auf Discord →",
+    en: "Didn't this help? Ask the community on Discord →"
   },
   searchPlaceholder: {
     de: "Frage durchsuchen …",
@@ -2871,7 +2871,9 @@ const HELP_MODELS = [
 
           const feedbackEl = document.createElement("a");
           feedbackEl.className = "help-feedback-link";
-          feedbackEl.href = "kontakt.html";
+          feedbackEl.href = "https://discord.gg/8UYRfZAgHB";
+          feedbackEl.target = "_blank";
+          feedbackEl.rel = "noopener noreferrer";
           feedbackEl.textContent = helpPick(HELP_STATIC.feedbackLink);
           linksWrap.appendChild(feedbackEl);
 
