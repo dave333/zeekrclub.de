@@ -2066,3 +2066,421 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     }
   });
 });
+
+// ---------- Zeekr-Hilfe (hjalp.html) ----------
+// Eget innehåll (inte kopierat från någon tredje part), ordnat per modell.
+// Den sista frågan per modell är låst tills man är inloggad ("90/10"-principen:
+// det mesta syns direkt, en bit kräver medlemskap).
+const HELP_MODELS = [
+  {
+    id: "001",
+    name: "Zeekr 001",
+    img: "assets/zeekr-help/001.jpg",
+    categories: [
+      {
+        title: "Service & Garantie",
+        items: [
+          {
+            q: "Wie oft muss mein Zeekr zum Service?",
+            a: "Die Serviceintervalle richten sich nach der Herstellervorgabe in deinem Serviceheft bzw. der Zeekr-App (meist zeit- oder kilometerbasiert, je nachdem was zuerst eintritt). Dein Vertragshändler kann dir den nächsten fälligen Termin anhand deiner Fahrgestellnummer nennen."
+          },
+          {
+            q: "Wie lange gilt die Fahrzeug- und Batteriegarantie?",
+            a: "Die genauen Garantiezeiträume (Fahrzeug, Antrieb, Batterie) stehen in deinen Kaufunterlagen bzw. der Garantieurkunde, da sie sich je nach Modelljahr und Markt unterscheiden können. Im Zweifel gibt dir dein Händler oder der Zeekr-Kundenservice verbindlich Auskunft."
+          }
+        ]
+      },
+      {
+        title: "Laden & Reichweite",
+        items: [
+          {
+            q: "Wie wirkt sich Kälte auf die Reichweite aus?",
+            a: "Wie bei allen Elektrofahrzeugen sinkt die Reichweite bei niedrigen Temperaturen, unter anderem durch Heizung und einen kälteren Akku. Vorklimatisieren bei Steckerbetrieb und eine moderate Fahrweise helfen, den Effekt zu reduzieren."
+          },
+          {
+            q: "Was tue ich, wenn die 12V-Batterie leer ist oder sich das Auto nicht entriegeln lässt?",
+            a: "Die meisten Zeekr-Modelle bieten eine Not-Entriegelung (siehe Handbuch für die genaue Stelle) sowie eine Möglichkeit, die Zeekr-App zur Fernentriegelung zu nutzen, sofern das Fahrzeug online ist. Hilft das nicht, wende dich an die Pannenhilfe (Nummer in der Zeekr-App unter „Hilfe“ oder in deinen Fahrzeugunterlagen)."
+          }
+        ]
+      },
+      {
+        title: "Technik & Bedienung",
+        items: [
+          {
+            q: "Der Touchscreen reagiert nicht mehr – was tun?",
+            a: "Ein Neustart des Infotainmentsystems (meist durch längeres Drücken bestimmter Tasten/Bildschirmbereiche für ca. 10 Sekunden, siehe Handbuch für die genaue Methode deines Modells) löst die meisten Aussetzer. Tritt das Problem wiederholt auf, melde es deinem Händler, damit ein Software-Update oder eine Diagnose geprüft werden kann."
+          },
+          {
+            q: "Wie richte ich den digitalen Schlüssel auf dem Smartphone ein?",
+            a: "Der digitale Schlüssel wird über die Zeekr-App eingerichtet und kann je nach Modell auch in Apple Wallet hinterlegt werden. Folge dem Einrichtungsassistenten in der App; dein physischer Schlüssel/deine Karte bleibt als Backup nutzbar."
+          },
+          {
+            q: "Wie funktionieren Software-Updates (OTA)?",
+            a: "Updates werden in der Regel over-the-air eingespielt und im Fahrzeugmenü bzw. in der App angekündigt. Nach einem Update kann es vorkommen, dass sich Einstellungen (z. B. Fahrmodus) zurücksetzen – ein kurzer Check nach dem Update lohnt sich."
+          },
+          {
+            q: "Was ist bei Reifen und Winterreifen zu beachten?",
+            a: "Der empfohlene Reifendruck steht auf einem Aufkleber an der B-Säule (Fahrertür) sowie im Handbuch. Bei Winterreifen auf eine für das Fahrzeuggewicht geeignete Tragfähigkeit achten und die Reifendrucksensoren nach dem Wechsel neu kalibrieren/einlernen lassen."
+          }
+        ]
+      },
+      {
+        title: "Kofferraum & Zuladung",
+        locked: true,
+        items: [
+          {
+            q: "Wie viel passt in den Zeekr 001?",
+            a: "Der 001 ist als Shooting Brake ausgelegt und bietet dank der flachen Ladekante und der umklappbaren Rücksitze viel Stauraum für ein Fahrzeug dieser Klasse. Die genaue Literangabe und maximale Zuladung findest du in deinen Fahrzeugpapieren bzw. im Zeekr-Konfigurator für deine Ausstattungsvariante."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "7x",
+    name: "Zeekr 7X",
+    img: "assets/zeekr-help/7x.jpg",
+    categories: [
+      {
+        title: "Service & Garantie",
+        items: [
+          {
+            q: "Wie oft muss mein Zeekr zum Service?",
+            a: "Die Serviceintervalle richten sich nach der Herstellervorgabe in deinem Serviceheft bzw. der Zeekr-App (meist zeit- oder kilometerbasiert, je nachdem was zuerst eintritt). Dein Vertragshändler kann dir den nächsten fälligen Termin anhand deiner Fahrgestellnummer nennen."
+          },
+          {
+            q: "Wie lange gilt die Fahrzeug- und Batteriegarantie?",
+            a: "Die genauen Garantiezeiträume (Fahrzeug, Antrieb, Batterie) stehen in deinen Kaufunterlagen bzw. der Garantieurkunde, da sie sich je nach Modelljahr und Markt unterscheiden können. Im Zweifel gibt dir dein Händler oder der Zeekr-Kundenservice verbindlich Auskunft."
+          }
+        ]
+      },
+      {
+        title: "Laden & Reichweite",
+        items: [
+          {
+            q: "Wie wirkt sich Kälte auf die Reichweite aus?",
+            a: "Wie bei allen Elektrofahrzeugen sinkt die Reichweite bei niedrigen Temperaturen, unter anderem durch Heizung und einen kälteren Akku. Vorklimatisieren bei Steckerbetrieb und eine moderate Fahrweise helfen, den Effekt zu reduzieren."
+          },
+          {
+            q: "Was tue ich, wenn die 12V-Batterie leer ist oder sich das Auto nicht entriegeln lässt?",
+            a: "Die meisten Zeekr-Modelle bieten eine Not-Entriegelung (siehe Handbuch für die genaue Stelle) sowie eine Möglichkeit, die Zeekr-App zur Fernentriegelung zu nutzen, sofern das Fahrzeug online ist. Hilft das nicht, wende dich an die Pannenhilfe (Nummer in der Zeekr-App unter „Hilfe“ oder in deinen Fahrzeugunterlagen)."
+          }
+        ]
+      },
+      {
+        title: "Technik & Bedienung",
+        items: [
+          {
+            q: "Der Touchscreen reagiert nicht mehr – was tun?",
+            a: "Ein Neustart des Infotainmentsystems (meist durch längeres Drücken bestimmter Tasten/Bildschirmbereiche für ca. 10 Sekunden, siehe Handbuch für die genaue Methode deines Modells) löst die meisten Aussetzer. Tritt das Problem wiederholt auf, melde es deinem Händler, damit ein Software-Update oder eine Diagnose geprüft werden kann."
+          },
+          {
+            q: "Wie richte ich den digitalen Schlüssel auf dem Smartphone ein?",
+            a: "Der digitale Schlüssel wird über die Zeekr-App eingerichtet und kann je nach Modell auch in Apple Wallet hinterlegt werden. Folge dem Einrichtungsassistenten in der App; dein physischer Schlüssel/deine Karte bleibt als Backup nutzbar."
+          },
+          {
+            q: "Wie funktionieren Software-Updates (OTA)?",
+            a: "Updates werden in der Regel over-the-air eingespielt und im Fahrzeugmenü bzw. in der App angekündigt. Nach einem Update kann es vorkommen, dass sich Einstellungen (z. B. Fahrmodus) zurücksetzen – ein kurzer Check nach dem Update lohnt sich."
+          },
+          {
+            q: "Was ist bei Reifen und Winterreifen zu beachten?",
+            a: "Der empfohlene Reifendruck steht auf einem Aufkleber an der B-Säule (Fahrertür) sowie im Handbuch. Bei Winterreifen auf eine für das Fahrzeuggewicht geeignete Tragfähigkeit achten und die Reifendrucksensoren nach dem Wechsel neu kalibrieren/einlernen lassen."
+          }
+        ]
+      },
+      {
+        title: "Anhängelast & Dachlast",
+        locked: true,
+        items: [
+          {
+            q: "Darf ich mit dem 7X einen Anhänger ziehen?",
+            a: "Die zulässige Anhängelast hängt von Motorisierung und Ausstattung ab. Die verbindlichen Werte stehen in deinem Fahrzeugschein (Feld O.1/O.2) – frag im Zweifel vor dem ersten Anhängerbetrieb bei deinem Händler nach, ob eine Anhängekupplung nachgerüstet oder freigeschaltet werden muss."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "7gt",
+    name: "Zeekr 7GT",
+    img: "assets/zeekr-help/7gt.jpg",
+    categories: [
+      {
+        title: "Service & Garantie",
+        items: [
+          {
+            q: "Wie oft muss mein Zeekr zum Service?",
+            a: "Die Serviceintervalle richten sich nach der Herstellervorgabe in deinem Serviceheft bzw. der Zeekr-App (meist zeit- oder kilometerbasiert, je nachdem was zuerst eintritt). Dein Vertragshändler kann dir den nächsten fälligen Termin anhand deiner Fahrgestellnummer nennen."
+          },
+          {
+            q: "Wie lange gilt die Fahrzeug- und Batteriegarantie?",
+            a: "Die genauen Garantiezeiträume (Fahrzeug, Antrieb, Batterie) stehen in deinen Kaufunterlagen bzw. der Garantieurkunde, da sie sich je nach Modelljahr und Markt unterscheiden können. Im Zweifel gibt dir dein Händler oder der Zeekr-Kundenservice verbindlich Auskunft."
+          }
+        ]
+      },
+      {
+        title: "Laden & Reichweite",
+        items: [
+          {
+            q: "Wie wirkt sich Kälte auf die Reichweite aus?",
+            a: "Wie bei allen Elektrofahrzeugen sinkt die Reichweite bei niedrigen Temperaturen, unter anderem durch Heizung und einen kälteren Akku. Vorklimatisieren bei Steckerbetrieb und eine moderate Fahrweise helfen, den Effekt zu reduzieren."
+          },
+          {
+            q: "Was tue ich, wenn die 12V-Batterie leer ist oder sich das Auto nicht entriegeln lässt?",
+            a: "Die meisten Zeekr-Modelle bieten eine Not-Entriegelung (siehe Handbuch für die genaue Stelle) sowie eine Möglichkeit, die Zeekr-App zur Fernentriegelung zu nutzen, sofern das Fahrzeug online ist. Hilft das nicht, wende dich an die Pannenhilfe (Nummer in der Zeekr-App unter „Hilfe“ oder in deinen Fahrzeugunterlagen)."
+          }
+        ]
+      },
+      {
+        title: "Technik & Bedienung",
+        items: [
+          {
+            q: "Der Touchscreen reagiert nicht mehr – was tun?",
+            a: "Ein Neustart des Infotainmentsystems (meist durch längeres Drücken bestimmter Tasten/Bildschirmbereiche für ca. 10 Sekunden, siehe Handbuch für die genaue Methode deines Modells) löst die meisten Aussetzer. Tritt das Problem wiederholt auf, melde es deinem Händler, damit ein Software-Update oder eine Diagnose geprüft werden kann."
+          },
+          {
+            q: "Wie richte ich den digitalen Schlüssel auf dem Smartphone ein?",
+            a: "Der digitale Schlüssel wird über die Zeekr-App eingerichtet und kann je nach Modell auch in Apple Wallet hinterlegt werden. Folge dem Einrichtungsassistenten in der App; dein physischer Schlüssel/deine Karte bleibt als Backup nutzbar."
+          },
+          {
+            q: "Wie funktionieren Software-Updates (OTA)?",
+            a: "Updates werden in der Regel over-the-air eingespielt und im Fahrzeugmenü bzw. in der App angekündigt. Nach einem Update kann es vorkommen, dass sich Einstellungen (z. B. Fahrmodus) zurücksetzen – ein kurzer Check nach dem Update lohnt sich."
+          },
+          {
+            q: "Was ist bei Reifen und Winterreifen zu beachten?",
+            a: "Der empfohlene Reifendruck steht auf einem Aufkleber an der B-Säule (Fahrertür) sowie im Handbuch. Bei Winterreifen auf eine für das Fahrzeuggewicht geeignete Tragfähigkeit achten und die Reifendrucksensoren nach dem Wechsel neu kalibrieren/einlernen lassen."
+          }
+        ]
+      },
+      {
+        title: "Fahrwerk & Komfort",
+        locked: true,
+        items: [
+          {
+            q: "Lässt sich das Fahrwerk des 7GT verstellen?",
+            a: "Je nach Ausstattungslinie verfügt der 7GT über unterschiedliche Fahrmodi, die Lenkung, Antrieb und ggf. Dämpfung anpassen. Welche Modi dein Fahrzeug anbietet, siehst du im Menü „Fahrmodus“ auf dem zentralen Touchscreen."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "x",
+    name: "Zeekr X",
+    img: "assets/zeekr-help/x.jpg",
+    categories: [
+      {
+        title: "Service & Garantie",
+        items: [
+          {
+            q: "Wie oft muss mein Zeekr zum Service?",
+            a: "Die Serviceintervalle richten sich nach der Herstellervorgabe in deinem Serviceheft bzw. der Zeekr-App (meist zeit- oder kilometerbasiert, je nachdem was zuerst eintritt). Dein Vertragshändler kann dir den nächsten fälligen Termin anhand deiner Fahrgestellnummer nennen."
+          },
+          {
+            q: "Wie lange gilt die Fahrzeug- und Batteriegarantie?",
+            a: "Die genauen Garantiezeiträume (Fahrzeug, Antrieb, Batterie) stehen in deinen Kaufunterlagen bzw. der Garantieurkunde, da sie sich je nach Modelljahr und Markt unterscheiden können. Im Zweifel gibt dir dein Händler oder der Zeekr-Kundenservice verbindlich Auskunft."
+          }
+        ]
+      },
+      {
+        title: "Laden & Reichweite",
+        items: [
+          {
+            q: "Wie wirkt sich Kälte auf die Reichweite aus?",
+            a: "Wie bei allen Elektrofahrzeugen sinkt die Reichweite bei niedrigen Temperaturen, unter anderem durch Heizung und einen kälteren Akku. Vorklimatisieren bei Steckerbetrieb und eine moderate Fahrweise helfen, den Effekt zu reduzieren."
+          },
+          {
+            q: "Was tue ich, wenn die 12V-Batterie leer ist oder sich das Auto nicht entriegeln lässt?",
+            a: "Die meisten Zeekr-Modelle bieten eine Not-Entriegelung (siehe Handbuch für die genaue Stelle) sowie eine Möglichkeit, die Zeekr-App zur Fernentriegelung zu nutzen, sofern das Fahrzeug online ist. Hilft das nicht, wende dich an die Pannenhilfe (Nummer in der Zeekr-App unter „Hilfe“ oder in deinen Fahrzeugunterlagen)."
+          }
+        ]
+      },
+      {
+        title: "Technik & Bedienung",
+        items: [
+          {
+            q: "Der Touchscreen reagiert nicht mehr – was tun?",
+            a: "Ein Neustart des Infotainmentsystems (meist durch längeres Drücken bestimmter Tasten/Bildschirmbereiche für ca. 10 Sekunden, siehe Handbuch für die genaue Methode deines Modells) löst die meisten Aussetzer. Tritt das Problem wiederholt auf, melde es deinem Händler, damit ein Software-Update oder eine Diagnose geprüft werden kann."
+          },
+          {
+            q: "Wie richte ich den digitalen Schlüssel auf dem Smartphone ein?",
+            a: "Der digitale Schlüssel wird über die Zeekr-App eingerichtet und kann je nach Modell auch in Apple Wallet hinterlegt werden. Folge dem Einrichtungsassistenten in der App; dein physischer Schlüssel/deine Karte bleibt als Backup nutzbar."
+          },
+          {
+            q: "Wie funktionieren Software-Updates (OTA)?",
+            a: "Updates werden in der Regel over-the-air eingespielt und im Fahrzeugmenü bzw. in der App angekündigt. Nach einem Update kann es vorkommen, dass sich Einstellungen (z. B. Fahrmodus) zurücksetzen – ein kurzer Check nach dem Update lohnt sich."
+          },
+          {
+            q: "Was ist bei Reifen und Winterreifen zu beachten?",
+            a: "Der empfohlene Reifendruck steht auf einem Aufkleber an der B-Säule (Fahrertür) sowie im Handbuch. Bei Winterreifen auf eine für das Fahrzeuggewicht geeignete Tragfähigkeit achten und die Reifendrucksensoren nach dem Wechsel neu kalibrieren/einlernen lassen."
+          }
+        ]
+      },
+      {
+        title: "Parken & Stadtverkehr",
+        locked: true,
+        items: [
+          {
+            q: "Welche Einparkhilfen hat der Zeekr X?",
+            a: "Je nach Ausstattung unterstützen Kamera(s), Sensoren und teilautomatisierte Einparkfunktionen beim Rangieren. Aktiviere/prüfe die Einstellungen unter „Fahrassistenz“ im Touchscreen-Menü, falls eine Funktion fehlt oder deaktiviert wirkt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "9x",
+    name: "Zeekr 9X",
+    img: "assets/zeekr-help/9x.jpg",
+    categories: [
+      {
+        title: "Service & Garantie",
+        items: [
+          {
+            q: "Wie oft muss mein Zeekr zum Service?",
+            a: "Die Serviceintervalle richten sich nach der Herstellervorgabe in deinem Serviceheft bzw. der Zeekr-App (meist zeit- oder kilometerbasiert, je nachdem was zuerst eintritt). Dein Vertragshändler kann dir den nächsten fälligen Termin anhand deiner Fahrgestellnummer nennen."
+          },
+          {
+            q: "Wie lange gilt die Fahrzeug- und Batteriegarantie?",
+            a: "Die genauen Garantiezeiträume (Fahrzeug, Antrieb, Batterie) stehen in deinen Kaufunterlagen bzw. der Garantieurkunde, da sie sich je nach Modelljahr und Markt unterscheiden können. Im Zweifel gibt dir dein Händler oder der Zeekr-Kundenservice verbindlich Auskunft."
+          }
+        ]
+      },
+      {
+        title: "Laden & Reichweite",
+        items: [
+          {
+            q: "Wie wirkt sich Kälte auf die Reichweite aus?",
+            a: "Wie bei allen Elektrofahrzeugen sinkt die Reichweite bei niedrigen Temperaturen, unter anderem durch Heizung und einen kälteren Akku. Vorklimatisieren bei Steckerbetrieb und eine moderate Fahrweise helfen, den Effekt zu reduzieren."
+          },
+          {
+            q: "Was tue ich, wenn die 12V-Batterie leer ist oder sich das Auto nicht entriegeln lässt?",
+            a: "Die meisten Zeekr-Modelle bieten eine Not-Entriegelung (siehe Handbuch für die genaue Stelle) sowie eine Möglichkeit, die Zeekr-App zur Fernentriegelung zu nutzen, sofern das Fahrzeug online ist. Hilft das nicht, wende dich an die Pannenhilfe (Nummer in der Zeekr-App unter „Hilfe“ oder in deinen Fahrzeugunterlagen)."
+          }
+        ]
+      },
+      {
+        title: "Technik & Bedienung",
+        items: [
+          {
+            q: "Der Touchscreen reagiert nicht mehr – was tun?",
+            a: "Ein Neustart des Infotainmentsystems (meist durch längeres Drücken bestimmter Tasten/Bildschirmbereiche für ca. 10 Sekunden, siehe Handbuch für die genaue Methode deines Modells) löst die meisten Aussetzer. Tritt das Problem wiederholt auf, melde es deinem Händler, damit ein Software-Update oder eine Diagnose geprüft werden kann."
+          },
+          {
+            q: "Wie richte ich den digitalen Schlüssel auf dem Smartphone ein?",
+            a: "Der digitale Schlüssel wird über die Zeekr-App eingerichtet und kann je nach Modell auch in Apple Wallet hinterlegt werden. Folge dem Einrichtungsassistenten in der App; dein physischer Schlüssel/deine Karte bleibt als Backup nutzbar."
+          },
+          {
+            q: "Wie funktionieren Software-Updates (OTA)?",
+            a: "Updates werden in der Regel over-the-air eingespielt und im Fahrzeugmenü bzw. in der App angekündigt. Nach einem Update kann es vorkommen, dass sich Einstellungen (z. B. Fahrmodus) zurücksetzen – ein kurzer Check nach dem Update lohnt sich."
+          },
+          {
+            q: "Was ist bei Reifen und Winterreifen zu beachten?",
+            a: "Der empfohlene Reifendruck steht auf einem Aufkleber an der B-Säule (Fahrertür) sowie im Handbuch. Bei Winterreifen auf eine für das Fahrzeuggewicht geeignete Tragfähigkeit achten und die Reifendrucksensoren nach dem Wechsel neu kalibrieren/einlernen lassen."
+          }
+        ]
+      },
+      {
+        title: "V2L & Camping-Nutzung",
+        locked: true,
+        items: [
+          {
+            q: "Kann ich externe Geräte über den 9X mit Strom versorgen (V2L)?",
+            a: "Sofern dein 9X über eine V2L-Funktion (Vehicle-to-Load) verfügt, findest du die Steckdose(n) im Innen- oder Kofferraum sowie die Aktivierung im Fahrzeugmenü. Beachte die maximale Dauerleistung aus dem Handbuch, bevor du größere Verbraucher anschließt."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+(function setupHelpPage() {
+  const pickerEl = document.getElementById("help-model-picker");
+  if (!pickerEl) return; // bara kör på hjalp.html
+
+  const contentEl = document.getElementById("help-content");
+  const titleEl = document.getElementById("help-model-title");
+  const categoriesEl = document.getElementById("help-categories");
+  const backBtn = document.getElementById("help-back-btn");
+
+  let loggedIn = false;
+
+  function renderModel(model) {
+    titleEl.textContent = model.name;
+    categoriesEl.innerHTML = "";
+
+    model.categories.forEach((cat) => {
+      const catEl = document.createElement("div");
+      catEl.className = "help-category";
+
+      const heading = document.createElement("h3");
+      heading.textContent = cat.title;
+      catEl.appendChild(heading);
+
+      cat.items.forEach((item) => {
+        const itemEl = document.createElement("div");
+        itemEl.className = "help-item";
+
+        const qEl = document.createElement("p");
+        qEl.className = "help-question";
+        qEl.textContent = item.q;
+        itemEl.appendChild(qEl);
+
+        const aEl = document.createElement("p");
+        aEl.className = "help-answer";
+        aEl.textContent = item.a;
+
+        if (cat.locked && !loggedIn) {
+          const lockWrap = document.createElement("div");
+          lockWrap.className = "help-locked";
+          lockWrap.appendChild(aEl);
+
+          const overlay = document.createElement("div");
+          overlay.className = "help-locked-overlay";
+          overlay.innerHTML =
+            '🔒 Für Mitglieder &ndash; <a href="login.html">jetzt anmelden oder kostenlos registrieren</a>, um die volle Antwort zu sehen.';
+          lockWrap.appendChild(overlay);
+
+          itemEl.appendChild(lockWrap);
+        } else {
+          itemEl.appendChild(aEl);
+        }
+
+        catEl.appendChild(itemEl);
+      });
+
+      categoriesEl.appendChild(catEl);
+    });
+
+    pickerEl.hidden = true;
+    contentEl.hidden = false;
+    contentEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  HELP_MODELS.forEach((model) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "help-model-card";
+    card.innerHTML = `
+      <img src="${model.img}" alt="${model.name}">
+      <span>${model.name}</span>
+    `;
+    card.addEventListener("click", () => renderModel(model));
+    pickerEl.appendChild(card);
+  });
+
+  backBtn.addEventListener("click", () => {
+    contentEl.hidden = true;
+    pickerEl.hidden = false;
+    pickerEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  fetch("/api/me", { credentials: "same-origin" })
+    .then((res) => res.json())
+    .then((me) => {
+      loggedIn = !!me.loggedIn;
+    })
+    .catch(() => {
+      loggedIn = false;
+    });
+})();
