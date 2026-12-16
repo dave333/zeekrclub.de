@@ -2471,7 +2471,7 @@ const HELP_MODELS = [
     id: "app",
     name: "Zeekr-App & digitale Dienste",
     nameEn: "Zeekr App & Digital Services",
-    icon: "📱",
+    img: "assets/zeekr-help/app.jpg",
     categories: [
       {
         title: { de: "Konto & Einrichtung", en: "Account & Setup" },
@@ -2577,7 +2577,7 @@ const HELP_MODELS = [
     id: "laden-unterwegs",
     name: "Laden unterwegs",
     nameEn: "Charging on the Road",
-    icon: "🔌",
+    img: "assets/zeekr-help/laden-unterwegs.jpg",
     categories: [
       {
         title: { de: "Ladekarten & Netzwerke", en: "Charging Cards & Networks" },
@@ -2676,7 +2676,7 @@ const HELP_MODELS = [
     id: "kauf-leasing",
     name: "Kauf, Leasing & Versicherung",
     nameEn: "Purchase, Leasing & Insurance",
-    icon: "💶",
+    img: "assets/zeekr-help/kauf-leasing.jpg",
     categories: [
       {
         title: { de: "Kaufprozess", en: "Purchase Process" },
@@ -2918,11 +2918,9 @@ const HELP_MODELS = [
     HELP_MODELS.forEach((model) => {
       const card = document.createElement("button");
       card.type = "button";
-      card.className = model.img ? "help-model-card" : "help-model-card help-model-card--topic";
+      card.className = "help-model-card";
       const label = helpModelName(model);
-      card.innerHTML = model.img
-        ? `<img src="${model.img}" alt="${label}"><span>${label}</span>`
-        : `<span class="help-model-card-icon">${model.icon || "❓"}</span><span>${label}</span>`;
+      card.innerHTML = `<img src="${model.img}" alt="${label}"><span>${label}</span>`;
       card.addEventListener("click", () => renderModel(model));
       pickerEl.appendChild(card);
     });
