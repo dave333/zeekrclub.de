@@ -1420,9 +1420,9 @@ html {
 .help-feedback-link,
 .help-forum-link {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
-  opacity: 0.35;
+  opacity: 0.18;
 }
 
 .help-feedback-link:hover,
