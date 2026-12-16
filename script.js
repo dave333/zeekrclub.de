@@ -2102,13 +2102,17 @@ const HELP_STATIC = {
   }
 };
 
-// En liten ikon per kategori, i samma ordning som kategorierna alltid renderas
-// (5 delade kategorier + 1 modellspecifik/låst kategori sist).
-const HELP_CATEGORY_ICONS = ["🔧", "🔋", "🔑", "💻", "🛞", "⭐"];
+// En liten ikon per olåst kategori i tur och ordning; låsta kategorier får alltid ⭐.
+const HELP_CATEGORY_ICONS = ["🔧", "🔋", "🔑", "💻", "🛞"];
 
 function helpPick(obj) {
   const lang = (getSavedLang() || DEFAULT_LANG) === "en" ? "en" : "de";
   return obj[lang] || obj.de;
+}
+
+function helpModelName(model) {
+  const lang = (getSavedLang() || DEFAULT_LANG) === "en" ? "en" : "de";
+  return lang === "en" && model.nameEn ? model.nameEn : model.name;
 }
 
 const HELP_COMMON_CATEGORIES = () => [
@@ -2433,6 +2437,310 @@ const HELP_MODELS = [
         ]
       }
     ]
+  },
+  {
+    id: "app",
+    name: "Zeekr-App & digitale Dienste",
+    nameEn: "Zeekr App & Digital Services",
+    icon: "📱",
+    categories: [
+      {
+        title: { de: "Konto & Einrichtung", en: "Account & Setup" },
+        items: [
+          {
+            q: { de: "Wie richte ich die Zeekr-App erstmalig ein?", en: "How do I set up the Zeekr app for the first time?" },
+            a: {
+              de: "Lade die Zeekr-App im App Store bzw. Play Store herunter, erstelle ein Konto mit deiner E-Mail-Adresse und folge dem Einrichtungsassistenten, um dein Fahrzeug über die Fahrgestellnummer oder einen QR-Code im Auto zu verknüpfen.",
+              en: "Download the Zeekr app from the App Store or Play Store, create an account with your email address, and follow the setup wizard to link your car using its vehicle identification number or a QR code in the car."
+            }
+          },
+          {
+            q: { de: "Wie verknüpfe ich mehrere Fahrzeuge mit einem Konto?", en: "How do I link more than one car to one account?" },
+            a: {
+              de: "In den Kontoeinstellungen der App gibt es die Option „Fahrzeug hinzufügen“. Du kannst zwischen verknüpften Fahrzeugen über ein Dropdown-Menü oben in der App wechseln.",
+              en: "In the app's account settings there is an 'Add vehicle' option. You can switch between linked cars using a dropdown menu near the top of the app."
+            }
+          },
+          {
+            q: { de: "Ich habe mein App-Passwort vergessen – was tue ich?", en: "I've forgotten my app password – what do I do?" },
+            a: {
+              de: "Nutze „Passwort vergessen“ auf dem Login-Bildschirm, um einen Reset-Link oder -Code per E-Mail zu erhalten. Sollte das nicht funktionieren, wende dich an den Zeekr-Kundenservice mit deiner registrierten E-Mail-Adresse.",
+              en: "Use 'Forgot password' on the login screen to get a reset link or code by email. If that doesn't work, contact Zeekr customer service with your registered email address."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Fernfunktionen", en: "Remote Functions" },
+        items: [
+          {
+            q: { de: "Welche Fernfunktionen bietet die App?", en: "What remote functions does the app offer?" },
+            a: {
+              de: "Je nach Modell und Abo gehören dazu Ver-/Entriegeln, Vorklimatisierung, Standortanzeige, Ladezustand und -steuerung sowie Fahrzeugstatus (Fenster, Lichter). Der genaue Funktionsumfang steht im entsprechenden Menü der App.",
+              en: "Depending on model and subscription, these include lock/unlock, pre-conditioning, location, charge status and control, and vehicle status (windows, lights). The exact feature set is shown in the app's relevant menu."
+            }
+          },
+          {
+            q: { de: "Warum zeigt die App meinen Standort oder Ladezustand nicht aktuell an?", en: "Why doesn't the app show my current location or charge status?" },
+            a: {
+              de: "Das deutet meist auf eine schwache Mobilfunkverbindung des Fahrzeugs oder eine veraltete Zwischenspeicherung in der App hin. Ziehe in der App zum Aktualisieren nach unten, oder starte die App neu; bleibt das Problem bestehen, prüfe den Online-Status deines Fahrzeugs im Menü.",
+              en: "This usually points to a weak mobile connection in the car or a stale cached value in the app. Pull down to refresh in the app, or restart it; if the problem persists, check your car's online status in the menu."
+            }
+          },
+          {
+            q: { de: "Wie behebe ich Verbindungsprobleme zwischen App und Fahrzeug?", en: "How do I fix connection problems between the app and my car?" },
+            a: {
+              de: "Prüfe zunächst, ob dein Fahrzeug eine aktive Mobilfunk-/WLAN-Verbindung hat, und ob die App-Berechtigungen (Standort, Benachrichtigungen) auf deinem Smartphone aktiviert sind. Ein Ab- und wieder Anmelden in der App löst die meisten Verbindungsprobleme.",
+              en: "First check whether your car has an active mobile or Wi-Fi connection, and that the app's permissions (location, notifications) are enabled on your phone. Logging out and back into the app resolves most connection issues."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Datenschutz & Kontosicherheit", en: "Privacy & Account Security" },
+        items: [
+          {
+            q: { de: "Welche Daten sammelt die Zeekr-App und wie kann ich das einsehen?", en: "What data does the Zeekr app collect and how can I review it?" },
+            a: {
+              de: "Die Datenschutzerklärung in der App bzw. auf der Zeekr-Website listet auf, welche Fahrzeug- und Nutzungsdaten verarbeitet werden. Als EU-Nutzer hast du zudem ein Auskunftsrecht nach DSGVO, das du über den Kundenservice geltend machen kannst.",
+              en: "The privacy policy in the app or on the Zeekr website lists which vehicle and usage data is processed. As an EU user you also have a right of access under GDPR, which you can exercise through customer service."
+            }
+          },
+          {
+            q: { de: "Wie aktiviere ich die Zwei-Faktor-Authentifizierung?", en: "How do I enable two-factor authentication?" },
+            a: {
+              de: "Sofern verfügbar, findest du die Option unter Kontoeinstellungen → Sicherheit. Aktivierte Zwei-Faktor-Authentifizierung erschwert es Dritten erheblich, auf dein Konto und damit auf Fahrzeugfunktionen zuzugreifen.",
+              en: "Where available, you'll find this option under Account Settings → Security. Enabling two-factor authentication makes it much harder for others to access your account and, through it, your car's functions."
+            }
+          },
+          {
+            q: { de: "Wie lösche ich mein Zeekr-Konto?", en: "How do I delete my Zeekr account?" },
+            a: {
+              de: "Eine Löschanfrage stellst du über die Kontoeinstellungen in der App oder direkt beim Zeekr-Kundenservice. Entferne vorher alle Fahrzeugverknüpfungen und digitalen Schlüssel, damit der Zugriff sauber übertragen oder entfernt wird.",
+              en: "You can request deletion via the app's account settings or directly through Zeekr customer service. Remove all vehicle links and digital keys first, so access is cleanly transferred or removed."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Erweiterte App-Funktionen", en: "Advanced App Features" },
+        locked: true,
+        items: [
+          {
+            q: { de: "Wie teile ich Zugriff mit einem Zweitnutzer dauerhaft oder temporär?", en: "How do I share access with a second user, permanently or temporarily?" },
+            a: {
+              de: "Über „Nutzer verwalten“ in der App kannst du Personen dauerhaft einladen oder einen zeitlich befristeten Zugriff (z. B. für eine Werkstatt oder Mietsituation) einrichten, inklusive einschränkbarer Berechtigungen.",
+              en: "Via 'Manage users' in the app you can invite people permanently or set up time-limited access (for example for a workshop or a rental situation), including restrictable permissions."
+            }
+          },
+          {
+            q: { de: "Gibt es eine Zeekr-App für die Apple Watch oder andere Smartwatches?", en: "Is there a Zeekr app for Apple Watch or other smartwatches?" },
+            a: {
+              de: "Je nach Region und App-Version kann eine Begleit-App für Smartwatches verfügbar sein, die grundlegende Funktionen wie Status und Ver-/Entriegeln anzeigt. Prüfe den App Store auf deiner Watch-Plattform für Verfügbarkeit.",
+              en: "Depending on region and app version, a companion app for smartwatches may be available, showing basic functions like status and lock/unlock. Check your watch platform's app store for availability."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "laden-unterwegs",
+    name: "Laden unterwegs",
+    nameEn: "Charging on the Road",
+    icon: "🔌",
+    categories: [
+      {
+        title: { de: "Ladekarten & Netzwerke", en: "Charging Cards & Networks" },
+        items: [
+          {
+            q: { de: "Welche Ladekarte brauche ich für öffentliche Ladesäulen?", en: "What charging card do I need for public chargers?" },
+            a: {
+              de: "Viele Ladenetzbetreiber bieten eigene Karten oder Apps an; manche Zeekr-Modelle kommen zusätzlich mit einer Partner-Ladekarte, die mehrere Netzwerke abdeckt. Welche Karte(n) zu deinem Fahrzeug gehören, steht in deinen Kaufunterlagen.",
+              en: "Many charging network operators offer their own cards or apps; some Zeekr models additionally come with a partner charging card covering several networks. Check your purchase documents for which card(s) belong to your car."
+            }
+          },
+          {
+            q: { de: "Wie bezahle ich an einer Schnellladesäule ohne eigene Ladekarte?", en: "How do I pay at a fast charger without my own charging card?" },
+            a: {
+              de: "Die meisten öffentlichen Schnelllader akzeptieren mittlerweile Kreditkarte, Debitkarte oder einen QR-Code-Zahlvorgang direkt am Terminal, auch ohne Vertrag oder App.",
+              en: "Most public fast chargers now accept credit card, debit card or a QR-code payment flow directly at the terminal, even without a contract or app."
+            }
+          },
+          {
+            q: { de: "Funktioniert Plug & Charge mit meinem Zeekr?", en: "Does Plug & Charge work with my Zeekr?" },
+            a: {
+              de: "Plug & Charge (automatische Authentifizierung beim Anstecken, ohne Karte oder App) ist nicht an jeder Ladesäule und nicht bei jedem Zeekr-Modell verfügbar. Prüfe die Unterstützung in deiner Zeekr-App bzw. beim jeweiligen Ladenetzbetreiber.",
+              en: "Plug & Charge (automatic authentication when you plug in, no card or app needed) isn't available at every charger or on every Zeekr model. Check support in your Zeekr app or with the specific charging network operator."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Laden im Ausland", en: "Charging Abroad" },
+        items: [
+          {
+            q: { de: "Kann ich mit meinem Zeekr im europäischen Ausland laden?", en: "Can I charge my Zeekr elsewhere in Europe?" },
+            a: {
+              de: "Ja, die meisten europäischen Schnelllader nutzen den gleichen CCS-Standard wie in Deutschland. Nützlich ist eine Ladekarte/App mit europaweiter Netzabdeckung, damit du nicht in jedem Land eine neue App installieren musst.",
+              en: "Yes, most European fast chargers use the same CCS standard as in Germany. A charging card or app with Europe-wide network coverage is useful, so you don't need to install a new app in every country."
+            }
+          },
+          {
+            q: { de: "Was muss ich bei unterschiedlichen Steckertypen im Ausland beachten?", en: "What should I know about different connector types abroad?" },
+            a: {
+              de: "Für DC-Schnellladen ist CCS in ganz Europa weit verbreitet; für AC-Laden an Wallboxen/Normalladern kann sich der Steckertyp je nach Land unterscheiden (z. B. Typ 2 ist europäischer Standard). Ein Adapter-Set für den Urlaub kann sinnvoll sein.",
+              en: "For DC fast charging, CCS is widely used across Europe; for AC charging at wall boxes or regular chargers, the connector can differ by country (Type 2 is the European standard). An adapter set can be useful for travel."
+            }
+          },
+          {
+            q: { de: "Gibt es Roaming-Gebühren beim Laden im Ausland?", en: "Are there roaming fees when charging abroad?" },
+            a: {
+              de: "Manche Ladekarten/Apps berechnen einen Aufschlag für Ladevorgänge außerhalb des Heimatnetzes, ähnlich wie Handy-Roaming. Prüfe die Preisliste deines Anbieters vor einer Auslandsfahrt, um Überraschungen zu vermeiden.",
+              en: "Some charging cards or apps add a surcharge for sessions outside your home network, similar to mobile phone roaming. Check your provider's price list before a trip abroad to avoid surprises."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Probleme beim Laden", en: "Charging Problems" },
+        items: [
+          {
+            q: { de: "Die Ladesäule startet den Ladevorgang nicht – was tue ich?", en: "The charger won't start charging – what should I do?" },
+            a: {
+              de: "Prüfe, ob der Stecker vollständig eingerastet ist, ob dein Fahrzeug den Ladevorgang über die App freigeben muss, und ob die Ladesäule selbst als „außer Betrieb“ markiert ist. Ein Neustart des Ladevorgangs über App oder RFID-Karte hilft oft.",
+              en: "Check that the connector is fully clicked in, whether your car needs the session authorised via the app, and whether the charger itself is marked out of service. Restarting the session via the app or RFID card often helps."
+            }
+          },
+          {
+            q: { de: "Der Ladestecker lässt sich nach dem Laden nicht entfernen – was tue ich?", en: "The charging cable won't release after charging – what should I do?" },
+            a: {
+              de: "Entriegle das Ladekabel zuerst über die Zeekr-App oder den Fahrzeugschlüssel, bevor du am Stecker ziehst. Hilft das nicht, kann ein kurzer Neustart des Infotainmentsystems die Entriegelung auslösen; als letzte Option hilft die Pannenhilfe weiter.",
+              en: "Unlock the charging cable first via the Zeekr app or your car key before pulling on the connector. If that doesn't help, a quick infotainment restart can trigger the release; as a last resort, roadside assistance can help."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Kosten & Abrechnung", en: "Costs & Billing" },
+        locked: true,
+        items: [
+          {
+            q: { de: "Wie finde ich die günstigsten Lademöglichkeiten in meiner Umgebung?", en: "How do I find the cheapest charging options near me?" },
+            a: {
+              de: "Apps wie die der großen Ladenetzbetreiber oder unabhängige Lade-Apps zeigen Preise pro kWh in Echtzeit an und lassen sich nach Preis sortieren. Laden zuhause über eine Wallbox ist in der Regel trotzdem die günstigste Option.",
+              en: "Apps from major charging networks, or independent charging apps, show per-kWh prices in real time and can be sorted by price. Charging at home via a wall box is usually still the cheapest option overall."
+            }
+          },
+          {
+            q: { de: "Kann ich Ladekosten als Firmenwagen-Nutzer absetzen oder abrechnen?", en: "Can I claim or expense charging costs as a company-car user?" },
+            a: {
+              de: "Das hängt von deiner Firmenregelung und den steuerlichen Vorgaben ab; viele Unternehmen nutzen dafür separate Abrechnungs-Apps oder Pauschalen für Laden zuhause. Kläre die genauen Regeln mit deiner Lohnbuchhaltung oder deinem Arbeitgeber.",
+              en: "This depends on your employer's policy and tax rules; many companies use separate billing apps or flat-rate reimbursement for home charging. Check the exact rules with your payroll department or employer."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "kauf-leasing",
+    name: "Kauf, Leasing & Versicherung",
+    nameEn: "Purchase, Leasing & Insurance",
+    icon: "💶",
+    categories: [
+      {
+        title: { de: "Kaufprozess", en: "Purchase Process" },
+        items: [
+          {
+            q: { de: "Wie läuft der Bestellprozess für einen neuen Zeekr ab?", en: "How does the order process for a new Zeekr work?" },
+            a: {
+              de: "Die Konfiguration erfolgt meist online im Zeekr-Konfigurator oder gemeinsam mit einem Händler, gefolgt von einer Anzahlung/Reservierung, Finanzierungs-/Leasingauswahl und einem Liefertermin, sobald das Fahrzeug produziert und ausgeliefert wird.",
+              en: "Configuration usually happens online in the Zeekr configurator or together with a dealer, followed by a deposit/reservation, choosing financing or leasing, and a delivery date once the car is built and shipped."
+            }
+          },
+          {
+            q: { de: "Was ist der Unterschied zwischen Lagerfahrzeug und Konfiguration?", en: "What's the difference between a stock car and a custom configuration?" },
+            a: {
+              de: "Ein Lagerfahrzeug ist bereits produziert oder in Produktion mit einer festen Ausstattung und meist kürzerer Lieferzeit; eine eigene Konfiguration erlaubt individuelle Farb-/Ausstattungswahl, dauert aber in der Regel länger.",
+              en: "A stock car is already built or in production with a fixed specification and usually a shorter delivery time; a custom configuration lets you choose your own colour and options, but generally takes longer."
+            }
+          },
+          {
+            q: { de: "Wie lange sind aktuell die Lieferzeiten?", en: "What are current delivery times?" },
+            a: {
+              de: "Lieferzeiten schwanken je nach Modell, Ausstattung und Nachfrage und werden am zuverlässigsten direkt von deinem Händler anhand des aktuellen Bestellstatus genannt.",
+              en: "Delivery times vary by model, specification and demand, and your dealer can give you the most reliable estimate based on the current order status."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Leasing & Finanzierung", en: "Leasing & Financing" },
+        items: [
+          {
+            q: { de: "Welche Leasing- und Finanzierungsoptionen bietet Zeekr an?", en: "What leasing and financing options does Zeekr offer?" },
+            a: {
+              de: "Je nach Markt gehören dazu klassisches Privat- oder Gewerbeleasing, Ratenfinanzierung mit Schlussrate sowie gelegentliche Partnerangebote mit Banken. Die aktuellen Konditionen erhältst du bei deinem Händler oder im Zeekr-Konfigurator.",
+              en: "Depending on the market, these include classic private or business leasing, instalment financing with a final balloon payment, and occasional partner offers with banks. Current terms are available from your dealer or the Zeekr configurator."
+            }
+          },
+          {
+            q: { de: "Was passiert am Ende der Leasinglaufzeit?", en: "What happens at the end of the lease term?" },
+            a: {
+              de: "Üblicherweise kannst du das Fahrzeug zurückgeben, zum vereinbarten Restwert kaufen, oder in ein neues Leasing umsteigen. Die genauen Optionen und etwaige Mehrkilometer-/Schadenskosten stehen in deinem Leasingvertrag.",
+              en: "You can typically return the car, buy it for the agreed residual value, or move into a new lease. The exact options and any excess-mileage or damage charges are set out in your lease contract."
+            }
+          },
+          {
+            q: { de: "Kann ich mein Leasingfahrzeug vorzeitig zurückgeben oder wechseln?", en: "Can I return or swap my lease car early?" },
+            a: {
+              de: "Das hängt vom Leasinggeber und den Vertragsbedingungen ab und ist oft mit zusätzlichen Kosten verbunden. Wende dich direkt an deine Leasinggesellschaft, um die Möglichkeiten für deinen Vertrag zu klären.",
+              en: "This depends on the leasing company and contract terms, and often comes with additional costs. Contact your leasing company directly to clarify the options for your specific contract."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Versicherung", en: "Insurance" },
+        items: [
+          {
+            q: { de: "Worauf sollte ich bei der Kfz-Versicherung für ein Elektrofahrzeug achten?", en: "What should I look out for in car insurance for an EV?" },
+            a: {
+              de: "Wichtig sind eine ausreichende Deckung für den Akku (z. B. bei Beschädigung oder Brand) sowie ob Wallbox/Ladezubehör mitversichert sind. Vergleiche mehrere Anbieter, da sich die Einstufung für Elektrofahrzeuge je nach Versicherer unterscheiden kann.",
+              en: "Key points are adequate cover for the battery (e.g. damage or fire) and whether your wall box or charging accessories are included. Compare several providers, since EV risk classification can differ between insurers."
+            }
+          },
+          {
+            q: { de: "Gibt es spezielle Versicherungspakete für Zeekr-Modelle?", en: "Are there special insurance packages for Zeekr models?" },
+            a: {
+              de: "Einige Versicherer und Händler bieten Partnerpakete speziell für Zeekr-Fahrzeuge an, teils mit Rabatten oder zugeschnittenen Leistungen. Frag bei deinem Händler nach, ob es für deinen Markt ein solches Angebot gibt.",
+              en: "Some insurers and dealers offer partner packages specifically for Zeekr vehicles, sometimes with discounts or tailored cover. Ask your dealer whether such an offer exists in your market."
+            }
+          }
+        ]
+      },
+      {
+        title: { de: "Wiederverkauf & Wertentwicklung", en: "Resale & Value" },
+        locked: true,
+        items: [
+          {
+            q: { de: "Wie entwickelt sich der Wiederverkaufswert von Zeekr-Modellen?", en: "How does the resale value of Zeekr models develop?" },
+            a: {
+              de: "Wie bei allen noch relativ neuen Marken ist die Datenlage zur Wertentwicklung begrenzt; Batteriezustand, Laufleistung, Modellpflege und Marktverfügbarkeit beeinflussen den Wiederverkaufswert spürbar. Aktuelle Gebrauchtwagen-Portale geben eine grobe Orientierung.",
+              en: "As with any relatively new brand, resale data is still limited; battery health, mileage, model updates and market availability all noticeably affect resale value. Current used-car listing sites give a rough sense of the market."
+            }
+          },
+          {
+            q: { de: "Worauf sollte ich beim Verkauf meines gebrauchten Zeekr achten?", en: "What should I watch for when selling my used Zeekr?" },
+            a: {
+              de: "Ein aktueller Batteriegesundheits-Check (State of Health), vollständige Servicehistorie und ein gepflegtes digitales Schlüsselmanagement (alte Nutzer entfernen!) erleichtern den Verkauf und schaffen Vertrauen bei Käufern.",
+              en: "An up-to-date battery health (State of Health) check, a complete service history, and tidy digital key management (remove old users!) make a sale easier and build trust with buyers."
+            }
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -2483,7 +2791,7 @@ const HELP_MODELS = [
 
   function renderModel(model, focusItemId) {
     currentModel = model;
-    titleEl.textContent = model.name;
+    titleEl.textContent = helpModelName(model);
     categoriesEl.innerHTML = "";
     searchEl.value = "";
     searchNoResultsEl.hidden = true;
@@ -2494,8 +2802,10 @@ const HELP_MODELS = [
       const catEl = document.createElement("div");
       catEl.className = "help-category";
 
+      const unlockedCatIndex = model.categories.slice(0, catIndex).filter((c) => !c.locked).length;
+      const icon = cat.locked ? "⭐" : (HELP_CATEGORY_ICONS[unlockedCatIndex] || "");
       const heading = document.createElement("h3");
-      heading.textContent = (HELP_CATEGORY_ICONS[catIndex] || "") + " " + helpPick(cat.title);
+      heading.textContent = icon + " " + helpPick(cat.title);
       catEl.appendChild(heading);
 
       cat.items.forEach((item) => {
@@ -2561,17 +2871,22 @@ const HELP_MODELS = [
     contentEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  HELP_MODELS.forEach((model) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "help-model-card";
-    card.innerHTML = `
-      <img src="${model.img}" alt="${model.name}">
-      <span>${model.name}</span>
-    `;
-    card.addEventListener("click", () => renderModel(model));
-    pickerEl.appendChild(card);
-  });
+  function renderPickerCards() {
+    pickerEl.innerHTML = "";
+    HELP_MODELS.forEach((model) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = model.img ? "help-model-card" : "help-model-card help-model-card--topic";
+      const label = helpModelName(model);
+      card.innerHTML = model.img
+        ? `<img src="${model.img}" alt="${label}"><span>${label}</span>`
+        : `<span class="help-model-card-icon">${model.icon || "❓"}</span><span>${label}</span>`;
+      card.addEventListener("click", () => renderModel(model));
+      pickerEl.appendChild(card);
+    });
+  }
+
+  renderPickerCards();
 
   backBtn.addEventListener("click", () => {
     contentEl.hidden = true;
@@ -2590,6 +2905,7 @@ const HELP_MODELS = [
     btn.addEventListener("click", () => {
       applyHelpStaticText();
       if (!contentEl.hidden && currentModel) renderModel(currentModel);
+      else renderPickerCards();
     });
   });
 

@@ -1328,6 +1328,27 @@ html {
   letter-spacing: 0.02em;
 }
 
+.help-model-card--topic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(145deg, var(--bg-elevated), #1f1f23);
+}
+
+.help-model-card-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+  padding-top: 0.5rem;
+}
+
+.help-model-card--topic span:last-child {
+  padding-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
 .help-content {
   max-width: 720px;
   margin: 0 auto;
