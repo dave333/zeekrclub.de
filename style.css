@@ -1346,6 +1346,9 @@ html {
 }
 
 .help-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
   margin-bottom: 1.25rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1353,6 +1356,35 @@ html {
 
 .help-item:last-child {
   border-bottom: none;
+}
+
+.help-item-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--gold);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.help-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.help-item-diagram {
+  max-width: 320px;
+  margin: 0.6rem 0 0.75rem;
+}
+
+.help-item-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .help-question {

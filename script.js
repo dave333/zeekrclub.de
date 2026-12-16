@@ -2134,6 +2134,31 @@ function helpForumUrl(model, item) {
 // En liten ikon per olåst kategori i tur och ordning; låsta kategorier får alltid ⭐.
 const HELP_CATEGORY_ICONS = ["🔧", "🔋", "🔑", "💻", "🛞"];
 
+// Egna, enkla schema-illustrationer (inga pressbilder) för enstaka frågor där en bild
+// verkligen säger mer än text. Håll listan kort - bara de mest "visuella" frågorna.
+const HELP_DIAGRAMS = {
+  tyrePressure:
+    '<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reifendruck-Aufkleber an der B-Saeule">' +
+    '<rect x="20" y="55" width="220" height="55" rx="16" fill="none" stroke="#d4af37" stroke-width="2"/>' +
+    '<rect x="42" y="36" width="60" height="28" rx="6" fill="none" stroke="#d4af37" stroke-width="2"/>' +
+    '<circle cx="68" cy="112" r="15" fill="none" stroke="#b3b3b3" stroke-width="2"/>' +
+    '<circle cx="204" cy="112" r="15" fill="none" stroke="#b3b3b3" stroke-width="2"/>' +
+    '<line x1="128" y1="60" x2="128" y2="30" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3,3"/>' +
+    '<rect x="128" y="8" width="76" height="26" rx="4" fill="none" stroke="#d4af37" stroke-width="1.5"/>' +
+    '<text x="166" y="25" text-anchor="middle" font-size="11" fill="#d4af37" font-family="system-ui">2.4 bar</text>' +
+    '<text x="160" y="130" text-anchor="middle" font-size="11" fill="#b3b3b3" font-family="system-ui">B-Saeule / Fahrertuer</text>' +
+    "</svg>",
+  v2l:
+    '<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V2L-Steckdose im Kofferraum">' +
+    '<rect x="30" y="18" width="260" height="90" rx="10" fill="none" stroke="#b3b3b3" stroke-width="2"/>' +
+    '<circle cx="230" cy="63" r="27" fill="none" stroke="#d4af37" stroke-width="2"/>' +
+    '<circle cx="221" cy="55" r="3" fill="#d4af37"/>' +
+    '<circle cx="239" cy="55" r="3" fill="#d4af37"/>' +
+    '<rect x="223" y="66" width="14" height="11" rx="2" fill="#d4af37"/>' +
+    '<text x="160" y="130" text-anchor="middle" font-size="11" fill="#b3b3b3" font-family="system-ui">V2L-Steckdose im Kofferraum</text>' +
+    "</svg>"
+};
+
 function helpPick(obj) {
   const lang = (getSavedLang() || DEFAULT_LANG) === "en" ? "en" : "de";
   return obj[lang] || obj.de;
@@ -2268,6 +2293,7 @@ const HELP_COMMON_CATEGORIES = () => [
     items: [
       {
         q: { de: "Was ist bei Reifen und Winterreifen zu beachten?", en: "What should I know about tyres and winter tyres?" },
+        diagram: "tyrePressure",
         a: {
           de: "Der empfohlene Reifendruck steht auf einem Aufkleber an der B-Säule (Fahrertür) sowie im Handbuch. Bei Winterreifen auf eine für das Fahrzeuggewicht geeignete Tragfähigkeit achten und die Reifendrucksensoren nach dem Wechsel neu kalibrieren/einlernen lassen.",
           en: "The recommended tyre pressure is on a sticker on the B-pillar (driver's door) and in the manual. For winter tyres, make sure the load rating suits the car's weight, and have the tyre pressure sensors recalibrated after the swap."
@@ -2444,6 +2470,7 @@ const HELP_MODELS = [
         items: [
           {
             q: { de: "Kann ich externe Geräte über den 9X mit Strom versorgen (V2L)?", en: "Can I power external devices from the 9X (V2L)?" },
+            diagram: "v2l",
             a: {
               de: "Sofern dein 9X über eine V2L-Funktion (Vehicle-to-Load) verfügt, findest du die Steckdose(n) im Innen- oder Kofferraum sowie die Aktivierung im Fahrzeugmenü. Beachte die maximale Dauerleistung aus dem Handbuch, bevor du größere Verbraucher anschließt.",
               en: "If your 9X has Vehicle-to-Load (V2L), the outlet(s) are in the cabin or boot, and you activate it in the car's menu. Check the maximum continuous output in the manual before plugging in larger devices."
@@ -2843,10 +2870,26 @@ const HELP_MODELS = [
         itemEl.className = "help-item";
         itemEl.id = "help-item-" + model.id + "-" + globalIndex;
 
+        const iconEl = document.createElement("div");
+        iconEl.className = "help-item-icon";
+        iconEl.textContent = icon;
+        itemEl.appendChild(iconEl);
+
+        const bodyEl = document.createElement("div");
+        bodyEl.className = "help-item-body";
+        itemEl.appendChild(bodyEl);
+
         const qEl = document.createElement("p");
         qEl.className = "help-question";
         qEl.textContent = helpPick(item.q);
-        itemEl.appendChild(qEl);
+        bodyEl.appendChild(qEl);
+
+        if (item.diagram && HELP_DIAGRAMS[item.diagram]) {
+          const diagramEl = document.createElement("div");
+          diagramEl.className = "help-item-diagram";
+          diagramEl.innerHTML = HELP_DIAGRAMS[item.diagram];
+          bodyEl.appendChild(diagramEl);
+        }
 
         const aEl = document.createElement("p");
         aEl.className = "help-answer";
@@ -2862,9 +2905,9 @@ const HELP_MODELS = [
           overlay.innerHTML = helpPick(HELP_STATIC.lockedOverlay);
           lockWrap.appendChild(overlay);
 
-          itemEl.appendChild(lockWrap);
+          bodyEl.appendChild(lockWrap);
         } else {
-          itemEl.appendChild(aEl);
+          bodyEl.appendChild(aEl);
 
           const linksWrap = document.createElement("div");
           linksWrap.className = "help-item-links";
@@ -2885,7 +2928,7 @@ const HELP_MODELS = [
           forumEl.textContent = helpPick(HELP_STATIC.forumLink);
           linksWrap.appendChild(forumEl);
 
-          itemEl.appendChild(linksWrap);
+          bodyEl.appendChild(linksWrap);
         }
 
         catEl.appendChild(itemEl);
