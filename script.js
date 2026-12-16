@@ -2099,8 +2099,37 @@ const HELP_STATIC = {
   searchNoResults: {
     de: "Keine Fragen gefunden. Versuche einen anderen Suchbegriff.",
     en: "No questions found. Try a different search term."
+  },
+  forumLink: {
+    de: "💬 Frage im Forum stellen →",
+    en: "💬 Ask in the forum →"
+  },
+  forumBodyIntro: {
+    de: "Frage von der Zeekr-Club-Hilfeseite:",
+    en: "Question from the Zeekr Club help page:"
   }
 };
+
+// Welche Forum-Kategorie (Slug auf zeekrforum.de) ein "Frage im Forum stellen"-Link für
+// die jeweiliger Modell-/Themenseite öffnen soll.
+const HELP_FORUM_CATEGORY = {
+  "001": "zeekr-001",
+  "7x": "zeekr-7x",
+  "7gt": "zeekr-7gt",
+  x: "zeekr-x",
+  "9x": "zeekr-9x",
+  app: "general",
+  "laden-unterwegs": "general",
+  "kauf-leasing": "general"
+};
+
+function helpForumUrl(model, item) {
+  const category = HELP_FORUM_CATEGORY[model.id] || "general";
+  const title = helpPick(item.q);
+  const body = helpPick(HELP_STATIC.forumBodyIntro) + "\n\n> " + helpPick(item.q) + "\n\n";
+  const params = new URLSearchParams({ title: title, category: category, body: body });
+  return "https://zeekrforum.de/new-topic?" + params.toString();
+}
 
 // En liten ikon per olåst kategori i tur och ordning; låsta kategorier får alltid ⭐.
 const HELP_CATEGORY_ICONS = ["🔧", "🔋", "🔑", "💻", "🛞"];
@@ -2837,11 +2866,24 @@ const HELP_MODELS = [
         } else {
           itemEl.appendChild(aEl);
 
+          const linksWrap = document.createElement("div");
+          linksWrap.className = "help-item-links";
+
           const feedbackEl = document.createElement("a");
           feedbackEl.className = "help-feedback-link";
           feedbackEl.href = "kontakt.html";
           feedbackEl.textContent = helpPick(HELP_STATIC.feedbackLink);
-          itemEl.appendChild(feedbackEl);
+          linksWrap.appendChild(feedbackEl);
+
+          const forumEl = document.createElement("a");
+          forumEl.className = "help-forum-link";
+          forumEl.href = helpForumUrl(model, item);
+          forumEl.target = "_blank";
+          forumEl.rel = "noopener noreferrer";
+          forumEl.textContent = helpPick(HELP_STATIC.forumLink);
+          linksWrap.appendChild(forumEl);
+
+          itemEl.appendChild(linksWrap);
         }
 
         catEl.appendChild(itemEl);

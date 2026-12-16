@@ -1431,14 +1431,22 @@ html {
   border-color: var(--gold);
 }
 
-.help-feedback-link {
-  display: inline-block;
+.help-item-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
   margin-top: 0.5rem;
+}
+
+.help-feedback-link,
+.help-forum-link {
+  display: inline-block;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.help-feedback-link:hover {
+.help-feedback-link:hover,
+.help-forum-link:hover {
   color: var(--gold);
 }
 
