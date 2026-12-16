@@ -2112,6 +2112,13 @@ const HELP_COMMON_CATEGORIES = () => [
           de: "Die genauen Garantiezeiträume (Fahrzeug, Antrieb, Batterie) stehen in deinen Kaufunterlagen bzw. der Garantieurkunde, da sie sich je nach Modelljahr und Markt unterscheiden können. Im Zweifel gibt dir dein Händler oder der Zeekr-Kundenservice verbindlich Auskunft.",
           en: "The exact warranty periods (vehicle, drivetrain, battery) are in your purchase documents or warranty certificate, since they can vary by model year and market. If in doubt, your dealer or Zeekr customer service can confirm the details."
         }
+      },
+      {
+        q: { de: "Wo finde ich eine autorisierte Zeekr-Werkstatt in meiner Nähe?", en: "Where do I find an authorised Zeekr workshop near me?" },
+        a: {
+          de: "Die Zeekr-App und die Zeekr-Website haben einen Händler-/Werkstattfinder, der autorisierte Standorte in deiner Nähe anzeigt. Bei Unfallschäden oder Garantiefällen lohnt es sich, vorab kurz anzurufen und die Fahrgestellnummer bereitzuhalten.",
+          en: "The Zeekr app and website have a dealer/workshop finder that shows authorised locations near you. For accident damage or warranty claims, it helps to call ahead and have your vehicle identification number ready."
+        }
       }
     ]
   },
@@ -2138,6 +2145,13 @@ const HELP_COMMON_CATEGORIES = () => [
           de: "Allgemein gilt: tägliches Laden auf 100% vermeiden (außer vor langen Fahrten), das Fahrzeug nicht dauerhaft extremer Hitze oder Kälte aussetzen und gelegentliches DC-Schnellladen ist unproblematisch. Details und Empfehlungen deines Modells findest du im Handbuch bzw. in der App.",
           en: "General good practice: avoid charging to 100% every day (except before long trips), avoid leaving the car in extreme heat or cold for long periods, and occasional DC fast charging is fine. Check your manual or the app for model-specific recommendations."
         }
+      },
+      {
+        q: { de: "Wie plane ich eine längere Fahrt mit Ladestopps?", en: "How do I plan a longer trip with charging stops?" },
+        a: {
+          de: "Die integrierte Navigation kann Routen inklusive passender Ladestopps vorschlagen; alternativ helfen Apps von Ladenetzbetreibern mit Live-Verfügbarkeit. Prüfe vor Abfahrt in der Zeekr-App den Ladezustand und ob Ziel-Lader kompatibel sind.",
+          en: "The built-in navigation can suggest routes with suitable charging stops; charging-network apps with live availability are a useful alternative. Before setting off, check your state of charge in the Zeekr app and confirm the chargers along your route are compatible."
+        }
       }
     ]
   },
@@ -2156,6 +2170,13 @@ const HELP_COMMON_CATEGORIES = () => [
         a: {
           de: "Die meisten Zeekr-Modelle bieten eine Not-Entriegelung (siehe Handbuch für die genaue Stelle) sowie eine Möglichkeit, die Zeekr-App zur Fernentriegelung zu nutzen, sofern das Fahrzeug online ist. Hilft das nicht, wende dich an die Pannenhilfe (Nummer in der Zeekr-App unter „Hilfe“ oder in deinen Fahrzeugunterlagen).",
           en: "Most Zeekr models have an emergency unlock mechanism (check your manual for the exact location) and the Zeekr app can unlock remotely if the car is online. If that doesn't help, contact roadside assistance (the number is in the Zeekr app under 'Help' or in your vehicle documents)."
+        }
+      },
+      {
+        q: { de: "Wie füge ich ein Familienmitglied als weiteren Nutzer hinzu?", en: "How do I add a family member as an additional user?" },
+        a: {
+          de: "In der Zeekr-App kannst du weitere Personen einladen, die dann ein eigenes Profil mit eigenem digitalem Schlüssel erhalten. Je nach Modell lassen sich Berechtigungen (z. B. Höchstgeschwindigkeit, Zugriff auf Fahrzeugdaten) für eingeladene Nutzer einschränken.",
+          en: "In the Zeekr app you can invite other people, who then get their own profile with their own digital key. Depending on the model, you can restrict permissions for invited users (e.g. top speed, access to vehicle data)."
         }
       }
     ]
@@ -2183,6 +2204,13 @@ const HELP_COMMON_CATEGORIES = () => [
           de: "Kartenupdates werden meist zusammen mit den regulären Software-Updates über WLAN eingespielt. Prüfe im Navigationsmenü oder in den Systemeinstellungen, ob eine neuere Kartenversion verfügbar ist.",
           en: "Map updates are usually delivered together with regular software updates over Wi-Fi. Check the navigation menu or system settings to see if a newer map version is available."
         }
+      },
+      {
+        q: { de: "Wie setze ich das Infotainmentsystem auf Werkseinstellungen zurück?", en: "How do I reset the infotainment system to factory settings?" },
+        a: {
+          de: "Ein Zurücksetzen findest du in der Regel unter Systemeinstellungen → Allgemein → Zurücksetzen. Dabei werden persönliche Einstellungen, gekoppelte Geräte und gespeicherte Orte gelöscht – sichere wichtige Daten vorher, falls möglich, und führe den Reset nur durch, wenn ein Neustart das Problem nicht gelöst hat.",
+          en: "A factory reset is usually found under System Settings → General → Reset. This clears personal settings, paired devices and saved locations, so back up anything important first if you can, and only reset if a simple restart hasn't fixed the issue."
+        }
       }
     ]
   },
@@ -2201,6 +2229,13 @@ const HELP_COMMON_CATEGORIES = () => [
         a: {
           de: "Je nach Ausstattung stehen Systeme wie Traktionskontrolle, Spurhalteassistent und adaptiver Tempomat zur Verfügung; manche lassen sich bei winterlichen Bedingungen individuell anpassen oder deaktivieren. Details findest du im Menü „Fahrassistenz“ auf dem Touchscreen.",
           en: "Depending on equipment, systems like traction control, lane-keeping assist and adaptive cruise control are available; some can be adjusted or turned off individually in winter conditions. Details are in the 'Driver Assistance' menu on the touchscreen."
+        }
+      },
+      {
+        q: { de: "Welche Fahrmodi gibt es und wie wechsle ich zwischen ihnen?", en: "What drive modes are available and how do I switch between them?" },
+        a: {
+          de: "Je nach Modell und Ausstattung stehen Modi wie Komfort, Sport oder Eco zur Verfügung, die Gaspedal-Ansprechverhalten, Lenkung und ggf. Fahrwerk anpassen. Du wechselst sie meist über eine Schnellzugriffsleiste oder ein Menü auf dem zentralen Touchscreen.",
+          en: "Depending on model and trim, modes like Comfort, Sport or Eco are available, adjusting throttle response, steering weight and, where fitted, suspension. You usually switch between them via a quick-access bar or menu on the central touchscreen."
         }
       }
     ]
@@ -2231,6 +2266,13 @@ const HELP_MODELS = [
               de: "Ob und mit welcher zulässigen Anhängelast dein 001 ausgestattet ist, hängt von Motorisierung und optionaler Anhängekupplung ab. Verbindlich sind die Angaben in deinem Fahrzeugschein (Feld O.1/O.2) – frag bei deinem Händler nach, falls eine Kupplung nachgerüstet werden soll.",
               en: "Whether your 001 can tow, and the permitted towing weight, depends on the powertrain and whether an optional tow bar is fitted. The binding figures are in your vehicle registration document – ask your dealer if you want to retrofit a tow bar."
             }
+          },
+          {
+            q: { de: "Welche Farb- und Felgenoptionen gibt es für den Zeekr 001?", en: "What colour and wheel options are available for the Zeekr 001?" },
+            a: {
+              de: "Die verfügbaren Außenfarben, Innenraum-Varianten und Felgengrößen unterscheiden sich je nach Modelljahr und Markt. Die aktuelle Auswahl siehst du im Zeekr-Konfigurator; deine eigene Ausstattung steht in deinen Kaufunterlagen.",
+              en: "Available exterior colours, interior trims and wheel sizes vary by model year and market. Check the Zeekr configurator for the current lineup; your own car's exact spec is in your purchase documents."
+            }
           }
         ]
       }
@@ -2258,6 +2300,13 @@ const HELP_MODELS = [
             a: {
               de: "Je nach Ausstattung verfügt der 7X über Dachreling bzw. Befestigungspunkte für kompatible Dachträgersysteme. Die maximale Dachlast steht im Handbuch – überschreite sie nicht, auch nicht in Kombination mit Dachbox und Ladung.",
               en: "Depending on trim, the 7X has roof rails or mounting points for compatible roof rack systems. The maximum roof load is in the manual – don't exceed it, including the combined weight of a roof box and its contents."
+            }
+          },
+          {
+            q: { de: "Lässt sich am 7X ein Fahrradträger montieren?", en: "Can a bike rack be mounted on the 7X?" },
+            a: {
+              de: "Ein Fahrradträger lässt sich in der Regel über die Anhängekupplung (Heckträger) oder kompatible Dachträgersysteme montieren. Achte auf die zulässige Stütz- bzw. Dachlast und auf freie Sicht auf das Kennzeichen/die Beleuchtung je nach Trägertyp.",
+              en: "A bike rack usually mounts via the tow bar (rear-mounted carrier) or compatible roof rack systems. Mind the permitted nose weight or roof load, and make sure the number plate and lights stay visible depending on the carrier type."
             }
           }
         ]
@@ -2287,6 +2336,13 @@ const HELP_MODELS = [
               de: "Je nach Ausstattungslinie kann der 7GT mit sportlicheren Sitzen, speziellen Felgen und angepassten Fahrprogrammen ausgestattet sein. Die genaue Ausstattung deines Fahrzeugs findest du im Zeekr-Konfigurator oder in deinen Kaufunterlagen.",
               en: "Depending on trim, the 7GT can come with sportier seats, specific wheel designs and tuned drive programs. Check the Zeekr configurator or your purchase documents for your car's exact specification."
             }
+          },
+          {
+            q: { de: "Bietet der 7GT einen Sport- oder Launch-Modus mit stärkerer Beschleunigung?", en: "Does the 7GT offer a sport or launch mode with stronger acceleration?" },
+            a: {
+              de: "Je nach Antriebsvariante und Ausstattung kann der 7GT einen Sport- bzw. Performance-Modus bieten, der Ansprechverhalten und Kraftverteilung anpasst. Ob und wie ein Launch-Modus aktiviert wird, steht im Handbuch deiner Ausstattungslinie.",
+              en: "Depending on the powertrain variant and trim, the 7GT may offer a sport or performance mode that sharpens throttle response and power delivery. Whether a launch mode is available and how to activate it is covered in the manual for your specific trim."
+            }
           }
         ]
       }
@@ -2315,6 +2371,13 @@ const HELP_MODELS = [
               de: "Als kompaktes Modell ist der X besonders für den Stadt- und Pendelverkehr ausgelegt und lässt sich gut über Nacht an einer Wallbox oder einem öffentlichen AC-Lader auf 100% laden. Für Details zu Ladezeiten und -leistung schau in die Zeekr-App oder dein Handbuch.",
               en: "As a compact model, the X is well suited to city and commuter driving, and charges comfortably overnight on a wall box or public AC charger. Check the Zeekr app or your manual for charging time and power details."
             }
+          },
+          {
+            q: { de: "Wie aktiviere ich den Haustier-Modus (Pet Mode) im Zeekr X?", en: "How do I activate Pet Mode in the Zeekr X?" },
+            a: {
+              de: "Sofern dein X über einen Haustier-Modus verfügt, hält er bei abgestelltem Fahrzeug die Klimaanlage aktiv und zeigt außen einen Hinweis an, dass sich ein Tier im Auto befindet. Aktivieren kannst du ihn im Klima- bzw. Komfortmenü auf dem Touchscreen.",
+              en: "If your X has Pet Mode, it keeps the climate control running while parked and shows an outside notice that a pet is in the car. You can turn it on in the climate or comfort menu on the touchscreen."
+            }
           }
         ]
       }
@@ -2342,6 +2405,13 @@ const HELP_MODELS = [
             a: {
               de: "Die dritte Sitzreihe lässt sich je nach Ausstattung manuell oder elektrisch umklappen, meist über Bedienelemente im Kofferraum oder über das Touchscreen-Menü. Für die genaue Bedienung und maximale Zuladung bei aufgeklappter Reihe schau ins Handbuch.",
               en: "Depending on trim, the third row folds manually or electrically, usually via controls in the boot or the touchscreen menu. Check the manual for exact operation and maximum payload when the third row is in use."
+            }
+          },
+          {
+            q: { de: "Welche Anhängelast schafft der große 9X?", en: "What towing weight can the full-size 9X handle?" },
+            a: {
+              de: "Als größtes Modell im Zeekr-Line-up hat der 9X in vielen Ausstattungen eine vergleichsweise hohe zulässige Anhängelast, die aber je nach Motorisierung variiert. Die verbindlichen Werte stehen in deinem Fahrzeugschein (Feld O.1/O.2).",
+              en: "As the largest model in the Zeekr line-up, the 9X has a comparatively high permitted towing weight in many trims, though it varies by powertrain. The binding figures are in your vehicle registration document."
             }
           }
         ]
