@@ -1394,3 +1394,43 @@ html {
   margin-left: 0.3rem;
 }
 
+.help-search {
+  width: 100%;
+  font: inherit;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: var(--text);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.help-search:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.help-feedback-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.help-feedback-link:hover {
+  color: var(--gold);
+}
+
+.help-item-highlight {
+  animation: help-item-flash 2.5s ease;
+}
+
+@keyframes help-item-flash {
+  0% {
+    background-color: rgba(212, 175, 55, 0.25);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+

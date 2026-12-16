@@ -2087,8 +2087,24 @@ const HELP_STATIC = {
   lockedOverlay: {
     de: '🔒 Für Mitglieder &ndash; <a href="login.html">jetzt anmelden oder kostenlos registrieren</a>, um die volle Antwort zu sehen.',
     en: '🔒 Members only &ndash; <a href="login.html">log in or register for free</a> to see the full answer.'
+  },
+  feedbackLink: {
+    de: "Hat dir das nicht geholfen? Kontaktiere uns →",
+    en: "Didn't this help? Contact us →"
+  },
+  searchPlaceholder: {
+    de: "Frage durchsuchen …",
+    en: "Search questions …"
+  },
+  searchNoResults: {
+    de: "Keine Fragen gefunden. Versuche einen anderen Suchbegriff.",
+    en: "No questions found. Try a different search term."
   }
 };
+
+// En liten ikon per kategori, i samma ordning som kategorierna alltid renderas
+// (5 delade kategorier + 1 modellspecifik/låst kategori sist).
+const HELP_CATEGORY_ICONS = ["🔧", "🔋", "🔑", "💻", "🛞", "⭐"];
 
 function helpPick(obj) {
   const lang = (getSavedLang() || DEFAULT_LANG) === "en" ? "en" : "de";
@@ -2431,6 +2447,8 @@ const HELP_MODELS = [
   const heroTitleEl = document.getElementById("help-hero-title");
   const heroIntroEl = document.getElementById("help-hero-intro");
   const testNoticeEl = document.getElementById("help-test-notice");
+  const searchEl = document.getElementById("help-search");
+  const searchNoResultsEl = document.getElementById("help-search-no-results");
 
   let loggedIn = false;
   let currentModel = null;
@@ -2440,24 +2458,51 @@ const HELP_MODELS = [
     heroIntroEl.textContent = helpPick(HELP_STATIC.heroIntro);
     testNoticeEl.textContent = helpPick(HELP_STATIC.testNotice);
     backBtn.textContent = helpPick(HELP_STATIC.backBtn);
+    searchEl.placeholder = helpPick(HELP_STATIC.searchPlaceholder);
+    searchNoResultsEl.textContent = helpPick(HELP_STATIC.searchNoResults);
   }
 
-  function renderModel(model) {
+  // Filtrerar frågorna i den öppna modellen efter söktext, utan att rendera om allt
+  function applySearchFilter() {
+    const query = searchEl.value.trim().toLowerCase();
+    let anyVisible = false;
+
+    categoriesEl.querySelectorAll(".help-category").forEach((catEl) => {
+      let catHasVisible = false;
+      catEl.querySelectorAll(".help-item").forEach((itemEl) => {
+        const matches = !query || itemEl.textContent.toLowerCase().includes(query);
+        itemEl.hidden = !matches;
+        if (matches) catHasVisible = true;
+      });
+      catEl.hidden = !catHasVisible;
+      if (catHasVisible) anyVisible = true;
+    });
+
+    searchNoResultsEl.hidden = anyVisible;
+  }
+
+  function renderModel(model, focusItemId) {
     currentModel = model;
     titleEl.textContent = model.name;
     categoriesEl.innerHTML = "";
+    searchEl.value = "";
+    searchNoResultsEl.hidden = true;
 
-    model.categories.forEach((cat) => {
+    let globalIndex = 0;
+
+    model.categories.forEach((cat, catIndex) => {
       const catEl = document.createElement("div");
       catEl.className = "help-category";
 
       const heading = document.createElement("h3");
-      heading.textContent = helpPick(cat.title);
+      heading.textContent = (HELP_CATEGORY_ICONS[catIndex] || "") + " " + helpPick(cat.title);
       catEl.appendChild(heading);
 
       cat.items.forEach((item) => {
+        globalIndex += 1;
         const itemEl = document.createElement("div");
         itemEl.className = "help-item";
+        itemEl.id = "help-item-" + model.id + "-" + globalIndex;
 
         const qEl = document.createElement("p");
         qEl.className = "help-question";
@@ -2481,6 +2526,12 @@ const HELP_MODELS = [
           itemEl.appendChild(lockWrap);
         } else {
           itemEl.appendChild(aEl);
+
+          const feedbackEl = document.createElement("a");
+          feedbackEl.className = "help-feedback-link";
+          feedbackEl.href = "kontakt.html";
+          feedbackEl.textContent = helpPick(HELP_STATIC.feedbackLink);
+          itemEl.appendChild(feedbackEl);
         }
 
         catEl.appendChild(itemEl);
@@ -2491,6 +2542,22 @@ const HELP_MODELS = [
 
     pickerEl.hidden = true;
     contentEl.hidden = false;
+
+    try {
+      history.replaceState(null, "", "#" + model.id);
+    } catch (e) {
+      // ignorera om history-API skulle vara blockerat
+    }
+
+    if (focusItemId) {
+      const targetEl = document.getElementById(focusItemId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        targetEl.classList.add("help-item-highlight");
+        setTimeout(() => targetEl.classList.remove("help-item-highlight"), 2500);
+        return;
+      }
+    }
     contentEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -2509,8 +2576,15 @@ const HELP_MODELS = [
   backBtn.addEventListener("click", () => {
     contentEl.hidden = true;
     pickerEl.hidden = false;
+    try {
+      history.replaceState(null, "", window.location.pathname);
+    } catch (e) {
+      // ignorera om history-API skulle vara blockerat
+    }
     pickerEl.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+
+  searchEl.addEventListener("input", applySearchFilter);
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2521,13 +2595,25 @@ const HELP_MODELS = [
 
   applyHelpStaticText();
 
+  // Djuplänk: #7x öppnar den modellen, #7x-12 öppnar modellen och scrollar till fråga 12
+  function openFromHash() {
+    const hash = window.location.hash.replace("#", "");
+    if (!hash) return;
+    const [modelId, itemNum] = hash.split("-");
+    const model = HELP_MODELS.find((m) => m.id === modelId);
+    if (!model) return;
+    renderModel(model, itemNum ? "help-item-" + modelId + "-" + itemNum : null);
+  }
+
   fetch("/api/me", { credentials: "same-origin" })
     .then((res) => res.json())
     .then((me) => {
       loggedIn = !!me.loggedIn;
       if (!contentEl.hidden && currentModel) renderModel(currentModel);
+      else openFromHash();
     })
     .catch(() => {
       loggedIn = false;
+      openFromHash();
     });
 })();
