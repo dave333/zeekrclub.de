@@ -940,6 +940,21 @@ applyLanguage(getSavedLang() || DEFAULT_LANG);
   });
 })();
 
+// ---------- Admin-länk i menyn (statistik.html, visas bara för isAdmin-konton) ----------
+(function setupAdminNavLink() {
+  const links = document.querySelectorAll(".admin-only-link");
+  if (!links.length) return;
+
+  fetch("/api/me", { credentials: "same-origin" })
+    .then((res) => res.json())
+    .then((data) => {
+      if (data.isAdmin) links.forEach((link) => { link.hidden = false; });
+    })
+    .catch(() => {
+      // Backend inte nåbar – länken förblir dold
+    });
+})();
+
 // ---------- Kontaktformulär (öppnar besökarens e-postprogram) ----------
 const contactForm = document.getElementById("contact-form");
 
@@ -1429,6 +1444,75 @@ const PROFILE_FB_GROUPS = [
         submitBtn.disabled = false;
       });
   });
+})();
+
+// ---------- Statistiksida (statistik.html, endast Admin-Konten) ----------
+(function setupStatsPage() {
+  const statusEl = document.getElementById("stats-status");
+  if (!statusEl) return;
+
+  const summaryEl = document.getElementById("stats-summary");
+  const contentEl = document.getElementById("stats-content");
+  const membersCountEl = document.getElementById("stats-members-count");
+  const applicationsCountEl = document.getElementById("stats-applications-count");
+  const membersBody = document.getElementById("stats-members-body");
+  const applicationsBody = document.getElementById("stats-applications-body");
+
+  function formatDate(iso) {
+    if (!iso) return "–";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "–";
+    return d.toLocaleDateString("de-DE", { year: "numeric", month: "2-digit", day: "2-digit" });
+  }
+
+  function renderRow(cells) {
+    const tr = document.createElement("tr");
+    cells.forEach((text) => {
+      const td = document.createElement("td");
+      td.textContent = text;
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  fetch("/api/admin/stats", { credentials: "same-origin" })
+    .then((res) => {
+      if (res.status === 401) {
+        window.location.href = "login.html";
+        return null;
+      }
+      if (res.status === 403) {
+        statusEl.textContent = "Kein Zugriff – dieses Konto ist kein Admin-Konto.";
+        return null;
+      }
+      if (!res.ok) throw new Error("stats_failed");
+      return res.json();
+    })
+    .then((data) => {
+      if (!data || !data.ok) return;
+
+      statusEl.hidden = true;
+      summaryEl.hidden = false;
+      contentEl.hidden = false;
+
+      membersCountEl.textContent = data.members.length;
+      applicationsCountEl.textContent = data.applications.length;
+
+      data.members.forEach((u) => {
+        membersBody.appendChild(
+          renderRow([u.name, u.email, u.verified ? "Ja" : "Nein", u.zeekrModel || "–", u.zip || "–", formatDate(u.createdAt)])
+        );
+      });
+
+      data.applications.forEach((a) => {
+        applicationsBody.appendChild(
+          renderRow([a.name, a.email, a.zip || "–", a.model || "–", formatDate(a.createdAt)])
+        );
+      });
+    })
+    .catch(() => {
+      statusEl.textContent = "Fehler beim Laden der Statistik.";
+    });
 })();
 
 // ---------- Hero-stegformulär på startsidan ----------

@@ -816,6 +816,84 @@ html {
   margin-bottom: 0;
 }
 
+/* ---------- Statistikseite (nur für Admin-Konten, statistik.html) ---------- */
+.stats-page {
+  max-width: 1000px;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.stats-summary {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 180px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.03));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.stats-card-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stats-card-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stats-section-heading {
+  text-align: left;
+  font-size: 1.1rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.stats-table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stats-table th {
+  color: var(--gold);
+  background-color: var(--bg-elevated);
+  font-weight: 600;
+}
+
+.stats-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.stats-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
 .hero-wizard-error {
   color: #e26b6b;
   font-size: 0.9rem;

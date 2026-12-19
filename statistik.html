@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Statistik – Zeekr Club</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">ZEEKR <span class="accent">CLUB</span></a>
+    <div class="header-actions">
+      <a href="index.html" class="btn btn-nav">Zurück zur Startseite</a>
+      <a href="/auth/logout" class="btn btn-nav">Abmelden</a>
+    </div>
+  </header>
+
+  <section class="section stats-page">
+    <h1>Statistik</h1>
+    <p class="login-note" id="stats-status">Lädt…</p>
+
+    <div class="stats-summary" id="stats-summary" hidden>
+      <div class="stats-card">
+        <span class="stats-card-value" id="stats-members-count">–</span>
+        <span class="stats-card-label">Mitgliedskonten</span>
+      </div>
+      <div class="stats-card">
+        <span class="stats-card-value" id="stats-applications-count">–</span>
+        <span class="stats-card-label">Anmeldungen (Startseite)</span>
+      </div>
+    </div>
+
+    <div id="stats-content" hidden>
+      <h2 class="stats-section-heading">Mitgliedskonten</h2>
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>E-Mail</th>
+              <th>Bestätigt</th>
+              <th>Modell</th>
+              <th>PLZ</th>
+              <th>Erstellt</th>
+            </tr>
+          </thead>
+          <tbody id="stats-members-body"></tbody>
+        </table>
+      </div>
+
+      <h2 class="stats-section-heading">Anmeldungen (Startseite)</h2>
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>E-Mail</th>
+              <th>PLZ</th>
+              <th>Modell</th>
+              <th>Eingereicht</th>
+            </tr>
+          </thead>
+          <tbody id="stats-applications-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.</p>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
