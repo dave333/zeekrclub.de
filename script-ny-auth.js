@@ -265,3 +265,171 @@ function nyDict() {
       });
   });
 })();
+
+// ---------- Profil-formulär (profil-ny.html) ----------
+// Samma Facebook-gruppslänkar och API-endpunkter (/api/profile, /api/intro-url)
+// som profil.html, bara ompaketerad för "ny-"-prefixade element-id:n.
+const NY_PROFILE_FB_GROUPS = [
+  { de: "Allgemeines rund um Zeekr", en: "General Zeekr discussion", url: "https://www.facebook.com/groups/778950734434652" },
+  { de: "7X", en: "7X", url: "https://www.facebook.com/groups/1615547162369140" },
+  { de: "7GT", en: "7GT", url: "https://www.facebook.com/groups/957828922391801" },
+  { de: "8X", en: "8X", url: "https://www.facebook.com/groups/2590379004747284/" },
+  { de: "9X", en: "9X", url: "https://www.facebook.com/groups/1588143916173102" },
+];
+
+(function setupNyProfileForm() {
+  const form = document.getElementById("ny-profile-form");
+  if (!form) return;
+
+  const errorEl = document.getElementById("ny-profile-error");
+  const submitBtn = document.getElementById("ny-profile-submit");
+  const skipLink = document.getElementById("ny-profile-skip");
+  const forumLink = document.getElementById("ny-profile-forum-link");
+  const fbGroupsEl = document.getElementById("ny-profile-fb-groups");
+  const sliders = Array.from(form.querySelectorAll(".ny-rating-slider"));
+
+  const params = new URLSearchParams(window.location.search);
+  const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "start-ny.html";
+  skipLink.href = nextUrl;
+
+  try {
+    const savedZip = localStorage.getItem("zc_zip");
+    if (savedZip && !form.zip.value) form.zip.value = savedZip;
+  } catch (e) {
+    // localStorage otillgängligt – strunta i sparad PLZ
+  }
+
+  function renderFbGroups() {
+    const lang = nyGetSavedLang() || NY_DEFAULT_LANG;
+    fbGroupsEl.innerHTML = "";
+    NY_PROFILE_FB_GROUPS.forEach((g) => {
+      const a = document.createElement("a");
+      a.href = g.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.className = "flex items-center justify-between border hairline px-5 py-3.5 font-body text-sm hover:border-accent hover:text-accent transition-colors";
+      a.innerHTML = `<span>${lang === "en" ? g.en : g.de}</span><span>&rarr;</span>`;
+      fbGroupsEl.appendChild(a);
+    });
+  }
+
+  function refreshForumLink() {
+    fetch(`/api/intro-url?lang=${nyGetSavedLang() || NY_DEFAULT_LANG}`, { credentials: "same-origin" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.ok) forumLink.href = data.url;
+      })
+      .catch(() => {
+        // Länken behåller sitt fallback-href (#) om backend inte svarar
+      });
+  }
+
+  renderFbGroups();
+  refreshForumLink();
+  document.querySelectorAll(".ny-lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      renderFbGroups();
+      refreshForumLink();
+    });
+  });
+
+  const touched = new Set();
+  sliders.forEach((slider) => {
+    const category = slider.dataset.category;
+    const valueEl = form.querySelector(`.ny-rating-value[data-value-for="${category}"]`);
+    slider.addEventListener("input", () => {
+      touched.add(category);
+      valueEl.textContent = slider.value;
+      valueEl.classList.remove("text-ink/40");
+      valueEl.classList.add("text-accent");
+      scheduleAutosave();
+    });
+  });
+
+  function prefillFromServer() {
+    fetch("/api/profile", { credentials: "same-origin" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.ok) return;
+        if (data.zeekrModel && !form.zeekrModel.value) form.zeekrModel.value = data.zeekrModel;
+        if (data.zip) form.zip.value = data.zip;
+        sliders.forEach((slider) => {
+          const category = slider.dataset.category;
+          const saved = data.ratings && data.ratings[category];
+          if (saved === undefined) return;
+          slider.value = saved;
+          touched.add(category);
+          const valueEl = form.querySelector(`.ny-rating-value[data-value-for="${category}"]`);
+          valueEl.textContent = saved;
+          valueEl.classList.remove("text-ink/40");
+          valueEl.classList.add("text-accent");
+        });
+      })
+      .catch(() => {
+        // Ingen tidigare profil att förifylla från – inget krasch
+      });
+  }
+
+  prefillFromServer();
+
+  function collectPayload() {
+    const ratings = {};
+    sliders.forEach((slider) => {
+      const category = slider.dataset.category;
+      if (touched.has(category)) ratings[category] = Number(slider.value);
+    });
+
+    return {
+      zeekrModel: form.zeekrModel.value.trim(),
+      zip: form.zip.value.trim(),
+      ratings,
+    };
+  }
+
+  let autosaveTimer = null;
+  function scheduleAutosave() {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => {
+      fetch("/api/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(collectPayload()),
+      }).catch(() => {
+        // Tyst bakgrundssparning – fel visas inte, "Speichern" ger ett sista försök
+      });
+    }, 800);
+  }
+
+  form.zeekrModel.addEventListener("input", scheduleAutosave);
+  form.zip.addEventListener("input", scheduleAutosave);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    errorEl.hidden = true;
+    clearTimeout(autosaveTimer);
+
+    submitBtn.disabled = true;
+    fetch("/api/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(collectPayload()),
+    })
+      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+      .then(({ ok, data }) => {
+        if (ok && data.ok) {
+          window.location.href = nextUrl;
+          return;
+        }
+        errorEl.textContent = nyDict()["profile.error.generic"];
+        errorEl.hidden = false;
+        submitBtn.disabled = false;
+      })
+      .catch(() => {
+        errorEl.textContent = nyDict()["profile.error.generic"];
+        errorEl.hidden = false;
+        submitBtn.disabled = false;
+      });
+  });
+})();
