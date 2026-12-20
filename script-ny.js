@@ -78,7 +78,7 @@ const nyTranslations = {
     "faq.q4": "Wo findet die Community statt?",
     "faq.a4": "Hauptsächlich auf Discord und in unserem Forum unter zeekrforum.de.",
     "faq.q5": "Was passiert mit meinen Daten, wenn ich beitrete?",
-    "faq.a5html": 'Wir sammeln nur das Nötigste. Details findest du in unserer <a href="datenschutz.html" class="underline hover:text-accent">Datenschutzerklärung</a>.',
+    "faq.a5html": 'Wir sammeln nur das Nötigste. Details findest du in unserer <a href="datenschutz-ny.html" class="underline hover:text-accent">Datenschutzerklärung</a>.',
 
     "guide.eyebrow": "Besitzer-Guide",
     "guide.heading": "160 Antworten rund um deinen Zeekr",
@@ -317,7 +317,7 @@ const nyTranslations = {
     "faq.q4": "Where does the community happen?",
     "faq.a4": "Mainly on Discord and our forum at zeekrforum.de.",
     "faq.q5": "What happens to my data if I join?",
-    "faq.a5html": 'We only collect the essentials. Details are in our <a href="datenschutz.html" class="underline hover:text-accent">privacy policy</a>.',
+    "faq.a5html": 'We only collect the essentials. Details are in our <a href="datenschutz-ny.html" class="underline hover:text-accent">privacy policy</a>.',
 
     "guide.eyebrow": "Owner's Guide",
     "guide.heading": "160 answers about your Zeekr",
