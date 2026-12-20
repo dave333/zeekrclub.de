@@ -21,8 +21,8 @@ const nyTranslations = {
 
     "home.badge": "Start Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB DEUTSCHLAND",
-    "hero.heading": "Zeekr-Besitz – einfacher und mit mehr Freude.",
-    "hero.subhtml": "Die Wahl des Autos ist eine der größeren Entscheidungen im Leben.<br><br>Vertrauen, Liebe zum Detail und echte Verantwortung sind die Grundlage für eine gute Eigentümererfahrung.<br><br>Durch eine Gemeinschaft verifizierter Besitzer teilen wir Erfahrungen, Wissen und Perspektiven. Gemeinsam schaffen wir bessere Voraussetzungen, um fundierte Entscheidungen zu treffen und uns während des gesamten Besitzes sicher zu fühlen.<br><br>Für uns, die besitzen.",
+    "hero.heading": "Vertrauen",
+    "hero.subhtml": "Die Wahl eines Autos ist eine der größten finanziellen Entscheidungen im Leben.<br><br>Vertrauen, Liebe zum Detail und echte Verantwortung sind die Grundlage für eine gute Eigentümererfahrung.<br><br>Durch eine Gemeinschaft verifizierter Besitzer teilen wir Erfahrungen, Wissen und Perspektiven. Gemeinsam schaffen wir bessere Voraussetzungen, um fundierte Entscheidungen zu treffen und uns während des gesamten Besitzes sicher zu fühlen.<br><br>Für uns, die besitzen.",
     "hero.cta": "Jetzt Mitglied werden",
     "hero.learnMore": "Mehr erfahren →",
     "hero.imageAlt": "Zeekr-SUV vor minimalistischer Architektur",
