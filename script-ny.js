@@ -37,6 +37,13 @@ const nyTranslations = {
     "benefits.card6.title": "Start 2027",
     "benefits.card6.text": "Wir befinden uns im Aufbau: Bis zum offiziellen Launch 2027 verhandeln wir Partnerschaften und bereiten alles vor, damit du von Anfang an profitierst.",
 
+    "home.card1.title": "Eine starke Community",
+    "home.card1.text": "Ehrliche Antworten von echten Besitzern auf Discord und im Forum – keine Verkaufsgespräche.",
+    "home.card2.title": "Einfluss",
+    "home.card2.text": "Garantien, Leasing, Software, Hardware und Zeit für dein Feedback.",
+    "home.card3.title": "Angebote",
+    "home.card3.text": "Versicherung, Laden, Service sowie Reifen & Felgen.",
+
     "membership.eyebrow": "Zeekr Club Deutschland",
     "membership.title": "Mitgliedschaft",
     "membership.sub": "Alles, was du über die Mitgliedschaft wissen musst.",
@@ -124,6 +131,13 @@ const nyTranslations = {
     "benefits.card5.text": "Honest answers from real owners – no sales pitches.",
     "benefits.card6.title": "Launching 2027",
     "benefits.card6.text": "We're currently building: until our official launch in 2027, we're negotiating partnerships and laying the groundwork so you benefit from day one.",
+
+    "home.card1.title": "A strong community",
+    "home.card1.text": "Honest answers from real owners on Discord and in the forum – no sales pitches.",
+    "home.card2.title": "Impact",
+    "home.card2.text": "Warranties, leasing, software, hardware & feedback time.",
+    "home.card3.title": "Offers",
+    "home.card3.text": "Insurance, charging, servicing, and tires/rims.",
 
     "membership.eyebrow": "Zeekr Club Germany",
     "membership.title": "Membership",
