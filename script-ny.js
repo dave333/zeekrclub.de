@@ -241,6 +241,10 @@ const nyTranslations = {
     "banner.login": "Designentwurf – Testversion, nicht live. Formular ist funktional (echtes Backend).",
     "banner.reset": "Designentwurf – Testversion, nicht live. Formular ist funktional (echtes Backend).",
     "banner.profile": "Designentwurf – Testversion, nicht live. Formular ist funktional (echtes Backend).",
+
+    "cookie.text": "Diese Seite nutzt nur technisch notwendige lokale Speicherung (z. B. für deine Sprachauswahl) – keine Tracking-Cookies.",
+    "cookie.more": "Mehr erfahren",
+    "cookie.ok": "Alles klar",
   },
   en: {
     "nav.guide": "Guide",
@@ -476,6 +480,10 @@ const nyTranslations = {
     "banner.login": "Design draft – test version, not live. The form is functional (real backend).",
     "banner.reset": "Design draft – test version, not live. The form is functional (real backend).",
     "banner.profile": "Design draft – test version, not live. The form is functional (real backend).",
+
+    "cookie.text": "This site only uses technically necessary local storage (e.g. for your language choice) – no tracking cookies.",
+    "cookie.more": "Learn more",
+    "cookie.ok": "Got it",
   },
 };
 
@@ -572,4 +580,37 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
     .catch(() => {
       // Backend inte nåbar – lämna standardläget (utloggad) som det är
     });
+})();
+
+// ---------- Cookie-/lagringshänvisning (samma localStorage-nyckel som script.js) ----------
+(function setupNyCookieBanner() {
+  let dismissed = false;
+  try {
+    dismissed = localStorage.getItem("zeekr-cookie-notice") === "dismissed";
+  } catch (e) {
+    dismissed = false;
+  }
+  if (dismissed) return;
+
+  const dict = nyTranslations[nyGetSavedLang() || NY_DEFAULT_LANG] || nyTranslations[NY_DEFAULT_LANG];
+
+  const banner = document.createElement("div");
+  banner.className =
+    "fixed bottom-0 inset-x-0 z-50 bg-ink text-bg px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-4 font-body text-sm";
+  banner.innerHTML =
+    `<p class="text-bg/80 text-center sm:text-left">${dict["cookie.text"]}</p>` +
+    '<div class="flex items-center gap-5 shrink-0">' +
+    `<a href="datenschutz-ny.html" class="underline hover:text-accent">${dict["cookie.more"]}</a>` +
+    `<button type="button" class="ny-cookie-ok bg-accent text-bg px-5 py-2 uppercase tracking-wide text-xs hover:opacity-90 transition-opacity">${dict["cookie.ok"]}</button>` +
+    "</div>";
+  document.body.appendChild(banner);
+
+  banner.querySelector(".ny-cookie-ok").addEventListener("click", () => {
+    try {
+      localStorage.setItem("zeekr-cookie-notice", "dismissed");
+    } catch (e) {
+      // localStorage kan vara blockerat, strunta i det då
+    }
+    banner.remove();
+  });
 })();
