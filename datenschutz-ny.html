@@ -7,8 +7,7 @@
 <title>Designentwurf – Datenschutzerklärung (Testversion, nicht live)</title>
 
 <!-- Testseite / Designentwurf – ersetzt NICHT datenschutz.html, nicht verlinkt von der echten Seite.
-     Rechtstext 1:1 von datenschutz.html übernommen, nur neu gestylt. Inhaltliche
-     Aktualisierung (z. B. wegen applications.json/register-api) ist NICHT Teil dieses Designentwurfs. -->
+     Rechtstext 1:1 von datenschutz.html übernommen, nur neu gestylt. -->
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,10 +102,36 @@
       <div>
         <h2 class="font-heading uppercase tracking-wide text-base text-ink mb-3" data-i18n="legal.privacy.storage.heading">Lokale Speicherung im Browser</h2>
         <p data-i18n="legal.privacy.storage.text">
-          Diese Seite speichert ausschließlich technisch notwendige Daten lokal in deinem Browser (localStorage):
-          deine Sprachauswahl (Deutsch/Englisch) und ob du den Cookie-Hinweis bereits gesehen hast. Diese Daten
-          verlassen deinen Browser nicht und werden nicht an uns übermittelt. Es werden keine Tracking- oder
-          Analyse-Cookies eingesetzt.
+          Diese Seite speichert technisch notwendige Daten lokal in deinem Browser (localStorage): deine
+          Sprachauswahl (Deutsch/Englisch) und ob du den Cookie-Hinweis bereits gesehen hast. Wenn du dich
+          einloggst, setzen wir außerdem ein technisch notwendiges Sitzungs-Cookie (HttpOnly, nur per HTTPS
+          übertragen), damit du angemeldet bleibst. Es werden keine Tracking- oder Analyse-Cookies eingesetzt.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-heading uppercase tracking-wide text-base text-ink mb-3" data-i18n="legal.privacy.account.heading">Registrierung &amp; Mitgliederbereich</h2>
+        <p data-i18n="legal.privacy.account.text">
+          Wenn du ein Konto erstellst, speichern wir deinen Namen, deine E-Mail-Adresse und ein gehashtes
+          Passwort (nie im Klartext) auf unserem Server, um dir den Login zu ermöglichen. Optional kannst du
+          außerdem dein Zeekr-Modell, deine Postleitzahl und Antworten zur Mitgliederumfrage hinterlegen – das
+          hilft uns, die Community und unsere Verhandlungen mit Partnern besser auszurichten. Beim Login teilen
+          wir deinen Namen und deine E-Mail-Adresse auch mit unserem Forum (zeekrforum.de, ebenfalls von uns
+          betrieben), damit du dich dort automatisch anmelden kannst (Single Sign-on). Zur Absicherung gegen
+          automatisierte Angriffe protokollieren wir vorübergehend IP-Adressen bei Login- und
+          Registrierungsversuchen. Du kannst dein Konto und alle hinterlegten Daten jederzeit selbst über deine
+          Profilseite dauerhaft löschen.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-heading uppercase tracking-wide text-base text-ink mb-3" data-i18n="legal.privacy.quickapply.heading">Schnellanmeldung auf der Startseite</h2>
+        <p data-i18n="legal.privacy.quickapply.text">
+          Über das kurze Formular auf der Startseite (Name, E-Mail, Postleitzahl, Modell) kannst du dein
+          Interesse unverbindlich bekunden. Diese Angaben speichern wir zu internen Statistikzwecken und leiten
+          sie an unser selbst gehostetes Workflow-Tool (n8n) weiter, das uns per E-Mail benachrichtigt.
+          Registrierst du dich später mit derselben E-Mail-Adresse für ein vollständiges Konto, führen wir beide
+          Angaben zusammen, damit du nicht doppelt erfasst wirst.
         </p>
       </div>
 
@@ -130,7 +155,9 @@
         <h2 class="font-heading uppercase tracking-wide text-base text-ink mb-3" data-i18n="legal.privacy.rights.heading">Deine Rechte</h2>
         <p data-i18n="legal.privacy.rights.text">
           Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten
-          sowie auf Datenübertragbarkeit und Widerspruch. Wende dich hierzu über unser Kontaktformular an uns.
+          sowie auf Datenübertragbarkeit und Widerspruch. Die Löschung deines Kontos kannst du jederzeit selbst
+          über die Profilseite vornehmen; für weitergehende Anfragen (z. B. Löschung deines Forenkontos) nutze
+          unser Kontaktformular.
         </p>
       </div>
     </div>
