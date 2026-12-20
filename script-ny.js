@@ -269,8 +269,8 @@ const nyTranslations = {
 
     "home.badge": "Launching Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB GERMANY",
-    "hero.heading": "Zeekr ownership – simpler and more fun.",
-    "hero.subhtml": "Choosing a car is one of life's bigger decisions.<br><br>Trust, attention to detail, and genuine accountability are the foundation of a great ownership experience.<br><br>Through a community of verified owners, we share experiences, knowledge, and perspectives. Together we create better conditions for making well-informed decisions and feeling secure throughout the entire ownership journey.<br><br>For those of us who own.",
+    "hero.heading": "Trust",
+    "hero.subhtml": "Choosing a car is one of life's major financial decisions.<br><br>Trust, attention to detail, and genuine accountability are the foundation of a great ownership experience.<br><br>Through a community of verified owners, we share experiences, knowledge, and perspectives. Together we create better conditions for making well-informed decisions and feeling secure throughout the entire ownership journey.<br><br>For those of us who own.",
     "hero.cta": "Become a member",
     "hero.learnMore": "Learn more →",
     "hero.imageAlt": "Zeekr SUV in front of minimalist architecture",
