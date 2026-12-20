@@ -14,6 +14,10 @@ const nyTranslations = {
     "nav.forum": "Forum",
     "nav.join": "Mitglied werden",
     "nav.joinShort": "Beitreten",
+    "nav.profile": "Mein Profil",
+    "nav.verify": "E-Mail bestätigen",
+    "nav.admin": "Statistik",
+    "nav.logout": "Abmelden",
 
     "home.badge": "Start Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB DEUTSCHLAND",
@@ -113,16 +117,101 @@ const nyTranslations = {
     "survey.stat3Value": "4,2/5",
     "survey.stat3Label": "Ø Zufriedenheit",
 
+    "kontakt.eyebrow": "Kontakt",
+    "kontakt.heading": "Schreib uns",
+    "kontakt.sub": "Schreib uns eine Nachricht – dein E-Mail-Programm öffnet sich mit allem schon ausgefüllt.",
+    "kontakt.nameLabel": "Name",
+    "kontakt.emailLabel": "Deine E-Mail-Adresse",
+    "kontakt.messageLabel": "Nachricht",
+    "kontakt.submit": "Senden",
+
+    "legal.privacy.title": "Datenschutzerklärung",
+    "legal.privacy.controller.heading": "Verantwortlicher",
+    "legal.privacy.controller.text": 'Zeekr Club DE, siehe <a href="impressum-ny.html" class="underline hover:text-accent">Impressum</a>. Fragen zum Datenschutz beantworten wir gerne über unser <a href="kontakt-ny.html" class="underline hover:text-accent">Kontaktformular</a>.',
+    "legal.privacy.hosting.heading": "Hosting",
+    "legal.privacy.hosting.text": "Diese Website wird bei Inleed (Schweden) auf einem eigenen virtuellen Server gehostet. Beim Aufruf der Seite verarbeitet der Hosting-Anbieter automatisch technische Server-Logs (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite), um den Betrieb sicherzustellen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
+    "legal.privacy.storage.heading": "Lokale Speicherung im Browser",
+    "legal.privacy.storage.text": "Diese Seite speichert ausschließlich technisch notwendige Daten lokal in deinem Browser (localStorage): deine Sprachauswahl (Deutsch/Englisch) und ob du den Cookie-Hinweis bereits gesehen hast. Diese Daten verlassen deinen Browser nicht und werden nicht an uns übermittelt. Es werden keine Tracking- oder Analyse-Cookies eingesetzt.",
+    "legal.privacy.contact.heading": "Kontaktformular",
+    "legal.privacy.contact.text": "Unser Kontaktformular öffnet dein eigenes E-Mail-Programm mit einer vorausgefüllten Nachricht an uns. Die Daten werden direkt per E-Mail übermittelt und nicht auf unserem Server gespeichert.",
+    "legal.privacy.links.heading": "Externe Links",
+    "legal.privacy.links.text": "Diese Seite verlinkt zu Discord und Facebook-Gruppen. Für die dortige Datenverarbeitung gelten die Datenschutzbestimmungen des jeweiligen Anbieters.",
+    "legal.privacy.rights.heading": "Deine Rechte",
+    "legal.privacy.rights.text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten sowie auf Datenübertragbarkeit und Widerspruch. Wende dich hierzu über unser Kontaktformular an uns.",
+
+    "legal.impressum.title": "Impressum",
+    "legal.impressum.info.heading": "Angaben gemäß § 5 DDG",
+    "legal.impressum.contact.heading": "Kontakt",
+    "legal.impressum.contact.text": 'Am schnellsten erreichst du uns über unser <a href="kontakt-ny.html" class="underline hover:text-accent">Kontaktformular</a>.',
+    "legal.impressum.dispute.heading": "Streitschlichtung",
+    "legal.impressum.dispute.text": 'Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
+    "legal.impressum.liability.heading": "Haftung für Inhalte",
+    "legal.impressum.liability.text": "Als Betreiber dieser Seite bemühen wir uns um korrekte und aktuelle Inhalte, können jedoch keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität übernehmen. Für Inhalte externer Links (z. B. Discord, Facebook) sind ausschließlich deren Betreiber verantwortlich.",
+
+    "login.eyebrow": "Mitgliederbereich",
+    "login.title": "Mitgliederbereich",
+    "login.text": "Hier entsteht bald ein Mitgliederbereich mit exklusiven Dokumenten und Guides. Melde dich an oder erstelle ein Konto.",
+    "login.welcomePrefix": "Angemeldet als",
+    "login.logout": "Abmelden",
+    "login.nameLabel": "Name",
+    "login.namePlaceholder": "Max Mustermann",
+    "login.emailLabel": "E-Mail",
+    "login.emailPlaceholder": "max@beispiel.de",
+    "login.passwordLabel": "Passwort",
+    "login.passwordPlaceholder": "Mind. 8 Zeichen",
+    "login.loginSubmit": "Anmelden",
+    "login.registerSubmit": "Konto erstellen",
+    "login.switchToRegisterPrompt": "Noch kein Konto?",
+    "login.switchToRegisterLink": "Jetzt registrieren",
+    "login.switchToLoginPrompt": "Schon ein Konto?",
+    "login.switchToLoginLink": "Jetzt anmelden",
+    "login.error.invalid_input": "Bitte alle Felder korrekt ausfüllen (Passwort mind. 8 Zeichen).",
+    "login.error.invalid_credentials": "E-Mail oder Passwort ist falsch.",
+    "login.error.email_taken": "Diese E-Mail-Adresse ist bereits registriert.",
+    "login.error.too_many_attempts": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+    "login.error.generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "login.error.invalid_token": "Dieser Link ist ungültig oder abgelaufen.",
+    "login.ssoPending": "Melde dich an oder registriere dich, um zum Forum weitergeleitet zu werden.",
+    "login.needsVerify": "Bitte bestätige zuerst deine E-Mail-Adresse (wir haben dir einen Link geschickt), dann geht es automatisch weiter zum Forum.",
+    "login.verifyError": "Der Bestätigungslink ist ungültig oder abgelaufen.",
+    "login.unverifiedNote": "Du hast deine E-Mail-Adresse noch nicht bestätigt.",
+    "login.resendVerification": "Bestätigungsmejl erneut senden",
+    "login.resendVerificationSent": "Mejl verschickt! Schau in dein Postfach.",
+    "login.forgotPasswordLink": "Passwort vergessen?",
+    "login.forgotTitle": "Passwort zurücksetzen",
+    "login.forgotText": "Gib deine E-Mail-Adresse ein. Falls ein Konto existiert, schicken wir dir einen Link zum Zurücksetzen.",
+    "login.forgotSubmit": "Link senden",
+    "login.forgotSent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir dir einen Link zum Zurücksetzen gesendet. Schau in dein Postfach.",
+    "login.backToLogin": "Zurück zur Anmeldung",
+
+    "reset.title": "Neues Passwort festlegen",
+    "reset.intro": "Wähle ein neues Passwort für dein Konto.",
+    "reset.newPasswordLabel": "Neues Passwort",
+    "reset.newPasswordPlaceholder": "Mind. 8 Zeichen",
+    "reset.submit": "Passwort speichern",
+    "reset.success": "Passwort gespeichert! Du bist jetzt angemeldet.",
+    "reset.invalidToken": "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
+    "reset.requestNewLink": "Neuen Link anfordern",
+    "reset.goToProfile": "Zum Profil",
+
     "footer.eyebrow": "Jetzt dabei sein",
     "footer.heading": "Werde Mitglied im Zeekr Club",
     "footer.sub": "Kein Spam, keine Kreditkarte nötig – in unter einer Minute dabei.",
     "footer.emailPlaceholder": "deine@email.de",
     "footer.submit": "Beitreten",
     "footer.copyright": "© 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.",
+    "footer.impressum": "Impressum",
+    "footer.datenschutz": "Datenschutz",
+    "footer.kontakt": "Kontakt",
     "banner.home": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Startseite.",
     "banner.membership": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Mitgliedschaft-Seite.",
     "banner.guide": "Designentwurf – Testversion, nicht live. Statische Beispielinhalte, keine echte Suche/Datenanbindung.",
     "banner.survey": "Designentwurf – Testversion, nicht live. Vereinfachter Entwurf, kein echter Umfrage-Wizard.",
+    "banner.kontakt": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Kontakt-Seite.",
+    "banner.datenschutz": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Datenschutzerklärung.",
+    "banner.impressum": "Designentwurf – Testversion, nicht live. Ersetzt nicht das aktuelle Impressum.",
+    "banner.login": "Designentwurf – Testversion, nicht live. Formular ist funktional (echtes Backend).",
+    "banner.reset": "Designentwurf – Testversion, nicht live. Formular ist funktional (echtes Backend).",
   },
   en: {
     "nav.guide": "Guide",
@@ -131,6 +220,10 @@ const nyTranslations = {
     "nav.forum": "Forum",
     "nav.join": "Become a member",
     "nav.joinShort": "Join",
+    "nav.profile": "My profile",
+    "nav.verify": "Confirm email",
+    "nav.admin": "Statistics",
+    "nav.logout": "Log out",
 
     "home.badge": "Launching Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB GERMANY",
@@ -230,16 +323,101 @@ const nyTranslations = {
     "survey.stat3Value": "4.2/5",
     "survey.stat3Label": "Avg. satisfaction",
 
+    "kontakt.eyebrow": "Contact",
+    "kontakt.heading": "Write to us",
+    "kontakt.sub": "Send us a message – your email client will open with everything already filled in.",
+    "kontakt.nameLabel": "Name",
+    "kontakt.emailLabel": "Your email address",
+    "kontakt.messageLabel": "Message",
+    "kontakt.submit": "Send",
+
+    "legal.privacy.title": "Privacy Policy",
+    "legal.privacy.controller.heading": "Controller",
+    "legal.privacy.controller.text": 'Zeekr Club DE, see <a href="impressum-ny.html" class="underline hover:text-accent">legal notice</a>. For privacy questions, please use our <a href="kontakt-ny.html" class="underline hover:text-accent">contact form</a>.',
+    "legal.privacy.hosting.heading": "Hosting",
+    "legal.privacy.hosting.text": "This website is hosted at Inleed (Sweden) on our own virtual server. When you visit the site, the hosting provider automatically processes technical server logs (e.g. IP address, time, page requested) to ensure reliable operation. The legal basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR).",
+    "legal.privacy.storage.heading": "Local storage in your browser",
+    "legal.privacy.storage.text": "This site only stores technically necessary data locally in your browser (localStorage): your language choice (German/English) and whether you've already seen the cookie notice. This data never leaves your browser and is not transmitted to us. No tracking or analytics cookies are used.",
+    "legal.privacy.contact.heading": "Contact form",
+    "legal.privacy.contact.text": "Our contact form opens your own email program with a pre-filled message to us. The data is sent directly by email and is not stored on our server.",
+    "legal.privacy.links.heading": "External links",
+    "legal.privacy.links.text": "This site links to Discord and Facebook groups. The privacy policies of the respective providers apply to any data processing there.",
+    "legal.privacy.rights.heading": "Your rights",
+    "legal.privacy.rights.text": "You have the right to access, rectify, erase and restrict the processing of your data, as well as data portability and objection. Please contact us via our contact form.",
+
+    "legal.impressum.title": "Legal Notice",
+    "legal.impressum.info.heading": "Information pursuant to § 5 DDG",
+    "legal.impressum.contact.heading": "Contact",
+    "legal.impressum.contact.text": 'The fastest way to reach us is via our <a href="kontakt-ny.html" class="underline hover:text-accent">contact form</a>.',
+    "legal.impressum.dispute.heading": "Dispute resolution",
+    "legal.impressum.dispute.text": 'The European Commission provides a platform for online dispute resolution (ODR): <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">ec.europa.eu/consumers/odr</a>. We are not obliged or willing to participate in dispute resolution proceedings before a consumer arbitration board.',
+    "legal.impressum.liability.heading": "Liability for content",
+    "legal.impressum.liability.text": "As the operator of this site, we strive to provide correct and up-to-date content, but cannot guarantee its accuracy, completeness or currentness. The operators of external links (e.g. Discord, Facebook) are solely responsible for their content.",
+
+    "login.eyebrow": "Member area",
+    "login.title": "Member area",
+    "login.text": "A member area with exclusive documents and guides is coming soon. Log in or create an account.",
+    "login.welcomePrefix": "Signed in as",
+    "login.logout": "Log out",
+    "login.nameLabel": "Name",
+    "login.namePlaceholder": "Jane Doe",
+    "login.emailLabel": "Email",
+    "login.emailPlaceholder": "jane@example.com",
+    "login.passwordLabel": "Password",
+    "login.passwordPlaceholder": "At least 8 characters",
+    "login.loginSubmit": "Log in",
+    "login.registerSubmit": "Create account",
+    "login.switchToRegisterPrompt": "No account yet?",
+    "login.switchToRegisterLink": "Create one now",
+    "login.switchToLoginPrompt": "Already have an account?",
+    "login.switchToLoginLink": "Log in instead",
+    "login.error.invalid_input": "Please fill in all fields correctly (password must be at least 8 characters).",
+    "login.error.invalid_credentials": "Email or password is incorrect.",
+    "login.error.email_taken": "This email address is already registered.",
+    "login.error.too_many_attempts": "Too many attempts. Please wait a few minutes.",
+    "login.error.generic": "Something went wrong. Please try again.",
+    "login.error.invalid_token": "This link is invalid or has expired.",
+    "login.ssoPending": "Log in or create an account to continue to the forum.",
+    "login.needsVerify": "Please confirm your email address first (we sent you a link) — you'll then continue to the forum automatically.",
+    "login.verifyError": "The confirmation link is invalid or has expired.",
+    "login.unverifiedNote": "You haven't confirmed your email address yet.",
+    "login.resendVerification": "Resend confirmation email",
+    "login.resendVerificationSent": "Email sent! Check your inbox.",
+    "login.forgotPasswordLink": "Forgot your password?",
+    "login.forgotTitle": "Reset your password",
+    "login.forgotText": "Enter your email address. If an account exists, we'll send you a reset link.",
+    "login.forgotSubmit": "Send link",
+    "login.forgotSent": "If an account with that email exists, we've sent a password reset link. Check your inbox.",
+    "login.backToLogin": "Back to login",
+
+    "reset.title": "Set a new password",
+    "reset.intro": "Choose a new password for your account.",
+    "reset.newPasswordLabel": "New password",
+    "reset.newPasswordPlaceholder": "At least 8 characters",
+    "reset.submit": "Save password",
+    "reset.success": "Password saved! You're now logged in.",
+    "reset.invalidToken": "This link is invalid or has expired. Request a new one.",
+    "reset.requestNewLink": "Request a new link",
+    "reset.goToProfile": "Go to profile",
+
     "footer.eyebrow": "Join now",
     "footer.heading": "Become a member of Zeekr Club",
     "footer.sub": "No spam, no credit card needed – join in under a minute.",
     "footer.emailPlaceholder": "you@email.com",
     "footer.submit": "Join",
     "footer.copyright": "© 2026 Zeekr Club. Not officially affiliated with Zeekr.",
+    "footer.impressum": "Legal notice",
+    "footer.datenschutz": "Privacy",
+    "footer.kontakt": "Contact",
     "banner.home": "Design draft – test version, not live. Does not replace the current homepage.",
     "banner.membership": "Design draft – test version, not live. Does not replace the current membership page.",
     "banner.guide": "Design draft – test version, not live. Static sample content, no real search/data.",
     "banner.survey": "Design draft – test version, not live. Simplified draft, not the real survey wizard.",
+    "banner.kontakt": "Design draft – test version, not live. Does not replace the current contact page.",
+    "banner.datenschutz": "Design draft – test version, not live. Does not replace the current privacy policy.",
+    "banner.impressum": "Design draft – test version, not live. Does not replace the current legal notice.",
+    "banner.login": "Design draft – test version, not live. The form is functional (real backend).",
+    "banner.reset": "Design draft – test version, not live. The form is functional (real backend).",
   },
 };
 
@@ -299,3 +477,41 @@ document.querySelectorAll(".ny-lang-btn").forEach((btn) => {
 });
 
 nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
+
+// ---------- Inloggningsmedvetenhet i navet (alla ny-sidor) ----------
+// Byter "Mitglied werden" mot "Mein Profil"/"E-Mail bestätigen" och visar
+// Statistik-/Abmelden-länkar beroende på /api/me, precis som script.js gör
+// på de riktiga sidorna – men mot de ny-prefixade nav-elementen.
+(function setupNyLoginAwareness() {
+  const ctaEls = [document.getElementById("ny-nav-cta"), document.getElementById("ny-nav-cta-mobile")].filter(Boolean);
+  const adminLinks = document.querySelectorAll(".ny-admin-link");
+  const logoutLinks = document.querySelectorAll(".ny-logout-link");
+  if (ctaEls.length === 0 && adminLinks.length === 0 && logoutLinks.length === 0) return;
+
+  fetch("/api/me", { credentials: "same-origin" })
+    .then((res) => res.json())
+    .then((data) => {
+      if (!data.loggedIn) return;
+
+      logoutLinks.forEach((el) => {
+        el.hidden = false;
+      });
+      if (data.isAdmin) {
+        adminLinks.forEach((el) => {
+          el.hidden = false;
+        });
+      }
+
+      const key = data.verified ? "nav.profile" : "nav.verify";
+      const href = data.verified ? "profil-ny.html" : "login-ny.html";
+      const dict = nyTranslations[nyGetSavedLang() || NY_DEFAULT_LANG] || nyTranslations[NY_DEFAULT_LANG];
+      ctaEls.forEach((el) => {
+        el.setAttribute("data-i18n", key);
+        el.setAttribute("href", href);
+        el.textContent = dict[key];
+      });
+    })
+    .catch(() => {
+      // Backend inte nåbar – lämna standardläget (utloggad) som det är
+    });
+})();

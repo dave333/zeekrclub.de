@@ -63,12 +63,14 @@
           <span class="text-ink/30">/</span>
           <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
         </div>
-        <a href="#mitglied" class="hidden md:inline-block border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
+        <a href="statistik.html" class="ny-admin-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.admin">Statistik</a>
+        <a href="/auth/logout" class="ny-logout-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.logout">Abmelden</a>
+        <a href="#mitglied" id="ny-nav-cta" class="hidden md:inline-block border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
           Mitglied werden
         </a>
       </div>
       <!-- Mobil: nur CTA, Menü bewusst weggelassen (Designentwurf) -->
-      <a href="#mitglied" class="md:hidden border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
+      <a href="#mitglied" id="ny-nav-cta-mobile" class="md:hidden border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
         Beitreten
       </a>
     </div>
@@ -167,6 +169,11 @@
         <p class="font-heading uppercase tracking-wide-xl text-xs">
           ZEEKR <span class="text-accent">CLUB</span>
         </p>
+        <div class="flex items-center gap-5 font-body text-xs text-ink/50">
+          <a href="impressum-ny.html" class="hover:text-ink transition-colors" data-i18n="footer.impressum">Impressum</a>
+          <a href="datenschutz-ny.html" class="hover:text-ink transition-colors" data-i18n="footer.datenschutz">Datenschutz</a>
+          <a href="kontakt-ny.html" class="hover:text-ink transition-colors" data-i18n="footer.kontakt">Kontakt</a>
+        </div>
         <p class="font-body text-xs text-ink/50" data-i18n="footer.copyright">
           &copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.
         </p>
