@@ -126,6 +126,20 @@ h1, h2, h3 {
   color: #0d0d0f;
 }
 
+.btn-danger {
+  background: none;
+  border: 1px solid #a33;
+  color: #e06a6a;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.btn-danger:hover {
+  background-color: #a33;
+  color: #fff;
+}
+
 /* ---------- Infomeny (hamburgerknapp uppe till höger) ---------- */
 .info-menu {
   position: relative;

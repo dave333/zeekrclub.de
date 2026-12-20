@@ -432,4 +432,31 @@ const NY_PROFILE_FB_GROUPS = [
         submitBtn.disabled = false;
       });
   });
+
+  const deleteBtn = document.getElementById("ny-profile-delete-btn");
+  const deleteErrorEl = document.getElementById("ny-profile-delete-error");
+  if (deleteBtn) {
+    deleteBtn.addEventListener("click", () => {
+      if (!window.confirm(nyDict()["profile.deleteConfirm"])) return;
+
+      deleteBtn.disabled = true;
+      deleteErrorEl.hidden = true;
+      fetch("/api/account/delete", { method: "POST", credentials: "same-origin" })
+        .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+        .then(({ ok, data }) => {
+          if (ok && data.ok) {
+            window.location.href = "start-ny.html";
+            return;
+          }
+          deleteErrorEl.textContent = nyDict()["profile.deleteError"];
+          deleteErrorEl.hidden = false;
+          deleteBtn.disabled = false;
+        })
+        .catch(() => {
+          deleteErrorEl.textContent = nyDict()["profile.deleteError"];
+          deleteErrorEl.hidden = false;
+          deleteBtn.disabled = false;
+        });
+    });
+  }
 })();

@@ -221,6 +221,11 @@ const nyTranslations = {
     "profile.save": "Speichern",
     "profile.skip": "Überspringen",
     "profile.error.generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut oder überspringe diesen Schritt.",
+    "profile.deleteHeading": "Konto löschen",
+    "profile.deleteText": "Dein Zeekr-Club-Konto wird dauerhaft gelöscht. Dein Forenkonto auf zeekrforum.de bleibt davon unberührt – melde dich über unser Kontaktformular, wenn du auch das löschen lassen möchtest.",
+    "profile.deleteBtn": "Konto dauerhaft löschen",
+    "profile.deleteConfirm": "Bist du sicher? Dein Konto und alle gespeicherten Daten werden unwiderruflich gelöscht.",
+    "profile.deleteError": "Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
 
     "footer.eyebrow": "Jetzt dabei sein",
     "footer.heading": "Werde Mitglied im Zeekr Club",
@@ -460,6 +465,11 @@ const nyTranslations = {
     "profile.save": "Save",
     "profile.skip": "Skip",
     "profile.error.generic": "Something went wrong. Please try again or skip this step.",
+    "profile.deleteHeading": "Delete account",
+    "profile.deleteText": "Your Zeekr Club account will be permanently deleted. Your forum account on zeekrforum.de is not affected – use our contact form if you'd like that deleted too.",
+    "profile.deleteBtn": "Permanently delete account",
+    "profile.deleteConfirm": "Are you sure? Your account and all stored data will be permanently deleted.",
+    "profile.deleteError": "Couldn't delete your account. Please try again.",
 
     "footer.eyebrow": "Join now",
     "footer.heading": "Become a member of Zeekr Club",
