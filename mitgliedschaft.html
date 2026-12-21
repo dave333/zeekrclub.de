@@ -1,164 +1,259 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mitgliedschaft – Zeekr Club</title>
-  <link rel="stylesheet" href="style.css?v=3">
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitgliedschaft – Zeekr Club</title>
 
-  <header class="site-header">
-    <a href="index.html" class="logo">ZEEKR <span class="accent">CLUB</span></a>
-    <div class="header-actions">
-      <div class="lang-switch">
-        <button type="button" class="lang-btn" data-lang="de">DE</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <a href="index.html" class="btn btn-nav" data-i18n="legal.back">Zurück zur Startseite</a>
-      <div class="info-menu">
-        <button type="button" class="info-menu-toggle" aria-haspopup="true" aria-expanded="false" data-i18n-aria="menu.toggle" aria-label="Menü öffnen">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-        <div class="info-menu-dropdown" hidden>
-          <a href="login.html" data-i18n="login.title">Mitgliederbereich</a>
-          <a href="hjalp.html" data-i18n="nav.help">Zeekr-Hilfe</a>
-          <a href="mitgliedschaft.html" data-i18n="footer.membership">Mitgliedschaft</a>
-          <a href="umfrage.html" data-i18n="survey.menuParticipate">An der Umfrage teilnehmen</a>
-          <a href="umfrage.html#ergebnisse" data-i18n="survey.menuResults">Ergebnisse ansehen</a>
-          <a href="statistik.html" class="admin-only-link" hidden>Statistik</a>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: "#F8F8F6",
+          surface: "#EBEAE6",
+          ink: "#1A1B1E",
+          line: "#D6D5D0",
+          accent: "#C87A4B",
+        },
+        fontFamily: {
+          heading: ["'Space Grotesk'", "sans-serif"],
+          body: ["Inter", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  body { background-color: #F8F8F6; color: #1A1B1E; }
+  .tracking-wide-xl { letter-spacing: 0.14em; }
+  .hairline { border-color: #D6D5D0; }
+  details > summary { cursor: pointer; list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-plus { transform: rotate(45deg); }
+</style>
+</head>
+<body class="font-body antialiased">
+
+  <!-- ---------- Navbar (identisch auf allen Designentwurf-Seiten) ---------- -->
+  <header class="border-b hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="font-heading uppercase tracking-wide-xl text-lg">
+        ZEEKR <span class="text-accent">CLUB</span>
+      </a>
+      <div class="flex items-center gap-8">
+        <nav class="hidden md:flex items-center gap-10 font-body text-sm uppercase tracking-wide text-ink/70">
+          <a href="hjalp.html" class="hover:text-accent transition-colors" data-i18n="nav.guide">Guide</a>
+          <a href="mitgliedschaft.html" class="text-ink" data-i18n="nav.membership">Mitgliedschaft</a>
+          <a href="umfrage.html" class="hover:text-accent transition-colors" data-i18n="nav.survey">Umfrage</a>
+          <a href="https://zeekrforum.de" class="hover:text-accent transition-colors" data-i18n="nav.forum">Forum</a>
+        </nav>
+        <div class="flex items-center gap-1.5 font-body text-xs uppercase tracking-wide">
+          <button type="button" class="ny-lang-btn text-accent" data-lang="de">DE</button>
+          <span class="text-ink/30">/</span>
+          <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
         </div>
+        <a href="statistik.html" class="ny-admin-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.admin">Statistik</a>
+        <a href="/auth/logout" class="ny-logout-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.logout">Abmelden</a>
+        <a href="index.html#mitglied" id="ny-nav-cta" class="hidden md:inline-block border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
+          Mitglied werden
+        </a>
       </div>
+      <a href="index.html#mitglied" id="ny-nav-cta-mobile" class="md:hidden border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
+        Beitreten
+      </a>
     </div>
   </header>
 
-  <!-- Kort intro -->
-  <section class="t-section" style="padding-bottom: 0;">
-    <p class="t-eyebrow" data-i18n="hero.eyebrow">ZEEKR CLUB DEUTSCHLAND</p>
-    <h1 data-i18n="membership.title">Mitgliedschaft</h1>
-    <p class="t-hero-sub" data-i18n="membership.sub">Alles, was du über die Mitgliedschaft wissen musst.</p>
-  </section>
-
-  <!-- Förtroende-rad: tre korta, konkreta badges -->
-  <section class="t-trust">
-    <div class="t-trust-item">
-      <span class="t-trust-icon">🔒</span>
-      <span data-i18n="trust.item1">100&nbsp;% unabhängig – nicht von Zeekr betrieben</span>
+  <!-- ---------- Intro ---------- -->
+  <section class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-24 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div>
+      <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-5" data-i18n="membership.eyebrow">Zeekr Club Deutschland</p>
+      <h1 class="font-heading uppercase tracking-wide text-3xl md:text-5xl leading-tight mb-6" data-i18n="membership.title">
+        Mitgliedschaft
+      </h1>
+      <p class="font-body text-ink/70 text-base md:text-lg max-w-lg" data-i18n="membership.sub">
+        Alles, was du über die Mitgliedschaft wissen musst.
+      </p>
     </div>
-    <div class="t-trust-item">
-      <span class="t-trust-icon">🤝</span>
-      <span data-i18n="trust.item2">Von Besitzern, für Besitzer</span>
-    </div>
-    <div class="t-trust-item">
-      <span class="t-trust-icon">💬</span>
-      <span data-i18n="trust.item3">Aktive Community auf Discord &amp; im Forum</span>
+    <!-- Editorial-Bild: KI-generiert (Higgsfield/nano_banana_3), Ladekabel-Detail in warmem Licht -->
+    <div class="aspect-[4/3] border hairline bg-surface overflow-hidden">
+      <img src="Bilder/design-ny/hero-mitgliedschaft.png" data-i18n-alt="membership.imageAlt" alt="Ladekabel-Detail in warmem Licht" class="w-full h-full object-cover">
     </div>
   </section>
 
-  <!-- Fördelar -->
-  <section class="t-section">
-    <h2 data-i18n="benefits.heading">Das bringt dir die Mitgliedschaft</h2>
-    <div class="t-benefit-grid">
-      <div class="t-benefit-card">
-        <div class="t-benefit-icon">🛡️</div>
-        <h3 data-i18n="benefits.card1.title">Spare bei der Versicherung</h3>
-        <p data-i18n="benefits.card1.text">Wir verhandeln mit Partnern, damit du als Zeekr-Fahrer bessere Konditionen bekommst.</p>
-      </div>
-      <div class="t-benefit-card">
-        <div class="t-benefit-icon">⚡</div>
-        <h3 data-i18n="benefits.card2.title">Günstiger laden</h3>
-        <p data-i18n="benefits.card2.text">Profitiere von Rabatten auf öffentliches und privates Laden – entwickelt für den Alltag.</p>
-      </div>
-      <div class="t-benefit-card">
-        <div class="t-benefit-icon">🛞</div>
-        <h3 data-i18n="benefits.card3.title">Angebote für Reifen &amp; Felgen</h3>
-        <p data-i18n="benefits.card3.text">Saisonreifen, Felgen und Zubehör zu Konditionen, die sich lohnen.</p>
-      </div>
-      <div class="t-benefit-card">
-        <div class="t-benefit-icon">🧽</div>
-        <h3 data-i18n="benefits.card4.title">Service &amp; Fahrzeugpflege</h3>
-        <p data-i18n="benefits.card4.text">Von Aufbereitung bis Wartung: Vorteile bei ausgewählten Partnern.</p>
-      </div>
-      <div class="t-benefit-card">
-        <div class="t-benefit-icon">⭐</div>
-        <h3 data-i18n="benefits.card5.title">Eine starke Community</h3>
-        <p data-i18n="benefits.card5.text">Ehrliche Antworten von echten Besitzern – keine Verkaufsgespräche.</p>
-      </div>
-      <div class="t-benefit-card">
-        <div class="t-benefit-icon">🚧</div>
-        <h3 data-i18n="benefits.card6.title">Start 2027</h3>
-        <p data-i18n="benefits.card6.text">Wir befinden uns im Aufbau: Bis zum offiziellen Launch 2027 verhandeln wir Partnerschaften und bereiten alles vor, damit du von Anfang an profitierst.</p>
-      </div>
+  <!-- ---------- Vertrauens-Zeile ---------- -->
+  <section class="border-t border-b hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-6 flex flex-col sm:flex-row flex-wrap gap-6 sm:gap-10 font-body text-sm text-ink/70">
+      <span data-i18n="trust.item1">🔒&nbsp; 100&nbsp;% unabhängig &ndash; nicht von Zeekr betrieben</span>
+      <span data-i18n="trust.item2">🤝&nbsp; Von Besitzern, für Besitzer</span>
+      <span data-i18n="trust.item3">💬&nbsp; Aktive Community auf Discord &amp; im Forum</span>
     </div>
   </section>
 
-  <!-- Så funkar det -->
-  <section class="t-section t-section-alt">
-    <h2 data-i18n="steps.heading">So wirst du Mitglied</h2>
-    <div class="t-steps">
-      <div class="t-step">
-        <div class="t-step-number">1</div>
-        <h3 data-i18n="steps.item1.title">Werde Mitglied</h3>
-        <p data-i18n="steps.item1.text">Tritt in weniger als einer Minute unserem Discord oder Forum bei.</p>
+  <!-- ---------- Vorteile (2x3-Grid, Haarlinien) ---------- -->
+  <section class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
+    <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-4" data-i18n="benefits.eyebrow">Vorteile</p>
+    <h2 class="font-heading uppercase tracking-wide text-2xl md:text-3xl mb-16 max-w-xl" data-i18n="benefits.heading">
+      Das bringt dir die Mitgliedschaft
+    </h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 border hairline">
+      <div class="p-10 border-b lg:border-r hairline">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">01</p>
+        <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="benefits.card1.title">Spare bei der Versicherung</h3>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="benefits.card1.text">Wir verhandeln mit Partnern, damit du als Zeekr-Fahrer bessere Konditionen bekommst.</p>
       </div>
-      <div class="t-step">
-        <div class="t-step-number">2</div>
-        <h3 data-i18n="steps.item2.title">Stell dich kurz vor</h3>
-        <p data-i18n="steps.item2.text">Erzähl uns, welchen Zeekr du fährst oder dir wünschst.</p>
+      <div class="p-10 border-b lg:border-r hairline">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">02</p>
+        <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="benefits.card2.title">Günstiger laden</h3>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="benefits.card2.text">Profitiere von Rabatten auf öffentliches und privates Laden &ndash; entwickelt für den Alltag.</p>
       </div>
-      <div class="t-step">
-        <div class="t-step-number">3</div>
-        <h3 data-i18n="steps.item3.title">Genieße die Vorteile</h3>
-        <p data-i18n="steps.item3.text">Zugang zu Deals, Wissen und einer Community, die dich wirklich versteht.</p>
+      <div class="p-10 border-b hairline">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">03</p>
+        <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="benefits.card3.title">Angebote für Reifen &amp; Felgen</h3>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="benefits.card3.text">Saisonreifen, Felgen und Zubehör zu Konditionen, die sich lohnen.</p>
+      </div>
+      <div class="p-10 border-b lg:border-b-0 lg:border-r hairline">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">04</p>
+        <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="benefits.card4.title">Service &amp; Fahrzeugpflege</h3>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="benefits.card4.text">Von Aufbereitung bis Wartung: Vorteile bei ausgewählten Partnern.</p>
+      </div>
+      <div class="p-10 border-b sm:border-b-0 lg:border-r hairline">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">05</p>
+        <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="benefits.card5.title">Eine starke Community</h3>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="benefits.card5.text">Ehrliche Antworten von echten Besitzern &ndash; keine Verkaufsgespräche.</p>
+      </div>
+      <div class="p-10">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">06</p>
+        <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="benefits.card6.title">Start 2027</h3>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="benefits.card6.text">Wir verhandeln Partnerschaften und bereiten alles vor, damit du von Anfang an profitierst.</p>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="t-section">
-    <h2 data-i18n="faq.heading">Häufige Fragen</h2>
-    <div class="t-faq">
-      <details class="t-faq-item">
-        <summary data-i18n="faq.q1">Ist Zeekr Club Deutschland offiziell von Zeekr?</summary>
-        <p data-i18n="faq.a1">Nein. Wir sind eine unabhängige, von Fans betriebene Community – das gibt uns die Freiheit, ehrlich zu sein.</p>
+  <!-- ---------- So wirst du Mitglied ---------- -->
+  <section class="border-t hairline bg-surface">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
+      <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-4" data-i18n="steps.eyebrow">Ablauf</p>
+      <h2 class="font-heading uppercase tracking-wide text-2xl md:text-3xl mb-16 max-w-xl" data-i18n="steps.heading">
+        So wirst du Mitglied
+      </h2>
+      <div class="grid md:grid-cols-3 gap-12 md:gap-10">
+        <div>
+          <p class="font-heading text-4xl text-accent mb-5">01</p>
+          <h3 class="font-heading uppercase tracking-wide text-lg mb-3" data-i18n="steps.item1.title">Werde Mitglied</h3>
+          <p class="font-body text-ink/70 leading-relaxed" data-i18n="steps.item1.text">Tritt in weniger als einer Minute unserem Discord oder Forum bei.</p>
+        </div>
+        <div>
+          <p class="font-heading text-4xl text-accent mb-5">02</p>
+          <h3 class="font-heading uppercase tracking-wide text-lg mb-3" data-i18n="steps.item2.title">Stell dich kurz vor</h3>
+          <p class="font-body text-ink/70 leading-relaxed" data-i18n="steps.item2.text">Erzähl uns, welchen Zeekr du fährst oder dir wünschst.</p>
+        </div>
+        <div>
+          <p class="font-heading text-4xl text-accent mb-5">03</p>
+          <h3 class="font-heading uppercase tracking-wide text-lg mb-3" data-i18n="steps.item3.title">Genieße die Vorteile</h3>
+          <p class="font-body text-ink/70 leading-relaxed" data-i18n="steps.item3.text">Zugang zu Deals, Wissen und einer Community, die dich wirklich versteht.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- FAQ ---------- -->
+  <section class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
+    <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-4" data-i18n="faq.eyebrow">FAQ</p>
+    <h2 class="font-heading uppercase tracking-wide text-2xl md:text-3xl mb-16 max-w-xl" data-i18n="faq.heading">
+      Häufige Fragen
+    </h2>
+
+    <div class="max-w-3xl border-t hairline">
+      <details class="group border-b hairline py-6">
+        <summary class="flex items-center justify-between font-heading uppercase tracking-wide text-sm md:text-base">
+          <span data-i18n="faq.q1">Ist Zeekr Club Deutschland offiziell von Zeekr?</span>
+          <span class="faq-plus font-heading text-accent text-xl transition-transform">+</span>
+        </summary>
+        <p class="font-body text-ink/70 leading-relaxed mt-4 max-w-xl" data-i18n="faq.a1">
+          Nein. Wir sind eine unabhängige, von Fans betriebene Community &ndash; das gibt uns die Freiheit, ehrlich zu sein.
+        </p>
       </details>
-      <details class="t-faq-item">
-        <summary data-i18n="faq.q2">Kostet die Mitgliedschaft etwas?</summary>
-        <p data-i18n="faq.a2">Wir arbeiten aktuell an unserem Mitgliedschaftsmodell – Details dazu veröffentlichen wir in Kürze.</p>
+      <details class="group border-b hairline py-6">
+        <summary class="flex items-center justify-between font-heading uppercase tracking-wide text-sm md:text-base">
+          <span data-i18n="faq.q2">Kostet die Mitgliedschaft etwas?</span>
+          <span class="faq-plus font-heading text-accent text-xl transition-transform">+</span>
+        </summary>
+        <p class="font-body text-ink/70 leading-relaxed mt-4 max-w-xl" data-i18n="faq.a2">
+          Wir arbeiten aktuell an unserem Mitgliedschaftsmodell &ndash; Details dazu veröffentlichen wir in Kürze.
+        </p>
       </details>
-      <details class="t-faq-item">
-        <summary data-i18n="faq.q3">Ich besitze noch keinen Zeekr – kann ich trotzdem beitreten?</summary>
-        <p data-i18n="faq.a3">Ja! Alle, die sich für die Marke interessieren, sind herzlich willkommen.</p>
+      <details class="group border-b hairline py-6">
+        <summary class="flex items-center justify-between font-heading uppercase tracking-wide text-sm md:text-base">
+          <span data-i18n="faq.q3">Ich besitze noch keinen Zeekr &ndash; kann ich trotzdem beitreten?</span>
+          <span class="faq-plus font-heading text-accent text-xl transition-transform">+</span>
+        </summary>
+        <p class="font-body text-ink/70 leading-relaxed mt-4 max-w-xl" data-i18n="faq.a3">
+          Ja! Alle, die sich für die Marke interessieren, sind herzlich willkommen.
+        </p>
       </details>
-      <details class="t-faq-item">
-        <summary data-i18n="faq.q4">Wo findet die Community statt?</summary>
-        <p data-i18n="faq.a4">Hauptsächlich auf Discord und in unserem Forum unter zeekrforum.de.</p>
+      <details class="group border-b hairline py-6">
+        <summary class="flex items-center justify-between font-heading uppercase tracking-wide text-sm md:text-base">
+          <span data-i18n="faq.q4">Wo findet die Community statt?</span>
+          <span class="faq-plus font-heading text-accent text-xl transition-transform">+</span>
+        </summary>
+        <p class="font-body text-ink/70 leading-relaxed mt-4 max-w-xl" data-i18n="faq.a4">
+          Hauptsächlich auf Discord und in unserem Forum unter zeekrforum.de.
+        </p>
       </details>
-      <details class="t-faq-item">
-        <summary data-i18n="faq.q5">Was passiert mit meinen Daten, wenn ich beitrete?</summary>
-        <p data-i18n-html="faq.a5">Wir sammeln nur das Nötigste. Details findest du in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <details class="group border-b hairline py-6">
+        <summary class="flex items-center justify-between font-heading uppercase tracking-wide text-sm md:text-base">
+          <span data-i18n="faq.q5">Was passiert mit meinen Daten, wenn ich beitrete?</span>
+          <span class="faq-plus font-heading text-accent text-xl transition-transform">+</span>
+        </summary>
+        <p class="font-body text-ink/70 leading-relaxed mt-4 max-w-xl" data-i18n-html="faq.a5html">
+          Wir sammeln nur das Nötigste. Details findest du in unserer <a href="datenschutz.html" class="underline hover:text-accent">Datenschutzerklärung</a>.
+        </p>
       </details>
     </div>
   </section>
 
-  <!-- Avslutande CTA: länkar tillbaka till stegformuläret i hero på startsidan -->
-  <section class="t-section t-final">
-    <h2 data-i18n="final.heading">Bereit, dazuzugehören?</h2>
-    <p data-i18n="final.sub">Werde in unter einer Minute Teil der Community – unverbindlich.</p>
-    <a href="index.html#anmelden" class="btn btn-primary t-btn-lg" data-i18n="final.form.submit">Jetzt Mitglied werden</a>
-  </section>
+  <!-- ---------- Newsletter / Mitgliedschaft (Footer, identisch auf allen Designentwurf-Seiten) ---------- -->
+  <footer id="mitglied" class="border-t hairline bg-surface">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-24">
+      <div class="max-w-xl mb-14">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-4" data-i18n="footer.eyebrow">Jetzt dabei sein</p>
+        <h2 class="font-heading uppercase tracking-wide text-2xl md:text-3xl mb-5" data-i18n="footer.heading">
+          Werde Mitglied im Zeekr Club
+        </h2>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="footer.sub">
+          Kein Spam, keine Kreditkarte nötig &ndash; in unter einer Minute dabei.
+        </p>
+      </div>
 
-  <footer class="site-footer">
-    <p data-i18n="footer.text">&copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.</p>
-    <div class="footer-legal">
-      <a href="impressum.html" data-i18n="footer.impressum">Impressum</a>
-      <a href="datenschutz.html" data-i18n="footer.datenschutz">Datenschutz</a>
-      <a href="kontakt.html" data-i18n="footer.kontakt">Kontakt</a>
+      <a href="index.html#mitglied" class="inline-block bg-ink text-bg font-body text-sm uppercase tracking-wide px-7 py-3.5 hover:bg-accent transition-colors mb-20" data-i18n="footer.submit">
+          Beitreten
+        </a>
+
+      <div class="border-t hairline pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="font-heading uppercase tracking-wide-xl text-xs">
+          ZEEKR <span class="text-accent">CLUB</span>
+        </p>
+        <div class="flex items-center gap-5 font-body text-xs text-ink/50">
+          <a href="impressum.html" class="hover:text-ink transition-colors" data-i18n="footer.impressum">Impressum</a>
+          <a href="datenschutz.html" class="hover:text-ink transition-colors" data-i18n="footer.datenschutz">Datenschutz</a>
+          <a href="kontakt.html" class="hover:text-ink transition-colors" data-i18n="footer.kontakt">Kontakt</a>
+        </div>
+        <p class="font-body text-xs text-ink/50" data-i18n="footer.copyright">
+          &copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.
+        </p>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script-ny.js"></script>
 </body>
 </html>

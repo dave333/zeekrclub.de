@@ -1,152 +1,224 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zeekr Club Deutschland – Werde Mitglied</title>
-  <link rel="stylesheet" href="style.css?v=3">
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeekr Club Deutschland – Werde Mitglied</title>
 
-  <!-- Header: logotyp, språkväxlare, huvud-CTA och infomeny -->
-  <header class="site-header">
-    <a href="index.html" class="logo">ZEEKR <span class="accent">CLUB</span></a>
-    <div class="header-actions">
-      <div class="lang-switch">
-        <button type="button" class="lang-btn" data-lang="de">DE</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <div class="info-menu">
-        <button type="button" class="info-menu-toggle" aria-haspopup="true" aria-expanded="false" data-i18n-aria="menu.toggle" aria-label="Menü öffnen">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-        <div class="info-menu-dropdown" hidden>
-          <a href="login.html" data-i18n="login.title">Mitgliederbereich</a>
-          <a href="hjalp.html" data-i18n="nav.help">Zeekr-Hilfe</a>
-          <a href="mitgliedschaft.html" data-i18n="footer.membership">Mitgliedschaft</a>
-          <a href="umfrage.html" data-i18n="survey.menuParticipate">An der Umfrage teilnehmen</a>
-          <a href="umfrage.html#ergebnisse" data-i18n="survey.menuResults">Ergebnisse ansehen</a>
-          <a href="statistik.html" class="admin-only-link" hidden>Statistik</a>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: "#F8F8F6",
+          surface: "#EBEAE6",
+          ink: "#1A1B1E",
+          line: "#D6D5D0",
+          accent: "#C87A4B",
+        },
+        fontFamily: {
+          heading: ["'Space Grotesk'", "sans-serif"],
+          body: ["Inter", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  body { background-color: #F8F8F6; color: #1A1B1E; }
+  .tracking-wide-xl { letter-spacing: 0.14em; }
+  .hairline { border-color: #D6D5D0; }
+</style>
+</head>
+<body class="font-body antialiased">
+
+  <!-- ---------- Navbar ---------- -->
+  <header class="border-b hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="#" class="font-heading uppercase tracking-wide-xl text-lg">
+        ZEEKR <span class="text-accent">CLUB</span>
+      </a>
+      <div class="flex items-center gap-8">
+        <nav class="hidden md:flex items-center gap-10 font-body text-sm uppercase tracking-wide text-ink/70">
+          <a href="hjalp.html" class="hover:text-accent transition-colors" data-i18n="nav.guide">Guide</a>
+          <a href="mitgliedschaft.html" class="hover:text-accent transition-colors" data-i18n="nav.membership">Mitgliedschaft</a>
+          <a href="umfrage.html" class="hover:text-accent transition-colors" data-i18n="nav.survey">Umfrage</a>
+          <a href="https://zeekrforum.de" class="hover:text-accent transition-colors" data-i18n="nav.forum">Forum</a>
+        </nav>
+        <div class="flex items-center gap-1.5 font-body text-xs uppercase tracking-wide">
+          <button type="button" class="ny-lang-btn text-accent" data-lang="de">DE</button>
+          <span class="text-ink/30">/</span>
+          <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
         </div>
+        <a href="statistik.html" class="ny-admin-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.admin">Statistik</a>
+        <a href="/auth/logout" class="ny-logout-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.logout">Abmelden</a>
+        <a href="#mitglied" id="ny-nav-cta" class="hidden md:inline-block border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
+          Mitglied werden
+        </a>
       </div>
+      <!-- Mobil: nur CTA, Menü bewusst weggelassen (Designentwurf) -->
+      <a href="#mitglied" id="ny-nav-cta-mobile" class="md:hidden border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
+        Beitreten
+      </a>
     </div>
   </header>
 
-  <!-- Hero: löfte + underrubrik, som förvandlas till ett stegvist anmälningsformulär i samma ruta -->
-  <section id="anmelden" class="t-hero">
-    <div class="t-hero-inner">
+  <!-- ---------- Hero ---------- -->
+  <section class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div>
+      <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-6">
+        <span data-i18n="hero.eyebrow">ZEEKR CLUB DEUTSCHLAND</span> &middot; <span data-i18n="home.badge">Start Q1 2027</span>
+      </p>
+      <h1 class="font-heading uppercase tracking-wide text-3xl md:text-5xl leading-tight mb-6" data-i18n="hero.heading">
+        Zeekr-Besitz &ndash; einfacher und mit mehr Freude.
+      </h1>
+      <p class="font-body text-ink/70 text-base md:text-lg leading-relaxed max-w-md mb-10" data-i18n-html="hero.subhtml">
+        Die Wahl des Autos ist eine der größeren Entscheidungen im Leben.<br><br>
+        Vertrauen, Liebe zum Detail und echte Verantwortung sind die Grundlage für eine gute Eigentümererfahrung.<br><br>
+        Durch eine Gemeinschaft verifizierter Besitzer teilen wir Erfahrungen, Wissen und Perspektiven. Gemeinsam
+        schaffen wir bessere Voraussetzungen, um fundierte Entscheidungen zu treffen und uns während des gesamten
+        Besitzes sicher zu fühlen.<br><br>
+        Für uns, die besitzen.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#mitglied" class="bg-accent text-bg font-body text-sm uppercase tracking-wide px-7 py-3.5 hover:opacity-90 transition-opacity" data-i18n="hero.cta">
+          Jetzt Mitglied werden
+        </a>
+        <a href="#vorteile" class="font-body text-sm text-ink/70 hover:text-ink transition-colors" data-i18n="hero.learnMore">
+          Mehr erfahren &rarr;
+        </a>
+      </div>
+    </div>
 
-      <!-- Startvy -->
-      <div class="hero-intro" id="hero-intro">
-        <div class="eyebrow-row">
-          <p class="t-eyebrow" data-i18n="hero.eyebrow">ZEEKR CLUB DEUTSCHLAND</p>
-          <span class="de-flag-badge" data-i18n="hero.launchFlag">Start Q1 2027</span>
+    <!-- Editorial-Bild: KI-generierter Entwurf (Higgsfield/nano_banana_3), zeigt die angedachte Bildsprache -->
+    <div class="aspect-[4/5] md:aspect-[3/4] border hairline bg-surface overflow-hidden">
+      <img src="Bilder/design-ny/hero-start.png" data-i18n-alt="hero.imageAlt" alt="Zeekr-SUV vor minimalistischer Architektur" class="w-full h-full object-cover">
+    </div>
+  </section>
+
+  <!-- ---------- Vorteile (3-Spalten-Grid, getrennt durch Haarlinien) ---------- -->
+  <section id="vorteile" class="border-t hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
+      <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-4" data-i18n="benefits.eyebrow">Mitgliedschaft</p>
+      <h2 class="font-heading uppercase tracking-wide text-2xl md:text-3xl mb-16 max-w-xl" data-i18n="home.vorteile.heading">
+        Zeekr Club &ndash; Eine stärkere Stimme
+      </h2>
+
+      <div class="grid md:grid-cols-3 border hairline">
+        <div class="p-10 md:p-12 border-b md:border-b-0 md:border-r hairline">
+          <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">01</p>
+          <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="home.card1.title">Eine starke Community</h3>
+          <p class="font-body text-ink/70 leading-relaxed" data-i18n="home.card1.text">
+            Ehrliche Antworten von echten Besitzern auf Discord und im Forum &ndash; keine Verkaufsgespräche.
+          </p>
         </div>
-        <div class="hero-audience">
-          <span class="hero-audience-badge">🚗 <span data-i18n="hero.audience.owners">Für Besitzer</span></span>
-          <span class="hero-audience-badge">👀 <span data-i18n="hero.audience.interested">Für Interessierte</span></span>
+        <div class="p-10 md:p-12 border-b md:border-b-0 md:border-r hairline">
+          <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">02</p>
+          <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="home.card2.title">Einfluss</h3>
+          <p class="font-body text-ink/70 leading-relaxed" data-i18n="home.card2.text">
+            Garantien, Leasing, Software, Hardware und Zeit für dein Feedback.
+          </p>
         </div>
-        <h1 data-i18n="hero.heading">Zeekr-Besitz – einfacher und mit mehr Freude.</h1>
-        <p class="t-hero-sub" data-i18n="hero.sub">
-          Schließe dich der unabhängigen Community für Zeekr-Besitzer in Deutschland an – für
-          bessere Deals, ehrliche Erfahrungen und Menschen, die dein Auto genauso gut finden wie du.
+        <div class="p-10 md:p-12">
+          <p class="font-heading uppercase tracking-wide-xl text-xs text-ink/40 mb-6">03</p>
+          <h3 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="home.card3.title">Angebote</h3>
+          <p class="font-body text-ink/70 leading-relaxed" data-i18n="home.card3.text">
+            Versicherung, Laden, Service sowie Reifen &amp; Felgen.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Newsletter / Mitgliedschaft (Footer) ---------- -->
+  <footer id="mitglied" class="border-t hairline bg-surface">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-24">
+      <div class="max-w-xl mb-14">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-4" data-i18n="footer.eyebrow">Jetzt dabei sein</p>
+        <h2 class="font-heading uppercase tracking-wide text-2xl md:text-3xl mb-5" data-i18n="footer.heading">
+          Werde Mitglied im Zeekr Club
+        </h2>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="footer.sub">
+          Kein Spam, keine Kreditkarte nötig &ndash; in unter einer Minute dabei.
         </p>
       </div>
 
-      <!-- Stegformulär: steg 1 syns direkt, inget extra klick behövs -->
-      <form class="t-form hero-wizard" id="hero-wizard">
-        <p class="hero-wizard-progress" id="hero-wizard-progress">Schritt 1 von 4</p>
+      <!-- Stegformulär: portat från der echten index.html (#hero-wizard), POSTar till /register-api/ -->
+      <form class="max-w-xl mb-20" id="ny-hero-wizard">
+        <p class="font-body text-xs uppercase tracking-wide text-ink/40 mb-5" id="ny-hero-wizard-progress">Schritt 1 von 4</p>
 
-        <div class="hero-wizard-step" data-step="1">
-          <label for="wiz-name" data-i18n="final.form.name">Name</label>
-          <input type="text" id="wiz-name" name="name" placeholder="Max Mustermann" data-i18n-placeholder="final.form.namePlaceholder">
+        <div class="ny-hero-wizard-step mb-5" data-step="1">
+          <label for="ny-wiz-name" class="block font-body text-sm text-ink/70 mb-2" data-i18n="final.form.name">Name</label>
+          <input type="text" id="ny-wiz-name" name="name" placeholder="Max Mustermann" data-i18n-placeholder="final.form.namePlaceholder"
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm placeholder:text-ink/40 focus:outline-none focus:border-accent">
         </div>
-        <div class="hero-wizard-step" data-step="2" hidden>
-          <label for="wiz-email" data-i18n="final.form.email">E-Mail</label>
-          <input type="email" id="wiz-email" name="email" placeholder="max@beispiel.de" data-i18n-placeholder="final.form.emailPlaceholder" required>
+        <div class="ny-hero-wizard-step mb-5" data-step="2" hidden>
+          <label for="ny-wiz-email" class="block font-body text-sm text-ink/70 mb-2" data-i18n="final.form.email">E-Mail</label>
+          <input type="email" id="ny-wiz-email" name="email" placeholder="max@beispiel.de" data-i18n-placeholder="final.form.emailPlaceholder" required
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm placeholder:text-ink/40 focus:outline-none focus:border-accent">
         </div>
-        <div class="hero-wizard-step" data-step="3" hidden>
-          <label for="wiz-zip" data-i18n="final.form.zip">Postleitzahl</label>
-          <input type="text" id="wiz-zip" name="zip" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="12345" data-i18n-placeholder="final.form.zipPlaceholder" required>
+        <div class="ny-hero-wizard-step mb-5" data-step="3" hidden>
+          <label for="ny-wiz-zip" class="block font-body text-sm text-ink/70 mb-2" data-i18n="final.form.zip">Postleitzahl</label>
+          <input type="text" id="ny-wiz-zip" name="zip" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="12345" data-i18n-placeholder="final.form.zipPlaceholder" required
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm placeholder:text-ink/40 focus:outline-none focus:border-accent">
         </div>
-        <div class="hero-wizard-step" data-step="4" hidden>
-          <label for="wiz-model" data-i18n="final.form.model">Welches Zeekr-Modell fährst oder interessiert dich? (optional)</label>
-          <input type="text" id="wiz-model" name="model" placeholder="z. B. Zeekr 7X" data-i18n-placeholder="final.form.modelPlaceholder">
-        </div>
-
-        <div class="hero-wizard-nav">
-          <button type="button" class="hero-wizard-arrow" id="hero-wizard-back" data-i18n-aria="wizard.back" aria-label="Zurück" hidden>‹</button>
-          <button type="button" class="btn btn-primary hero-wizard-forward" id="hero-wizard-next" data-i18n="wizard.next">Weiter</button>
-          <button type="submit" class="btn btn-primary" id="hero-wizard-submit" data-i18n="final.form.submit" hidden>Jetzt Mitglied werden</button>
+        <div class="ny-hero-wizard-step mb-5" data-step="4" hidden>
+          <label for="ny-wiz-model" class="block font-body text-sm text-ink/70 mb-2" data-i18n="final.form.model">Welches Zeekr-Modell fährst oder interessiert dich? (optional)</label>
+          <input type="text" id="ny-wiz-model" name="model" placeholder="z. B. Zeekr 7X" data-i18n-placeholder="final.form.modelPlaceholder"
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm placeholder:text-ink/40 focus:outline-none focus:border-accent">
         </div>
 
-        <p class="hero-wizard-error" id="hero-wizard-error" data-i18n="wizard.error" hidden>Etwas ist schiefgelaufen. Bitte versuche es erneut.</p>
+        <div class="flex items-center gap-4 mb-4">
+          <button type="button" id="ny-hero-wizard-back" data-i18n-aria="wizard.back" aria-label="Zurück" hidden
+            class="border hairline px-4 py-3.5 font-body text-sm hover:border-accent hover:text-accent transition-colors">‹</button>
+          <button type="button" id="ny-hero-wizard-next" data-i18n="wizard.next"
+            class="flex-1 sm:flex-none bg-ink text-bg font-body text-sm uppercase tracking-wide px-7 py-3.5 hover:bg-accent transition-colors">Weiter</button>
+          <button type="submit" id="ny-hero-wizard-submit" data-i18n="final.form.submit" hidden
+            class="flex-1 sm:flex-none bg-ink text-bg font-body text-sm uppercase tracking-wide px-7 py-3.5 hover:bg-accent transition-colors">Jetzt Mitglied werden</button>
+        </div>
 
-        <div class="hero-wizard-dots" id="hero-wizard-dots">
-          <button type="button" class="hero-wizard-dot" data-step="1" data-i18n-aria="wizard.goToStep1" aria-label="Schritt 1"></button>
-          <button type="button" class="hero-wizard-dot" data-step="2" data-i18n-aria="wizard.goToStep2" aria-label="Schritt 2"></button>
-          <button type="button" class="hero-wizard-dot" data-step="3" data-i18n-aria="wizard.goToStep3" aria-label="Schritt 3"></button>
-          <button type="button" class="hero-wizard-dot" data-step="4" data-i18n-aria="wizard.goToStep4" aria-label="Schritt 4"></button>
+        <p class="font-body text-sm text-red-700" id="ny-hero-wizard-error" data-i18n="wizard.error" hidden>Etwas ist schiefgelaufen. Bitte versuche es erneut.</p>
+
+        <div class="flex items-center gap-2" id="ny-hero-wizard-dots">
+          <button type="button" class="ny-hero-wizard-dot w-2 h-2 rounded-full bg-ink/20" data-step="1" data-i18n-aria="wizard.goToStep1" aria-label="Schritt 1"></button>
+          <button type="button" class="ny-hero-wizard-dot w-2 h-2 rounded-full bg-ink/20" data-step="2" data-i18n-aria="wizard.goToStep2" aria-label="Schritt 2"></button>
+          <button type="button" class="ny-hero-wizard-dot w-2 h-2 rounded-full bg-ink/20" data-step="3" data-i18n-aria="wizard.goToStep3" aria-label="Schritt 3"></button>
+          <button type="button" class="ny-hero-wizard-dot w-2 h-2 rounded-full bg-ink/20" data-step="4" data-i18n-aria="wizard.goToStep4" aria-label="Schritt 4"></button>
         </div>
       </form>
 
-      <p class="t-microcopy" data-i18n="hero.microcopy">Keine Kreditkarte nötig. In unter einer Minute dabei.</p>
-      <a href="mitgliedschaft.html" class="hero-learn-more" data-i18n="hero.learnMore">Mehr über die Mitgliedschaft erfahren →</a>
-
       <!-- Bekräftelse (dold från start) -->
-      <div class="hero-success" id="hero-success" hidden>
-        <p data-i18n="wizard.success">Danke! Wir leiten dich gerade zu unserem Discord weiter.</p>
+      <div class="max-w-xl mb-20" id="ny-hero-wizard-success" hidden>
+        <p class="font-body text-ink/70" data-i18n="wizard.success">Danke! Wir haben deine Anmeldung erhalten und melden uns bald per E-Mail.</p>
       </div>
 
-    </div>
-  </section>
+      <style>
+        .ny-hero-wizard-dot.is-current { background-color: #C87A4B; }
+        .ny-hero-wizard-dot.is-completed { background-color: #1A1B1E; }
+      </style>
 
-  <!-- Ägarguiden: marknadsför Zeekr-hjälpen med sökfält, modellkort, "visste du att" och en låst smakprovsruta -->
-  <section class="t-section owner-guide" id="owner-guide">
-    <p class="t-eyebrow" data-i18n="guide.eyebrow">BESITZER-GUIDE</p>
-    <h2 data-i18n="guide.heading">160 Antworten rund um deinen Zeekr</h2>
-    <p class="t-hero-sub" data-i18n="guide.sub">
-      Service, Laden, Garantie, die App und mehr – sortiert nach Modell. Durchsuchbar, zweisprachig und wächst ständig weiter.
-    </p>
-
-    <form class="owner-guide-search" id="owner-guide-search-form">
-      <input type="search" id="owner-guide-search" data-i18n-placeholder="guide.searchPlaceholder" placeholder="z. B. Reifendruck, V2L, Garantie …">
-      <button type="submit" class="btn btn-primary" data-i18n="guide.searchBtn">Suchen</button>
-    </form>
-
-    <div class="owner-guide-grid" id="owner-guide-grid"></div>
-
-    <div class="owner-guide-fact">
-      <p class="owner-guide-fact-label" data-i18n="guide.factLabel">💡 Wusstest du schon?</p>
-      <p class="owner-guide-fact-text" id="owner-guide-fact-text"></p>
-    </div>
-
-    <div class="owner-guide-locked help-locked">
-      <p class="owner-guide-locked-label" data-i18n="guide.lockedLabel">🔒 Nur für Mitglieder</p>
-      <p class="help-question" data-i18n="guide.lockedQuestion">Kann ich externe Geräte über den 9X mit Strom versorgen (V2L)?</p>
-      <p class="help-answer" data-i18n="guide.lockedAnswer">
-        Ja, der 9X unterstützt Vehicle-to-Load. Über den optionalen Adapter an der Ladebuchse oder eine 230-V-Steckdose
-        im Innenraum kannst du externe Geräte, Campingausrüstung oder Werkzeug direkt aus der Fahrzeugbatterie versorgen,
-        solange die Mindest-Akkureserve nicht unterschritten wird.
-      </p>
-      <div class="help-locked-overlay">
-        <span data-i18n="guide.lockedOverlay">Antwort nur für Mitglieder sichtbar.</span>
-        <a href="#anmelden" data-i18n="guide.lockedCta">Jetzt Mitglied werden →</a>
+      <div class="border-t hairline pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="font-heading uppercase tracking-wide-xl text-xs">
+          ZEEKR <span class="text-accent">CLUB</span>
+        </p>
+        <div class="flex items-center gap-5 font-body text-xs text-ink/50">
+          <a href="impressum.html" class="hover:text-ink transition-colors" data-i18n="footer.impressum">Impressum</a>
+          <a href="datenschutz.html" class="hover:text-ink transition-colors" data-i18n="footer.datenschutz">Datenschutz</a>
+          <a href="kontakt.html" class="hover:text-ink transition-colors" data-i18n="footer.kontakt">Kontakt</a>
+        </div>
+        <p class="font-body text-xs text-ink/50" data-i18n="footer.copyright">
+          &copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.
+        </p>
       </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <p data-i18n="footer.text">&copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.</p>
-    <div class="footer-legal">
-      <a href="impressum.html" data-i18n="footer.impressum">Impressum</a>
-      <a href="datenschutz.html" data-i18n="footer.datenschutz">Datenschutz</a>
-      <a href="kontakt.html" data-i18n="footer.kontakt">Kontakt</a>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script-ny.js"></script>
 </body>
 </html>

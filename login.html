@@ -1,128 +1,205 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anmelden – Zeekr Club</title>
-  <link rel="stylesheet" href="style.css?v=3">
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anmelden – Zeekr Club</title>
 
-  <header class="site-header">
-    <a href="index.html" class="logo">ZEEKR <span class="accent">CLUB</span></a>
-    <div class="header-actions">
-      <div class="lang-switch">
-        <button type="button" class="lang-btn" data-lang="de">DE</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <a href="index.html" class="btn btn-nav" data-i18n="legal.back">Zurück zur Startseite</a>
-      <div class="info-menu">
-        <button type="button" class="info-menu-toggle" aria-haspopup="true" aria-expanded="false" data-i18n-aria="menu.toggle" aria-label="Menü öffnen">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-        <div class="info-menu-dropdown" hidden>
-          <a href="login.html" data-i18n="login.title">Mitgliederbereich</a>
-          <a href="hjalp.html" data-i18n="nav.help">Zeekr-Hilfe</a>
-          <a href="mitgliedschaft.html" data-i18n="footer.membership">Mitgliedschaft</a>
-          <a href="umfrage.html" data-i18n="survey.menuParticipate">An der Umfrage teilnehmen</a>
-          <a href="umfrage.html#ergebnisse" data-i18n="survey.menuResults">Ergebnisse ansehen</a>
-          <a href="statistik.html" class="admin-only-link" hidden>Statistik</a>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: "#F8F8F6",
+          surface: "#EBEAE6",
+          ink: "#1A1B1E",
+          line: "#D6D5D0",
+          accent: "#C87A4B",
+        },
+        fontFamily: {
+          heading: ["'Space Grotesk'", "sans-serif"],
+          body: ["Inter", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  body { background-color: #F8F8F6; color: #1A1B1E; }
+  .tracking-wide-xl { letter-spacing: 0.14em; }
+  .hairline { border-color: #D6D5D0; }
+</style>
+</head>
+<body class="font-body antialiased">
+
+  <!-- ---------- Navbar ---------- -->
+  <header class="border-b hairline">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="font-heading uppercase tracking-wide-xl text-lg">
+        ZEEKR <span class="text-accent">CLUB</span>
+      </a>
+      <div class="flex items-center gap-8">
+        <nav class="hidden md:flex items-center gap-10 font-body text-sm uppercase tracking-wide text-ink/70">
+          <a href="hjalp.html" class="hover:text-accent transition-colors" data-i18n="nav.guide">Guide</a>
+          <a href="mitgliedschaft.html" class="hover:text-accent transition-colors" data-i18n="nav.membership">Mitgliedschaft</a>
+          <a href="umfrage.html" class="hover:text-accent transition-colors" data-i18n="nav.survey">Umfrage</a>
+          <a href="https://zeekrforum.de" class="hover:text-accent transition-colors" data-i18n="nav.forum">Forum</a>
+        </nav>
+        <div class="flex items-center gap-1.5 font-body text-xs uppercase tracking-wide">
+          <button type="button" class="ny-lang-btn text-accent" data-lang="de">DE</button>
+          <span class="text-ink/30">/</span>
+          <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
         </div>
+        <a href="statistik.html" class="ny-admin-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.admin">Statistik</a>
+        <a href="/auth/logout" class="ny-logout-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.logout">Abmelden</a>
+        <a href="index.html#mitglied" id="ny-nav-cta" class="hidden md:inline-block border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
+          Mitglied werden
+        </a>
       </div>
+      <a href="index.html#mitglied" id="ny-nav-cta-mobile" class="md:hidden border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
+        Beitreten
+      </a>
     </div>
   </header>
 
-  <section class="section login-placeholder">
-    <h1 data-i18n="login.title">Mitgliederbereich</h1>
+  <!-- ---------- Login / Registrierung ---------- -->
+  <section class="max-w-xl mx-auto px-6 md:px-10 py-20 md:py-28">
+    <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-5" data-i18n="login.eyebrow">Mitgliederbereich</p>
+    <h1 class="font-heading uppercase tracking-wide text-3xl md:text-4xl leading-tight mb-10" data-i18n="login.title">
+      Mitgliederbereich
+    </h1>
 
-    <p class="login-note" id="login-status-note" hidden></p>
+    <p class="font-body text-ink/50 text-sm mb-8" id="ny-login-status-note" hidden></p>
 
-    <!-- Eingeloggt: wird von script.js gefüllt, wenn eine Sitzung erkannt wird -->
-    <div id="login-logged-in" class="login-logged-in" hidden>
-      <p>
+    <!-- Eingeloggt -->
+    <div id="ny-login-logged-in" class="border hairline p-8 md:p-10" hidden>
+      <p class="font-body text-ink/70 mb-2">
         <span data-i18n="login.welcomePrefix">Angemeldet als</span>
-        <strong id="login-username"></strong>.
+        <strong id="ny-login-username" class="text-ink"></strong>.
       </p>
-      <p class="login-note" data-i18n="login.text">
+      <p class="font-body text-ink/50 text-sm mb-6" data-i18n="login.text">
         Hier entsteht bald ein Mitgliederbereich mit exklusiven Dokumenten und Guides.
       </p>
-      <p class="login-error" id="login-unverified-note" hidden>
+      <p class="font-body text-sm text-accent mb-4" id="ny-login-unverified-note" hidden>
         <span data-i18n="login.unverifiedNote">Du hast deine E-Mail-Adresse noch nicht bestätigt.</span>
-        <button type="button" class="login-switch-link" id="login-resend-btn" data-i18n="login.resendVerification">Bestätigungsmejl erneut senden</button>
+        <button type="button" class="underline" id="ny-login-resend-btn" data-i18n="login.resendVerification">Bestätigungsmejl erneut senden</button>
       </p>
-      <a href="/auth/logout" class="btn btn-nav" data-i18n="login.logout">Abmelden</a>
+      <a href="/auth/logout" class="inline-block border hairline px-5 py-2.5 font-body text-sm uppercase tracking-wide hover:border-accent hover:text-accent transition-colors" data-i18n="login.logout">Abmelden</a>
     </div>
 
-    <!-- Ausgeloggt: Login- oder Registrierungsformular -->
-    <div id="login-logged-out">
-      <p class="login-note" data-i18n="login.text">
+    <!-- Ausgeloggt -->
+    <div id="ny-login-logged-out">
+      <p class="font-body text-ink/50 text-sm mb-8" data-i18n="login.text">
         Hier entsteht bald ein Mitgliederbereich mit exklusiven Dokumenten und Guides.
       </p>
 
-      <form class="t-form" id="login-form">
-        <div id="login-name-field" hidden>
-          <label for="auth-name" data-i18n="login.nameLabel">Name</label>
-          <input type="text" id="auth-name" name="name" placeholder="Max Mustermann" data-i18n-placeholder="login.namePlaceholder">
+      <form class="flex flex-col gap-5" id="ny-login-form">
+        <div id="ny-login-name-field" hidden>
+          <label for="ny-auth-name" class="block font-body text-sm text-ink/70 mb-2" data-i18n="login.nameLabel">Name</label>
+          <input type="text" id="ny-auth-name" name="name" data-i18n-placeholder="login.namePlaceholder" placeholder="Max Mustermann"
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm focus:outline-none focus:border-accent">
         </div>
 
-        <label for="auth-email" data-i18n="login.emailLabel">E-Mail</label>
-        <input type="email" id="auth-email" name="email" placeholder="max@beispiel.de" data-i18n-placeholder="login.emailPlaceholder" required>
+        <div>
+          <label for="ny-auth-email" class="block font-body text-sm text-ink/70 mb-2" data-i18n="login.emailLabel">E-Mail</label>
+          <input type="email" id="ny-auth-email" name="email" required data-i18n-placeholder="login.emailPlaceholder" placeholder="max@beispiel.de"
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm focus:outline-none focus:border-accent">
+        </div>
 
-        <label for="auth-password" data-i18n="login.passwordLabel">Passwort</label>
-        <input type="password" id="auth-password" name="password" minlength="8" placeholder="Mind. 8 Zeichen" data-i18n-placeholder="login.passwordPlaceholder" required>
+        <div>
+          <label for="ny-auth-password" class="block font-body text-sm text-ink/70 mb-2" data-i18n="login.passwordLabel">Passwort</label>
+          <input type="password" id="ny-auth-password" name="password" minlength="8" required data-i18n-placeholder="login.passwordPlaceholder" placeholder="Mind. 8 Zeichen"
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm focus:outline-none focus:border-accent">
+        </div>
 
-        <p class="login-error" id="login-error" hidden></p>
+        <p class="font-body text-sm text-accent" id="ny-login-error" hidden></p>
 
-        <button type="submit" class="btn btn-primary" id="login-submit" data-i18n="login.loginSubmit">Anmelden</button>
+        <button type="submit" class="bg-accent text-bg font-body text-sm uppercase tracking-wide px-7 py-3.5 hover:opacity-90 transition-opacity" id="ny-login-submit" data-i18n="login.loginSubmit">
+          Anmelden
+        </button>
       </form>
 
-      <p class="login-switch" id="login-forgot-row">
-        <button type="button" id="login-forgot-btn" class="login-switch-link" data-i18n="login.forgotPasswordLink">Passwort vergessen?</button>
+      <p class="font-body text-sm text-ink/50 mt-6" id="ny-login-forgot-row">
+        <button type="button" id="ny-login-forgot-btn" class="underline hover:text-ink" data-i18n="login.forgotPasswordLink">Passwort vergessen?</button>
       </p>
 
-      <p class="login-switch">
-        <span id="login-switch-text" data-i18n="login.switchToRegisterPrompt">Noch kein Konto?</span>
-        <button type="button" id="login-switch-btn" class="login-switch-link" data-i18n="login.switchToRegisterLink">Jetzt registrieren</button>
+      <p class="font-body text-sm text-ink/50 mt-3">
+        <span id="ny-login-switch-text" data-i18n="login.switchToRegisterPrompt">Noch kein Konto?</span>
+        <button type="button" id="ny-login-switch-btn" class="underline hover:text-ink" data-i18n="login.switchToRegisterLink">Jetzt registrieren</button>
       </p>
     </div>
 
-    <!-- Passwort vergessen: E-Mail-Formular -->
-    <div id="login-forgot" hidden>
-      <h2 class="profile-form-heading" data-i18n="login.forgotTitle">Passwort zurücksetzen</h2>
-      <p class="login-note" data-i18n="login.forgotText">
+    <!-- Passwort vergessen -->
+    <div id="ny-login-forgot" hidden>
+      <h2 class="font-heading uppercase tracking-wide text-lg mb-4" data-i18n="login.forgotTitle">Passwort zurücksetzen</h2>
+      <p class="font-body text-ink/50 text-sm mb-6" data-i18n="login.forgotText">
         Gib deine E-Mail-Adresse ein. Falls ein Konto existiert, schicken wir dir einen Link zum Zurücksetzen.
       </p>
 
-      <form class="t-form" id="forgot-form">
-        <label for="forgot-email" data-i18n="login.emailLabel">E-Mail</label>
-        <input type="email" id="forgot-email" name="email" placeholder="max@beispiel.de" data-i18n-placeholder="login.emailPlaceholder" required>
+      <form class="flex flex-col gap-5" id="ny-forgot-form">
+        <div>
+          <label for="ny-forgot-email" class="block font-body text-sm text-ink/70 mb-2" data-i18n="login.emailLabel">E-Mail</label>
+          <input type="email" id="ny-forgot-email" name="email" required data-i18n-placeholder="login.emailPlaceholder" placeholder="max@beispiel.de"
+            class="w-full bg-bg border hairline px-5 py-3.5 font-body text-sm focus:outline-none focus:border-accent">
+        </div>
 
-        <p class="login-error" id="forgot-error" hidden></p>
+        <p class="font-body text-sm text-accent" id="ny-forgot-error" hidden></p>
 
-        <button type="submit" class="btn btn-primary" id="forgot-submit" data-i18n="login.forgotSubmit">Link senden</button>
+        <button type="submit" class="bg-accent text-bg font-body text-sm uppercase tracking-wide px-7 py-3.5 hover:opacity-90 transition-opacity" id="ny-forgot-submit" data-i18n="login.forgotSubmit">
+          Link senden
+        </button>
       </form>
 
-      <p class="login-note" id="forgot-sent" data-i18n="login.forgotSent" hidden>Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir dir einen Link zum Zurücksetzen gesendet. Schau in dein Postfach.</p>
+      <p class="font-body text-ink/50 text-sm mt-6" id="ny-forgot-sent" data-i18n="login.forgotSent" hidden>
+        Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir dir einen Link zum Zurücksetzen gesendet. Schau in dein Postfach.
+      </p>
 
-      <p class="login-switch">
-        <button type="button" id="login-back-to-login-btn" class="login-switch-link" data-i18n="login.backToLogin">Zurück zur Anmeldung</button>
+      <p class="font-body text-sm text-ink/50 mt-6">
+        <button type="button" id="ny-login-back-to-login-btn" class="underline hover:text-ink" data-i18n="login.backToLogin">Zurück zur Anmeldung</button>
       </p>
     </div>
-
-    <p><a href="index.html" class="btn btn-nav" data-i18n="legal.back">Zurück zur Startseite</a></p>
   </section>
 
-  <footer class="site-footer">
-    <p data-i18n="footer.text">&copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.</p>
-    <div class="footer-legal">
-      <a href="impressum.html" data-i18n="footer.impressum">Impressum</a>
-      <a href="datenschutz.html" data-i18n="footer.datenschutz">Datenschutz</a>
-      <a href="kontakt.html" data-i18n="footer.kontakt">Kontakt</a>
+  <!-- ---------- Newsletter / Mitgliedschaft (Footer) ---------- -->
+  <footer id="mitglied" class="border-t hairline bg-surface">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-24">
+      <div class="max-w-xl mb-14">
+        <p class="font-heading uppercase tracking-wide-xl text-xs text-accent mb-4" data-i18n="footer.eyebrow">Jetzt dabei sein</p>
+        <h2 class="font-heading uppercase tracking-wide text-2xl md:text-3xl mb-5" data-i18n="footer.heading">
+          Werde Mitglied im Zeekr Club
+        </h2>
+        <p class="font-body text-ink/70 leading-relaxed" data-i18n="footer.sub">
+          Kein Spam, keine Kreditkarte nötig &ndash; in unter einer Minute dabei.
+        </p>
+      </div>
+
+      <a href="index.html#mitglied" class="inline-block bg-ink text-bg font-body text-sm uppercase tracking-wide px-7 py-3.5 hover:bg-accent transition-colors mb-20" data-i18n="footer.submit">
+          Beitreten
+        </a>
+
+      <div class="border-t hairline pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="font-heading uppercase tracking-wide-xl text-xs">
+          ZEEKR <span class="text-accent">CLUB</span>
+        </p>
+        <div class="flex items-center gap-5 font-body text-xs text-ink/50">
+          <a href="impressum.html" class="hover:text-ink transition-colors" data-i18n="footer.impressum">Impressum</a>
+          <a href="datenschutz.html" class="hover:text-ink transition-colors" data-i18n="footer.datenschutz">Datenschutz</a>
+          <a href="kontakt.html" class="hover:text-ink transition-colors" data-i18n="footer.kontakt">Kontakt</a>
+        </div>
+        <p class="font-body text-xs text-ink/50" data-i18n="footer.copyright">
+          &copy; 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.
+        </p>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script-ny.js"></script>
+  <script src="script-ny-auth.js"></script>
 </body>
 </html>

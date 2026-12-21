@@ -1,5 +1,5 @@
 // Funktionell inloggnings-/registrerings-/återställningslogik för designentwurf-sidorna
-// (login-ny.html, reset-password-ny.html). Pratar med SAMMA riktiga backend-endpunkter
+// (login.html, reset-password.html). Pratar med SAMMA riktiga backend-endpunkter
 // som script.js (/auth/login, /auth/register, /auth/forgot-password, /auth/reset-password,
 // /auth/resend-verification, /api/me) – bara ompaketerad för de nya "ny-"-prefixade element-id:na
 // och nyTranslations-ordlistan istället för script.js:s translations.
@@ -9,7 +9,7 @@ function nyDict() {
   return nyTranslations[nyGetSavedLang() || NY_DEFAULT_LANG] || nyTranslations[NY_DEFAULT_LANG];
 }
 
-// ---------- Inloggningsstatus (login-ny.html) ----------
+// ---------- Inloggningsstatus (login.html) ----------
 (function setupNyLoginStatus() {
   const loggedIn = document.getElementById("ny-login-logged-in");
   const loggedOut = document.getElementById("ny-login-logged-out");
@@ -36,7 +36,7 @@ function nyDict() {
           return;
         }
         if (data.verified) {
-          window.location.href = "profil-ny.html";
+          window.location.href = "profil.html";
           return;
         }
 
@@ -73,7 +73,7 @@ function nyDict() {
     });
 })();
 
-// ---------- Login-/registreringsformulär (login-ny.html) ----------
+// ---------- Login-/registreringsformulär (login.html) ----------
 (function setupNyLoginForm() {
   const form = document.getElementById("ny-login-form");
   if (!form) return;
@@ -210,7 +210,7 @@ function nyDict() {
   updateMode();
 })();
 
-// ---------- Nytt lösenord efter "glömt lösenord" (reset-password-ny.html) ----------
+// ---------- Nytt lösenord efter "glömt lösenord" (reset-password.html) ----------
 (function setupNyResetPasswordForm() {
   const form = document.getElementById("ny-reset-form");
   if (!form) return;
@@ -266,7 +266,7 @@ function nyDict() {
   });
 })();
 
-// ---------- Profil-formulär (profil-ny.html) ----------
+// ---------- Profil-formulär (profil.html) ----------
 // Samma Facebook-gruppslänkar och API-endpunkter (/api/profile, /api/intro-url)
 // som profil.html, bara ompaketerad för "ny-"-prefixade element-id:n.
 const NY_PROFILE_FB_GROUPS = [
@@ -289,7 +289,7 @@ const NY_PROFILE_FB_GROUPS = [
   const sliders = Array.from(form.querySelectorAll(".ny-rating-slider"));
 
   const params = new URLSearchParams(window.location.search);
-  const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "start-ny.html";
+  const nextUrl = params.get("next") === "sso" ? "/auth/sso/continue" : "index.html";
   skipLink.href = nextUrl;
 
   try {
@@ -445,7 +445,7 @@ const NY_PROFILE_FB_GROUPS = [
         .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
         .then(({ ok, data }) => {
           if (ok && data.ok) {
-            window.location.href = "start-ny.html";
+            window.location.href = "index.html";
             return;
           }
           deleteErrorEl.textContent = nyDict()["profile.deleteError"];

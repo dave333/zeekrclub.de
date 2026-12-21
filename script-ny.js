@@ -53,7 +53,7 @@ const nyTranslations = {
     "membership.eyebrow": "Zeekr Club Deutschland",
     "membership.title": "Mitgliedschaft",
     "membership.sub": "Alles, was du über die Mitgliedschaft wissen musst.",
-    "membership.imageCaption": "Bildvorschlag · Interieur-Detail oder Ladevorgang, warmes Licht",
+    "membership.imageAlt": "Ladekabel-Detail in warmem Licht",
     "trust.item1": "🔒 100 % unabhängig – nicht von Zeekr betrieben",
     "trust.item2": "🤝 Von Besitzern, für Besitzer",
     "trust.item3": "💬 Aktive Community auf Discord & im Forum",
@@ -78,7 +78,7 @@ const nyTranslations = {
     "faq.q4": "Wo findet die Community statt?",
     "faq.a4": "Hauptsächlich auf Discord und in unserem Forum unter zeekrforum.de.",
     "faq.q5": "Was passiert mit meinen Daten, wenn ich beitrete?",
-    "faq.a5html": 'Wir sammeln nur das Nötigste. Details findest du in unserer <a href="datenschutz-ny.html" class="underline hover:text-accent">Datenschutzerklärung</a>.',
+    "faq.a5html": 'Wir sammeln nur das Nötigste. Details findest du in unserer <a href="datenschutz.html" class="underline hover:text-accent">Datenschutzerklärung</a>.',
 
     "guide.eyebrow": "Besitzer-Guide",
     "guide.heading": "160 Antworten rund um deinen Zeekr",
@@ -97,6 +97,10 @@ const nyTranslations = {
     "guide.lockedQuestion": "Wie lade ich meinen 9X am schnellsten an einer Tesla-Supercharger-Station?",
     "guide.lockedAnswer": "Seit dem Software-Update unterstützt der 9X NACS-kompatible Supercharger ohne Adapter. Öffne vorher die Ladeklappe über die App, damit die Sitzungserkennung schneller greift und die Ladekurve optimal ausnutzt.",
     "guide.lockedCta": "Jetzt Mitglied werden →",
+    "guide.backBtn": "← Andere Modelle anzeigen",
+    "guide.searchNoResults": "Keine Fragen gefunden. Versuche einen anderen Suchbegriff.",
+    "guide.forumBodyIntro": "Frage von der Zeekr-Club-Hilfeseite:",
+    "guide.lockedInline": "🔒 Nur für Mitglieder &ndash; <a href=\"login.html\" class=\"text-accent hover:underline\">jetzt anmelden oder registrieren</a>, um die volle Antwort zu sehen.",
 
     "survey.eyebrow": "Deine Stimme zählt",
     "survey.heading": "Club-Umfrage",
@@ -127,7 +131,7 @@ const nyTranslations = {
 
     "legal.privacy.title": "Datenschutzerklärung",
     "legal.privacy.controller.heading": "Verantwortlicher",
-    "legal.privacy.controller.text": 'Zeekr Club DE, siehe <a href="impressum-ny.html" class="underline hover:text-accent">Impressum</a>. Fragen zum Datenschutz beantworten wir gerne über unser <a href="kontakt-ny.html" class="underline hover:text-accent">Kontaktformular</a>.',
+    "legal.privacy.controller.text": 'Zeekr Club DE, siehe <a href="impressum.html" class="underline hover:text-accent">Impressum</a>. Fragen zum Datenschutz beantworten wir gerne über unser <a href="kontakt.html" class="underline hover:text-accent">Kontaktformular</a>.',
     "legal.privacy.hosting.heading": "Hosting",
     "legal.privacy.hosting.text": "Diese Website wird bei Inleed (Schweden) auf einem eigenen virtuellen Server gehostet. Beim Aufruf der Seite verarbeitet der Hosting-Anbieter automatisch technische Server-Logs (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite), um den Betrieb sicherzustellen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
     "legal.privacy.storage.heading": "Lokale Speicherung im Browser",
@@ -146,7 +150,7 @@ const nyTranslations = {
     "legal.impressum.title": "Impressum",
     "legal.impressum.info.heading": "Angaben gemäß § 5 DDG",
     "legal.impressum.contact.heading": "Kontakt",
-    "legal.impressum.contact.text": 'Am schnellsten erreichst du uns über unser <a href="kontakt-ny.html" class="underline hover:text-accent">Kontaktformular</a>.',
+    "legal.impressum.contact.text": 'Am schnellsten erreichst du uns über unser <a href="kontakt.html" class="underline hover:text-accent">Kontaktformular</a>.',
     "legal.impressum.dispute.heading": "Streitschlichtung",
     "legal.impressum.dispute.text": 'Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
     "legal.impressum.liability.heading": "Haftung für Inhalte",
@@ -237,12 +241,32 @@ const nyTranslations = {
     "footer.emailPlaceholder": "deine@email.de",
     "footer.submit": "Beitreten",
     "footer.copyright": "© 2026 Zeekr Club. Nicht offiziell mit Zeekr verbunden.",
+
+    "final.form.name": "Name",
+    "final.form.namePlaceholder": "Max Mustermann",
+    "final.form.email": "E-Mail",
+    "final.form.emailPlaceholder": "max@beispiel.de",
+    "final.form.zip": "Postleitzahl",
+    "final.form.zipPlaceholder": "12345",
+    "final.form.model": "Welches Zeekr-Modell fährst oder interessiert dich? (optional)",
+    "final.form.modelPlaceholder": "z. B. Zeekr 7X",
+    "final.form.submit": "Jetzt Mitglied werden",
+    "wizard.back": "Zurück",
+    "wizard.goToStep1": "Zu Schritt 1 springen",
+    "wizard.goToStep2": "Zu Schritt 2 springen",
+    "wizard.goToStep3": "Zu Schritt 3 springen",
+    "wizard.goToStep4": "Zu Schritt 4 springen",
+    "wizard.next": "Weiter",
+    "wizard.stepPrefix": "Schritt",
+    "wizard.stepOf": "von",
+    "wizard.success": "Danke! Wir haben deine Anmeldung erhalten und melden uns bald per E-Mail.",
+    "wizard.error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "footer.impressum": "Impressum",
     "footer.datenschutz": "Datenschutz",
     "footer.kontakt": "Kontakt",
     "banner.home": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Startseite.",
     "banner.membership": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Mitgliedschaft-Seite.",
-    "banner.guide": "Designentwurf – Testversion, nicht live. Statische Beispielinhalte, keine echte Suche/Datenanbindung.",
+    "banner.guide": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Hilfe-Seite.",
     "banner.survey": "Designentwurf – Testversion, nicht live. Vereinfachter Entwurf, kein echter Umfrage-Wizard.",
     "banner.kontakt": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Kontakt-Seite.",
     "banner.datenschutz": "Designentwurf – Testversion, nicht live. Ersetzt nicht die aktuelle Datenschutzerklärung.",
@@ -301,7 +325,7 @@ const nyTranslations = {
     "membership.eyebrow": "Zeekr Club Germany",
     "membership.title": "Membership",
     "membership.sub": "Everything you need to know about membership.",
-    "membership.imageCaption": "Image suggestion · interior detail or charging moment, warm light",
+    "membership.imageAlt": "Charging cable detail in warm light",
     "trust.item1": "🔒 100% independent – not run by Zeekr",
     "trust.item2": "🤝 By owners, for owners",
     "trust.item3": "💬 Active community on Discord & our forum",
@@ -326,7 +350,7 @@ const nyTranslations = {
     "faq.q4": "Where does the community happen?",
     "faq.a4": "Mainly on Discord and our forum at zeekrforum.de.",
     "faq.q5": "What happens to my data if I join?",
-    "faq.a5html": 'We only collect the essentials. Details are in our <a href="datenschutz-ny.html" class="underline hover:text-accent">privacy policy</a>.',
+    "faq.a5html": 'We only collect the essentials. Details are in our <a href="datenschutz.html" class="underline hover:text-accent">privacy policy</a>.',
 
     "guide.eyebrow": "Owner's Guide",
     "guide.heading": "160 answers about your Zeekr",
@@ -345,6 +369,10 @@ const nyTranslations = {
     "guide.lockedQuestion": "What's the fastest way to charge my 9X at a Tesla Supercharger?",
     "guide.lockedAnswer": "Since the latest software update, the 9X supports NACS-compatible Superchargers without an adapter. Open the charge port via the app beforehand so session detection kicks in faster and the charge curve is used optimally.",
     "guide.lockedCta": "Become a member →",
+    "guide.backBtn": "← Show other models",
+    "guide.searchNoResults": "No questions found. Try a different search term.",
+    "guide.forumBodyIntro": "Question from the Zeekr Club help page:",
+    "guide.lockedInline": "🔒 Members only &ndash; <a href=\"login.html\" class=\"text-accent hover:underline\">log in or register</a> to see the full answer.",
 
     "survey.eyebrow": "Your voice counts",
     "survey.heading": "Club survey",
@@ -375,7 +403,7 @@ const nyTranslations = {
 
     "legal.privacy.title": "Privacy Policy",
     "legal.privacy.controller.heading": "Controller",
-    "legal.privacy.controller.text": 'Zeekr Club DE, see <a href="impressum-ny.html" class="underline hover:text-accent">legal notice</a>. For privacy questions, please use our <a href="kontakt-ny.html" class="underline hover:text-accent">contact form</a>.',
+    "legal.privacy.controller.text": 'Zeekr Club DE, see <a href="impressum.html" class="underline hover:text-accent">legal notice</a>. For privacy questions, please use our <a href="kontakt.html" class="underline hover:text-accent">contact form</a>.',
     "legal.privacy.hosting.heading": "Hosting",
     "legal.privacy.hosting.text": "This website is hosted at Inleed (Sweden) on our own virtual server. When you visit the site, the hosting provider automatically processes technical server logs (e.g. IP address, time, page requested) to ensure reliable operation. The legal basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR).",
     "legal.privacy.storage.heading": "Local storage in your browser",
@@ -394,7 +422,7 @@ const nyTranslations = {
     "legal.impressum.title": "Legal Notice",
     "legal.impressum.info.heading": "Information pursuant to § 5 DDG",
     "legal.impressum.contact.heading": "Contact",
-    "legal.impressum.contact.text": 'The fastest way to reach us is via our <a href="kontakt-ny.html" class="underline hover:text-accent">contact form</a>.',
+    "legal.impressum.contact.text": 'The fastest way to reach us is via our <a href="kontakt.html" class="underline hover:text-accent">contact form</a>.',
     "legal.impressum.dispute.heading": "Dispute resolution",
     "legal.impressum.dispute.text": 'The European Commission provides a platform for online dispute resolution (ODR): <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">ec.europa.eu/consumers/odr</a>. We are not obliged or willing to participate in dispute resolution proceedings before a consumer arbitration board.',
     "legal.impressum.liability.heading": "Liability for content",
@@ -485,12 +513,32 @@ const nyTranslations = {
     "footer.emailPlaceholder": "you@email.com",
     "footer.submit": "Join",
     "footer.copyright": "© 2026 Zeekr Club. Not officially affiliated with Zeekr.",
+
+    "final.form.name": "Name",
+    "final.form.namePlaceholder": "Jane Doe",
+    "final.form.email": "Email",
+    "final.form.emailPlaceholder": "jane@example.com",
+    "final.form.zip": "Postal code",
+    "final.form.zipPlaceholder": "12345",
+    "final.form.model": "Which Zeekr model do you drive or have your eye on? (optional)",
+    "final.form.modelPlaceholder": "e.g. Zeekr 7X",
+    "final.form.submit": "Become a member",
+    "wizard.back": "Back",
+    "wizard.goToStep1": "Jump to step 1",
+    "wizard.goToStep2": "Jump to step 2",
+    "wizard.goToStep3": "Jump to step 3",
+    "wizard.goToStep4": "Jump to step 4",
+    "wizard.next": "Next",
+    "wizard.stepPrefix": "Step",
+    "wizard.stepOf": "of",
+    "wizard.success": "Thanks! We've received your registration and will be in touch by email soon.",
+    "wizard.error": "Something went wrong. Please try again.",
     "footer.impressum": "Legal notice",
     "footer.datenschutz": "Privacy",
     "footer.kontakt": "Contact",
     "banner.home": "Design draft – test version, not live. Does not replace the current homepage.",
     "banner.membership": "Design draft – test version, not live. Does not replace the current membership page.",
-    "banner.guide": "Design draft – test version, not live. Static sample content, no real search/data.",
+    "banner.guide": "Design draft – test version, not live. Does not replace the current help page.",
     "banner.survey": "Design draft – test version, not live. Simplified draft, not the real survey wizard.",
     "banner.kontakt": "Design draft – test version, not live. Does not replace the current contact page.",
     "banner.datenschutz": "Design draft – test version, not live. Does not replace the current privacy policy.",
@@ -545,6 +593,11 @@ function nyApplyLanguage(lang) {
     if (dict[key]) el.setAttribute("alt", dict[key]);
   });
 
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (dict[key]) el.setAttribute("aria-label", dict[key]);
+  });
+
   document.querySelectorAll(".ny-lang-btn").forEach((btn) => {
     const active = btn.getAttribute("data-lang") === lang;
     btn.classList.toggle("text-accent", active);
@@ -587,7 +640,7 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
       }
 
       const key = data.verified ? "nav.profile" : "nav.verify";
-      const href = data.verified ? "profil-ny.html" : "login-ny.html";
+      const href = data.verified ? "profil.html" : "login.html";
       const dict = nyTranslations[nyGetSavedLang() || NY_DEFAULT_LANG] || nyTranslations[NY_DEFAULT_LANG];
       ctaEls.forEach((el) => {
         el.setAttribute("data-i18n", key);
@@ -618,7 +671,7 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
   banner.innerHTML =
     `<p class="text-bg/80 text-center sm:text-left">${dict["cookie.text"]}</p>` +
     '<div class="flex items-center gap-5 shrink-0">' +
-    `<a href="datenschutz-ny.html" class="underline hover:text-accent">${dict["cookie.more"]}</a>` +
+    `<a href="datenschutz.html" class="underline hover:text-accent">${dict["cookie.more"]}</a>` +
     `<button type="button" class="ny-cookie-ok bg-accent text-bg px-5 py-2 uppercase tracking-wide text-xs hover:opacity-90 transition-opacity">${dict["cookie.ok"]}</button>` +
     "</div>";
   document.body.appendChild(banner);
@@ -631,4 +684,125 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
     }
     banner.remove();
   });
+})();
+
+// ---------- Hero-stegformulär på index.html, portat från script.js (setupHeroWizard) ----------
+// Samma /register-api/-anrop och stegflöde som den riktiga sidan, bara ny-prefixade element-id:n.
+(function setupNyHeroWizard() {
+  const wizard = document.getElementById("ny-hero-wizard");
+  const success = document.getElementById("ny-hero-wizard-success");
+  if (!wizard || !success) return;
+
+  const steps = Array.from(wizard.querySelectorAll(".ny-hero-wizard-step"));
+  const progressEl = document.getElementById("ny-hero-wizard-progress");
+  const backBtn = document.getElementById("ny-hero-wizard-back");
+  const nextBtn = document.getElementById("ny-hero-wizard-next");
+  const submitBtn = document.getElementById("ny-hero-wizard-submit");
+  const dots = Array.from(document.querySelectorAll(".ny-hero-wizard-dot"));
+  const totalSteps = steps.length;
+  let currentStep = 1;
+
+  function dict() {
+    return nyTranslations[nyGetSavedLang() || NY_DEFAULT_LANG] || nyTranslations[NY_DEFAULT_LANG];
+  }
+
+  function updateProgress() {
+    const d = dict();
+    progressEl.textContent = d["wizard.stepPrefix"] + " " + currentStep + " " + d["wizard.stepOf"] + " " + totalSteps;
+  }
+
+  function updateDots() {
+    dots.forEach((dot) => {
+      const dotStep = Number(dot.getAttribute("data-step"));
+      dot.classList.toggle("is-current", dotStep === currentStep);
+      dot.classList.toggle("is-completed", dotStep < currentStep);
+      dot.disabled = dotStep >= currentStep;
+    });
+  }
+
+  function showStep(n) {
+    steps.forEach((step) => {
+      step.hidden = Number(step.getAttribute("data-step")) !== n;
+    });
+    backBtn.hidden = n === 1;
+    nextBtn.hidden = n === totalSteps;
+    submitBtn.hidden = n !== totalSteps;
+    updateProgress();
+    updateDots();
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const targetStep = Number(dot.getAttribute("data-step"));
+      if (targetStep < currentStep) {
+        currentStep = targetStep;
+        showStep(currentStep);
+      }
+    });
+  });
+
+  nextBtn.addEventListener("click", () => {
+    const currentInput = steps[currentStep - 1].querySelector("input");
+    if (currentInput && !currentInput.reportValidity()) return;
+    if (currentStep < totalSteps) {
+      currentStep++;
+      showStep(currentStep);
+    }
+  });
+
+  backBtn.addEventListener("click", () => {
+    if (currentStep > 1) {
+      currentStep--;
+      showStep(currentStep);
+    }
+  });
+
+  const errorEl = document.getElementById("ny-hero-wizard-error");
+
+  wizard.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const currentInput = steps[currentStep - 1].querySelector("input");
+    if (currentInput && !currentInput.reportValidity()) return;
+
+    const name = wizard.name.value.trim();
+    const email = wizard.email.value.trim();
+    const zip = wizard.zip.value.trim();
+    const model = wizard.model.value.trim();
+
+    if (errorEl) errorEl.hidden = true;
+    submitBtn.disabled = true;
+
+    fetch("/register-api/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, zip, model }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Registrierung fehlgeschlagen");
+        try {
+          if (zip) localStorage.setItem("zc_zip", zip);
+        } catch (e) {
+          // localStorage otillgängligt – ingen förifyllnad senare, inget krasch
+        }
+        wizard.hidden = true;
+        success.hidden = false;
+      })
+      .catch((err) => {
+        console.error("Registrering misslyckades:", err);
+        submitBtn.disabled = false;
+        if (errorEl) {
+          errorEl.textContent = dict()["wizard.error"];
+          errorEl.hidden = false;
+        }
+      });
+  });
+
+  document.querySelectorAll(".ny-lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!wizard.hidden) updateProgress();
+    });
+  });
+
+  showStep(currentStep);
 })();
