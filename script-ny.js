@@ -18,6 +18,9 @@ const nyTranslations = {
     "nav.verify": "E-Mail bestätigen",
     "nav.admin": "Statistik",
     "nav.logout": "Abmelden",
+    "nav.login": "Anmelden",
+    "nav.menuOpen": "Menü öffnen",
+    "nav.menuClose": "Menü schließen",
 
     "home.badge": "Start Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB DEUTSCHLAND",
@@ -290,6 +293,9 @@ const nyTranslations = {
     "nav.verify": "Confirm email",
     "nav.admin": "Statistics",
     "nav.logout": "Log out",
+    "nav.login": "Log in",
+    "nav.menuOpen": "Open menu",
+    "nav.menuClose": "Close menu",
 
     "home.badge": "Launching Q1 2027",
     "hero.eyebrow": "ZEEKR CLUB GERMANY",
@@ -623,7 +629,8 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
   const ctaEls = [document.getElementById("ny-nav-cta"), document.getElementById("ny-nav-cta-mobile")].filter(Boolean);
   const adminLinks = document.querySelectorAll(".ny-admin-link");
   const logoutLinks = document.querySelectorAll(".ny-logout-link");
-  if (ctaEls.length === 0 && adminLinks.length === 0 && logoutLinks.length === 0) return;
+  const loginLinks = document.querySelectorAll(".ny-login-link");
+  if (ctaEls.length === 0 && adminLinks.length === 0 && logoutLinks.length === 0 && loginLinks.length === 0) return;
 
   fetch("/api/me", { credentials: "same-origin" })
     .then((res) => res.json())
@@ -632,6 +639,9 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
 
       logoutLinks.forEach((el) => {
         el.hidden = false;
+      });
+      loginLinks.forEach((el) => {
+        el.hidden = true;
       });
       if (data.isAdmin) {
         adminLinks.forEach((el) => {
@@ -805,4 +815,49 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
   });
 
   showStep(currentStep);
+})();
+
+// ---------- Mobil-hamburgermeny (dropdown under headern, bara < md) ----------
+(function setupNyMobileMenu() {
+  const btn = document.getElementById("ny-mobile-menu-btn");
+  const panel = document.getElementById("ny-mobile-menu");
+  const iconOpen = document.getElementById("ny-mobile-menu-icon-open");
+  const iconClose = document.getElementById("ny-mobile-menu-icon-close");
+  if (!btn || !panel) return;
+
+  function dict() {
+    return nyTranslations[nyGetSavedLang() || NY_DEFAULT_LANG] || nyTranslations[NY_DEFAULT_LANG];
+  }
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    const key = open ? "nav.menuClose" : "nav.menuOpen";
+    btn.setAttribute("data-i18n-aria", key);
+    btn.setAttribute("aria-label", dict()[key]);
+    if (iconOpen) iconOpen.classList.toggle("hidden", open);
+    if (iconClose) iconClose.classList.toggle("hidden", !open);
+  }
+
+  btn.addEventListener("click", () => {
+    setOpen(panel.hidden);
+  });
+
+  panel.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) setOpen(false);
+  });
+
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
 })();

@@ -44,12 +44,13 @@
       <a href="#" class="font-heading uppercase tracking-wide-xl text-lg">
         ZEEKR <span class="text-accent">CLUB</span>
       </a>
-      <div class="flex items-center gap-8">
-        <nav class="hidden md:flex items-center gap-10 font-body text-sm uppercase tracking-wide text-ink/70">
+      <div class="hidden md:flex items-center gap-8">
+        <nav class="flex items-center gap-10 font-body text-sm uppercase tracking-wide text-ink/70">
           <a href="hjalp.html" class="hover:text-accent transition-colors" data-i18n="nav.guide">Guide</a>
           <a href="mitgliedschaft.html" class="hover:text-accent transition-colors" data-i18n="nav.membership">Mitgliedschaft</a>
           <a href="umfrage.html" class="hover:text-accent transition-colors" data-i18n="nav.survey">Umfrage</a>
           <a href="https://zeekrforum.de" class="hover:text-accent transition-colors" data-i18n="nav.forum">Forum</a>
+          <a href="login.html" class="ny-login-link hover:text-accent transition-colors" data-i18n="nav.login">Anmelden</a>
         </nav>
         <div class="flex items-center gap-1.5 font-body text-xs uppercase tracking-wide">
           <button type="button" class="ny-lang-btn text-accent" data-lang="de">DE</button>
@@ -58,14 +59,42 @@
         </div>
         <a href="statistik.html" class="ny-admin-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.admin">Statistik</a>
         <a href="/auth/logout" class="ny-logout-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.logout">Abmelden</a>
-        <a href="#mitglied" id="ny-nav-cta" class="hidden md:inline-block border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
+        <a href="#mitglied" id="ny-nav-cta" class="border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
           Mitglied werden
         </a>
       </div>
-      <!-- Mobil: nur CTA, Menü bewusst weggelassen (Designentwurf) -->
-      <a href="#mitglied" id="ny-nav-cta-mobile" class="md:hidden border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
-        Beitreten
-      </a>
+
+      <!-- Mobil: CTA bleibt sichtbar, Rest wandert in die Hamburger-Schublade -->
+      <div class="flex items-center gap-3 md:hidden">
+        <a href="#mitglied" id="ny-nav-cta-mobile" class="border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
+          Beitreten
+        </a>
+        <button type="button" id="ny-mobile-menu-btn" aria-expanded="false" aria-controls="ny-mobile-menu" class="p-2 -mr-2" data-i18n-aria="nav.menuOpen" aria-label="Menü öffnen">
+          <svg id="ny-mobile-menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+          </svg>
+          <svg id="ny-mobile-menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="ny-mobile-menu" hidden class="md:hidden border-t hairline bg-bg">
+      <nav class="max-w-7xl mx-auto px-6 py-2 flex flex-col font-body text-sm uppercase tracking-wide text-ink/70">
+        <a href="hjalp.html" class="hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.guide">Guide</a>
+        <a href="mitgliedschaft.html" class="hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.membership">Mitgliedschaft</a>
+        <a href="umfrage.html" class="hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.survey">Umfrage</a>
+        <a href="https://zeekrforum.de" class="hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.forum">Forum</a>
+        <a href="login.html" class="ny-login-link hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.login">Anmelden</a>
+        <a href="statistik.html" class="ny-admin-link hover:text-accent transition-colors py-3 border-b hairline" hidden data-i18n="nav.admin">Statistik</a>
+        <a href="/auth/logout" class="ny-logout-link hover:text-accent transition-colors py-3 border-b hairline" hidden data-i18n="nav.logout">Abmelden</a>
+        <div class="flex items-center gap-1.5 text-xs normal-case tracking-normal py-4">
+          <button type="button" class="ny-lang-btn text-accent" data-lang="de">DE</button>
+          <span class="text-ink/30">/</span>
+          <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
+        </div>
+      </nav>
     </div>
   </header>
 
