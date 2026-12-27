@@ -44,28 +44,8 @@
       <a href="index.html" class="font-heading uppercase tracking-wide-xl text-lg">
         ZEEKR <span class="text-accent">CLUB</span>
       </a>
-      <div class="hidden md:flex items-center gap-8">
-        <nav class="flex items-center gap-10 font-body text-sm uppercase tracking-wide text-ink/70">
-          <a href="hjalp.html" class="hover:text-accent transition-colors" data-i18n="nav.guide">Guide</a>
-          <a href="mitgliedschaft.html" class="hover:text-accent transition-colors" data-i18n="nav.membership">Mitgliedschaft</a>
-          <a href="umfrage.html" class="text-ink" data-i18n="nav.survey">Umfrage</a>
-          <a href="https://zeekrforum.de" class="hover:text-accent transition-colors" data-i18n="nav.forum">Forum</a>
-          <a href="login.html" class="ny-login-link hover:text-accent transition-colors" data-i18n="nav.login">Anmelden</a>
-        </nav>
-        <div class="flex items-center gap-1.5 font-body text-xs uppercase tracking-wide">
-          <button type="button" class="ny-lang-btn text-accent" data-lang="de">DE</button>
-          <span class="text-ink/30">/</span>
-          <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
-        </div>
-        <a href="statistik.html" class="ny-admin-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.admin">Statistik</a>
-        <a href="/auth/logout" class="ny-logout-link font-body text-xs uppercase tracking-wide text-ink/50 hover:text-accent transition-colors" hidden data-i18n="nav.logout">Abmelden</a>
-        <a href="index.html#mitglied" id="ny-nav-cta" class="border hairline px-5 py-2 font-body text-sm uppercase tracking-wide text-ink hover:border-accent hover:text-accent transition-colors" data-i18n="nav.join">
-          Mitglied werden
-        </a>
-      </div>
-
-      <!-- Mobil: CTA bleibt sichtbar, Rest wandert in die Hamburger-Schublade -->
-      <div class="flex items-center gap-3 md:hidden">
+      <!-- Hamburgermeny för alla skärmstorlekar: CTA bleibt sichtbar, Rest wandert in die Schublade -->
+      <div class="flex items-center gap-3">
         <a href="index.html#mitglied" id="ny-nav-cta-mobile" class="border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
           Beitreten
         </a>
@@ -80,7 +60,7 @@
       </div>
     </div>
 
-    <div id="ny-mobile-menu" hidden class="md:hidden border-t hairline bg-bg">
+    <div id="ny-mobile-menu" hidden class="border-t hairline bg-bg">
       <nav class="max-w-7xl mx-auto px-6 py-2 flex flex-col font-body text-sm uppercase tracking-wide text-ink/70">
         <a href="hjalp.html" class="hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.guide">Guide</a>
         <a href="mitgliedschaft.html" class="hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.membership">Mitgliedschaft</a>

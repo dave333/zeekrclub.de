@@ -866,8 +866,4 @@ nyApplyLanguage(nyGetSavedLang() || NY_DEFAULT_LANG);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) setOpen(false);
   });
-
-  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
-    if (e.matches) setOpen(false);
-  });
 })();
