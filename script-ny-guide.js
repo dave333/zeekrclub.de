@@ -783,7 +783,7 @@ const HELP_MODELS = [
         aEl.className = "font-body text-ink/70 leading-relaxed mt-4 max-w-xl";
         aEl.textContent = nyHelpPick(item.a);
 
-        if (cat.locked && !loggedIn) {
+        if (!loggedIn) {
           aEl.className = "font-body text-ink/40 leading-relaxed mt-4 max-w-xl blur-[3px] select-none";
           details.appendChild(aEl);
 
