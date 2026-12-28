@@ -45,7 +45,7 @@ const nyTranslations = {
     "benefits.card6.title": "Start 2027",
     "benefits.card6.text": "Wir befinden uns im Aufbau: Bis zum offiziellen Launch 2027 verhandeln wir Partnerschaften und bereiten alles vor, damit du von Anfang an profitierst.",
 
-    "home.vorteile.heading": "Zeekr Club – Mehr, als du von außen siehst",
+    "home.vorteile.heading": "Zeekr Club – Gebaut von Besitzern, für Besitzer",
     "home.card1.title": "Von Anfang an dabei sein",
     "home.card1.text": "Antworten auf die Fragen, die online sonst niemand ehrlich beantwortet – sichtbar nur für Mitglieder.",
     "home.card2.title": "Einfluss",
@@ -325,7 +325,7 @@ const nyTranslations = {
     "benefits.card6.title": "Launching 2027",
     "benefits.card6.text": "We're currently building: until our official launch in 2027, we're negotiating partnerships and laying the groundwork so you benefit from day one.",
 
-    "home.vorteile.heading": "Zeekr Club – There's more than you see from outside",
+    "home.vorteile.heading": "Zeekr Club – Built by owners, for owners",
     "home.card1.title": "Be there from day one",
     "home.card1.text": "Answers to the questions nobody else answers honestly online – visible to members only.",
     "home.card2.title": "Impact",
