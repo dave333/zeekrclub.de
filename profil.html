@@ -47,6 +47,11 @@
       </a>
       <!-- Hamburgermeny för alla skärmstorlekar: CTA bleibt sichtbar, Rest wandert in die Schublade -->
       <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 text-xs normal-case tracking-normal">
+          <button type="button" class="ny-lang-btn text-accent" data-lang="de">🇩🇪 DE</button>
+          <span class="text-ink/30">/</span>
+          <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
+        </div>
         <a href="index.html#mitglied" id="ny-nav-cta-mobile" class="border hairline px-4 py-2 text-xs uppercase tracking-wide" data-i18n="nav.joinShort">
           Beitreten
         </a>
@@ -70,11 +75,6 @@
         <a href="login.html" class="ny-login-link hover:text-accent transition-colors py-3 border-b hairline" data-i18n="nav.login">Anmelden</a>
         <a href="statistik.html" class="ny-admin-link hover:text-accent transition-colors py-3 border-b hairline" hidden data-i18n="nav.admin">Statistik</a>
         <a href="/auth/logout" class="ny-logout-link hover:text-accent transition-colors py-3 border-b hairline" hidden data-i18n="nav.logout">Abmelden</a>
-        <div class="flex items-center gap-1.5 text-xs normal-case tracking-normal py-4">
-          <button type="button" class="ny-lang-btn text-accent" data-lang="de">DE</button>
-          <span class="text-ink/30">/</span>
-          <button type="button" class="ny-lang-btn text-ink/40" data-lang="en">EN</button>
-        </div>
       </nav>
     </div>
   </header>
